@@ -75,10 +75,18 @@ export interface AgentBehaviorSettingsInput {
      */
   empathy: number;
   /**
+     * 5 stage examples of empathy for conversational context
+     */
+  empathyStages?: string[];
+  /**
      * @minimum 0
      * @maximum 10
      */
   goalOrientation: number;
+  /**
+     * @maxLength 500
+     */
+  goal: string;
 }
 
 export type AgentBehaviorSettings = AgentBehaviorSettingsInput & {

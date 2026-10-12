@@ -78,13 +78,15 @@ export const getAgentBehaviorSettingsResponseOneEmpathyMax = 10;
 export const getAgentBehaviorSettingsResponseOneGoalOrientationMin = 0;
 export const getAgentBehaviorSettingsResponseOneGoalOrientationMax = 10;
 
-
+export const getAgentBehaviorSettingsResponseOneGoalMax = 500;
 
 export const GetAgentBehaviorSettingsResponse = zod.object({
   "persona": zod.string().min(1).max(getAgentBehaviorSettingsResponseOnePersonaMax),
   "tone": zod.string().min(1).max(getAgentBehaviorSettingsResponseOneToneMax),
   "empathy": zod.number().int().min(getAgentBehaviorSettingsResponseOneEmpathyMin).max(getAgentBehaviorSettingsResponseOneEmpathyMax),
-  "goalOrientation": zod.number().int().min(getAgentBehaviorSettingsResponseOneGoalOrientationMin).max(getAgentBehaviorSettingsResponseOneGoalOrientationMax)
+  "empathyStages": zod.array(zod.string().max(500)).optional(),
+  "goalOrientation": zod.number().int().min(getAgentBehaviorSettingsResponseOneGoalOrientationMin).max(getAgentBehaviorSettingsResponseOneGoalOrientationMax),
+  "goal": zod.string().max(getAgentBehaviorSettingsResponseOneGoalMax)
 }).and(zod.object({
   "updatedAt": zod.coerce.date()
 }))
@@ -103,13 +105,15 @@ export const updateAgentBehaviorSettingsBodyEmpathyMax = 10;
 export const updateAgentBehaviorSettingsBodyGoalOrientationMin = 0;
 export const updateAgentBehaviorSettingsBodyGoalOrientationMax = 10;
 
-
+export const updateAgentBehaviorSettingsBodyGoalMax = 500;
 
 export const UpdateAgentBehaviorSettingsBody = zod.object({
   "persona": zod.string().min(1).max(updateAgentBehaviorSettingsBodyPersonaMax),
   "tone": zod.string().min(1).max(updateAgentBehaviorSettingsBodyToneMax),
   "empathy": zod.number().int().min(updateAgentBehaviorSettingsBodyEmpathyMin).max(updateAgentBehaviorSettingsBodyEmpathyMax),
-  "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsBodyGoalOrientationMin).max(updateAgentBehaviorSettingsBodyGoalOrientationMax)
+  "empathyStages": zod.array(zod.string().max(500)).optional(),
+  "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsBodyGoalOrientationMin).max(updateAgentBehaviorSettingsBodyGoalOrientationMax),
+  "goal": zod.string().max(updateAgentBehaviorSettingsBodyGoalMax)
 })
 
 export const updateAgentBehaviorSettingsResponseOnePersonaMax = 500;
@@ -122,13 +126,15 @@ export const updateAgentBehaviorSettingsResponseOneEmpathyMax = 10;
 export const updateAgentBehaviorSettingsResponseOneGoalOrientationMin = 0;
 export const updateAgentBehaviorSettingsResponseOneGoalOrientationMax = 10;
 
-
+export const updateAgentBehaviorSettingsResponseOneGoalMax = 500;
 
 export const UpdateAgentBehaviorSettingsResponse = zod.object({
   "persona": zod.string().min(1).max(updateAgentBehaviorSettingsResponseOnePersonaMax),
   "tone": zod.string().min(1).max(updateAgentBehaviorSettingsResponseOneToneMax),
   "empathy": zod.number().int().min(updateAgentBehaviorSettingsResponseOneEmpathyMin).max(updateAgentBehaviorSettingsResponseOneEmpathyMax),
-  "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsResponseOneGoalOrientationMin).max(updateAgentBehaviorSettingsResponseOneGoalOrientationMax)
+  "empathyStages": zod.array(zod.string().max(500)).optional(),
+  "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsResponseOneGoalOrientationMin).max(updateAgentBehaviorSettingsResponseOneGoalOrientationMax),
+  "goal": zod.string().max(updateAgentBehaviorSettingsResponseOneGoalMax)
 }).and(zod.object({
   "updatedAt": zod.coerce.date()
 }))

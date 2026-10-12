@@ -253,11 +253,21 @@ components:
           type: integer
           minimum: 0
           maximum: 10
+        empathyStages:
+          type: array
+          items:
+            type: string
+            maxLength: 500
+          minItems: 5
+          maxItems: 5
         goalOrientation:
           type: integer
           minimum: 0
           maximum: 10
-      required: [persona, tone, empathy, goalOrientation]
+        goal:
+          type: string
+          maxLength: 500
+      required: [persona, tone, empathy, goalOrientation, goal]
     AgentBehaviorSettings:
       allOf:
         - $ref: "#/components/schemas/AgentBehaviorSettingsInput"

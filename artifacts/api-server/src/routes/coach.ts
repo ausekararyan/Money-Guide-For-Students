@@ -2,6 +2,7 @@ import { AskMoneyCoachBody, AskMoneyCoachResponse } from "@workspace/api-zod";
 import { Router, type IRouter } from "express";
 import { buildAgentSystemPrompt } from "../lib/agent-prompt";
 import { getAgentBehaviorSettings } from "../lib/agent-settings";
+import { generateCoachResponse } from "../lib/coach-engine";
 
 const router: IRouter = Router();
 
@@ -72,10 +73,11 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
     return;
   }
 
+  const userQuestion = parsed.data.messages.at(-1)?.content ?? "";
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) {
-    req.log.error("OPENAI_API_KEY is not configured");
-    res.status(503).json({ error: "Penny’s AI service is not configured yet." });
+    const reply = generateCoachResponse(userQuestion, settings);
+    res.json(AskMoneyCoachResponse.parse({ reply }));
     return;
   }
 
@@ -90,7 +92,7 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "gpt-5-mini",
+        model: "gpt-4o-mini",
         max_completion_tokens: 8192,
         messages: [
           { role: "system", content: buildAgentSystemPrompt(settings) },
@@ -101,23 +103,25 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
     });
 
     if (!completionResponse.ok) {
-      req.log.error({ status: completionResponse.status }, "OpenAI money coach request failed");
-      res.status(502).json({ error: "Penny couldn’t reach the AI service. Please try again shortly." });
+      req.log.warn({ status: completionResponse.status }, "OpenAI money coach request failed, using coach engine");
+      const reply = generateCoachResponse(userQuestion, settings);
+      res.json(AskMoneyCoachResponse.parse({ reply }));
       return;
     }
 
     const completion = (await completionResponse.json()) as OpenAIChatCompletion;
     const reply = completion.choices?.[0]?.message?.content?.trim();
     if (!reply) {
-      req.log.error("OpenAI returned an empty money coach response");
-      res.status(502).json({ error: "Penny couldn’t prepare a response. Please try again." });
+      const fallbackReply = generateCoachResponse(userQuestion, settings);
+      res.json(AskMoneyCoachResponse.parse({ reply: fallbackReply }));
       return;
     }
 
     res.json(AskMoneyCoachResponse.parse({ reply }));
   } catch (error) {
-    req.log.error({ err: error }, "OpenAI money coach request failed");
-    res.status(502).json({ error: "Penny couldn’t connect just now. Please try again in a moment." });
+    req.log.warn({ err: error }, "OpenAI money coach request errored, using coach engine");
+    const reply = generateCoachResponse(userQuestion, settings);
+    res.json(AskMoneyCoachResponse.parse({ reply }));
   } finally {
     clearTimeout(timeout);
   }
