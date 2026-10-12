@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Student Money Guide"
+description = "A friendly personal finance website for students, with a conversational money coach that explains budgeting, saving, and beginner investing in clear, practical terms."
+version = "1.0.0"
+id = "artifacts/student-money-guide"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25225
+
+[services.development]
+run = "pnpm --filter @workspace/student-money-guide run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/student-money-guide", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/student-money-guide/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25225"
+BASE_PATH = "/"
