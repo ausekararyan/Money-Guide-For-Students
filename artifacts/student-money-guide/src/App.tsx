@@ -4,6 +4,7 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
+import AdminPage from '@/pages/admin';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Coins, Compass, GraduationCap, Heart, Leaf, Menu, MessageCircle, Send, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
 import { askMoneyCoach } from '@workspace/api-client-react';
@@ -86,7 +87,7 @@ function Home() {
   </main>;
 }
 
-function Router() { return <RoutedErrorBoundary><Switch><Route path="/" component={Home}/><Route component={NotFound}/></Switch></RoutedErrorBoundary>; }
+function Router() { return <RoutedErrorBoundary><Switch><Route path="/" component={Home}/><Route path="/admin" component={AdminPage}/><Route component={NotFound}/></Switch></RoutedErrorBoundary>; }
 function RoutedErrorBoundary({ children }: { children: ReactNode }) { const [location] = useLocation(); return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>; }
 function App() { return <QueryClientProvider client={queryClient}><TooltipProvider><WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router/></WouterRouter><Toaster/></TooltipProvider></QueryClientProvider>; }
 export default App;

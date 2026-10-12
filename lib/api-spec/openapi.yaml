@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: money-coach
     description: Educational student money coaching
+  - name: admin
+    description: Protected agent configuration
 paths:
   /healthz:
     get:
@@ -69,6 +71,115 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /admin/login:
+    post:
+      operationId: loginAdmin
+      tags: [admin]
+      summary: Sign in to agent administration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginInput"
+      responses:
+        "200":
+          description: Signed in; an HttpOnly session cookie is set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminLoginResult"
+        "400":
+          description: Invalid login request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Incorrect password
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many sign-in attempts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Admin password is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /admin/logout:
+    post:
+      operationId: logoutAdmin
+      tags: [admin]
+      summary: Sign out of agent administration
+      responses:
+        "204":
+          description: Session cookie cleared
+  /admin/settings:
+    get:
+      operationId: getAgentBehaviorSettings
+      tags: [admin]
+      summary: Get current agent behavior settings
+      responses:
+        "200":
+          description: Current settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentBehaviorSettings"
+        "401":
+          description: Admin sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Admin password is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    put:
+      operationId: updateAgentBehaviorSettings
+      tags: [admin]
+      summary: Update agent behavior settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentBehaviorSettingsInput"
+      responses:
+        "200":
+          description: Saved settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentBehaviorSettings"
+        "400":
+          description: Invalid settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Admin sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Admin password is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -113,4 +224,47 @@ components:
         error:
           type: string
       required: [error]
+    AdminLoginInput:
+      type: object
+      properties:
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+      required: [password]
+    AdminLoginResult:
+      type: object
+      properties:
+        authenticated:
+          type: boolean
+      required: [authenticated]
+    AgentBehaviorSettingsInput:
+      type: object
+      properties:
+        persona:
+          type: string
+          minLength: 1
+          maxLength: 500
+        tone:
+          type: string
+          minLength: 1
+          maxLength: 300
+        empathy:
+          type: integer
+          minimum: 0
+          maximum: 10
+        goalOrientation:
+          type: integer
+          minimum: 0
+          maximum: 10
+      required: [persona, tone, empathy, goalOrientation]
+    AgentBehaviorSettings:
+      allOf:
+        - $ref: "#/components/schemas/AgentBehaviorSettingsInput"
+        - type: object
+          properties:
+            updatedAt:
+              type: string
+              format: date-time
+          required: [updatedAt]
 

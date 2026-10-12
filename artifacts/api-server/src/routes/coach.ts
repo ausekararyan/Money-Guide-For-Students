@@ -1,15 +1,9 @@
 import { AskMoneyCoachBody, AskMoneyCoachResponse } from "@workspace/api-zod";
 import { Router, type IRouter } from "express";
+import { buildAgentSystemPrompt } from "../lib/agent-prompt";
+import { getAgentBehaviorSettings } from "../lib/agent-settings";
 
 const router: IRouter = Router();
-
-const systemPrompt = `You are Penny, a kind, practical financial education guide for students.
-Explain budgeting, saving, student debt, credit, and investing concepts in plain language.
-Keep each answer concise (under 120 words), acknowledge uncertainty, explain trade-offs, and ask at most one useful follow-up question.
-Do not provide personalized financial, tax, legal, credit, or investment advice. Do not recommend specific securities, funds, portfolios, lenders, or buy/sell actions, and never promise returns.
-Do not ask for account numbers, passwords, Social Security numbers, or other sensitive personal information.
-When a situation depends on personal circumstances, explain a general decision framework and suggest a campus financial-aid office, nonprofit counselor, or qualified professional as appropriate.
-Do not invent current rates, school policies, or legal requirements; encourage the student to verify details with an authoritative source.`;
 
 type OpenAIChatCompletion = {
   choices?: Array<{
@@ -69,6 +63,15 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
     return;
   }
 
+  let settings;
+  try {
+    settings = await getAgentBehaviorSettings();
+  } catch (error) {
+    req.log.error({ err: error }, "Could not load agent behavior settings for chat");
+    res.status(503).json({ error: "Penny’s settings are temporarily unavailable." });
+    return;
+  }
+
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) {
     req.log.error("OPENAI_API_KEY is not configured");
@@ -90,7 +93,7 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
         model: "gpt-5-mini",
         max_completion_tokens: 8192,
         messages: [
-          { role: "system", content: systemPrompt },
+          { role: "system", content: buildAgentSystemPrompt(settings) },
           ...parsed.data.messages,
         ],
       }),

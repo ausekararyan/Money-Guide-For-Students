@@ -46,3 +46,42 @@ export interface ApiError {
   error: string;
 }
 
+export interface AdminLoginInput {
+  /**
+     * @minLength 1
+     * @maxLength 256
+     */
+  password: string;
+}
+
+export interface AdminLoginResult {
+  authenticated: boolean;
+}
+
+export interface AgentBehaviorSettingsInput {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  persona: string;
+  /**
+     * @minLength 1
+     * @maxLength 300
+     */
+  tone: string;
+  /**
+     * @minimum 0
+     * @maximum 10
+     */
+  empathy: number;
+  /**
+     * @minimum 0
+     * @maximum 10
+     */
+  goalOrientation: number;
+}
+
+export type AgentBehaviorSettings = AgentBehaviorSettingsInput & {
+  updatedAt: string;
+};
+

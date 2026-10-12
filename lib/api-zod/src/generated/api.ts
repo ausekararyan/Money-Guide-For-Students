@@ -43,3 +43,94 @@ export const AskMoneyCoachResponse = zod.object({
 })
 
 
+/**
+ * @summary Sign in to agent administration
+ */
+export const loginAdminBodyPasswordMax = 256;
+
+
+
+export const LoginAdminBody = zod.object({
+  "password": zod.string().min(1).max(loginAdminBodyPasswordMax)
+})
+
+export const LoginAdminResponse = zod.object({
+  "authenticated": zod.boolean()
+})
+
+
+/**
+ * @summary Sign out of agent administration
+ */
+export const LogoutAdminResponse = zod.void()
+
+
+/**
+ * @summary Get current agent behavior settings
+ */
+export const getAgentBehaviorSettingsResponseOnePersonaMax = 500;
+
+export const getAgentBehaviorSettingsResponseOneToneMax = 300;
+
+export const getAgentBehaviorSettingsResponseOneEmpathyMin = 0;
+export const getAgentBehaviorSettingsResponseOneEmpathyMax = 10;
+
+export const getAgentBehaviorSettingsResponseOneGoalOrientationMin = 0;
+export const getAgentBehaviorSettingsResponseOneGoalOrientationMax = 10;
+
+
+
+export const GetAgentBehaviorSettingsResponse = zod.object({
+  "persona": zod.string().min(1).max(getAgentBehaviorSettingsResponseOnePersonaMax),
+  "tone": zod.string().min(1).max(getAgentBehaviorSettingsResponseOneToneMax),
+  "empathy": zod.number().int().min(getAgentBehaviorSettingsResponseOneEmpathyMin).max(getAgentBehaviorSettingsResponseOneEmpathyMax),
+  "goalOrientation": zod.number().int().min(getAgentBehaviorSettingsResponseOneGoalOrientationMin).max(getAgentBehaviorSettingsResponseOneGoalOrientationMax)
+}).and(zod.object({
+  "updatedAt": zod.coerce.date()
+}))
+
+
+/**
+ * @summary Update agent behavior settings
+ */
+export const updateAgentBehaviorSettingsBodyPersonaMax = 500;
+
+export const updateAgentBehaviorSettingsBodyToneMax = 300;
+
+export const updateAgentBehaviorSettingsBodyEmpathyMin = 0;
+export const updateAgentBehaviorSettingsBodyEmpathyMax = 10;
+
+export const updateAgentBehaviorSettingsBodyGoalOrientationMin = 0;
+export const updateAgentBehaviorSettingsBodyGoalOrientationMax = 10;
+
+
+
+export const UpdateAgentBehaviorSettingsBody = zod.object({
+  "persona": zod.string().min(1).max(updateAgentBehaviorSettingsBodyPersonaMax),
+  "tone": zod.string().min(1).max(updateAgentBehaviorSettingsBodyToneMax),
+  "empathy": zod.number().int().min(updateAgentBehaviorSettingsBodyEmpathyMin).max(updateAgentBehaviorSettingsBodyEmpathyMax),
+  "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsBodyGoalOrientationMin).max(updateAgentBehaviorSettingsBodyGoalOrientationMax)
+})
+
+export const updateAgentBehaviorSettingsResponseOnePersonaMax = 500;
+
+export const updateAgentBehaviorSettingsResponseOneToneMax = 300;
+
+export const updateAgentBehaviorSettingsResponseOneEmpathyMin = 0;
+export const updateAgentBehaviorSettingsResponseOneEmpathyMax = 10;
+
+export const updateAgentBehaviorSettingsResponseOneGoalOrientationMin = 0;
+export const updateAgentBehaviorSettingsResponseOneGoalOrientationMax = 10;
+
+
+
+export const UpdateAgentBehaviorSettingsResponse = zod.object({
+  "persona": zod.string().min(1).max(updateAgentBehaviorSettingsResponseOnePersonaMax),
+  "tone": zod.string().min(1).max(updateAgentBehaviorSettingsResponseOneToneMax),
+  "empathy": zod.number().int().min(updateAgentBehaviorSettingsResponseOneEmpathyMin).max(updateAgentBehaviorSettingsResponseOneEmpathyMax),
+  "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsResponseOneGoalOrientationMin).max(updateAgentBehaviorSettingsResponseOneGoalOrientationMax)
+}).and(zod.object({
+  "updatedAt": zod.coerce.date()
+}))
+
+

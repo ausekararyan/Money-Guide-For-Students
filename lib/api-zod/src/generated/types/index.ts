@@ -6,6 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './adminLoginInput';
+export * from './adminLoginResult';
+export * from './agentBehaviorSettings';
+export * from './agentBehaviorSettingsInput';
 export * from './apiError';
 export * from './healthStatus';
 export * from './moneyCoachChatInput';
