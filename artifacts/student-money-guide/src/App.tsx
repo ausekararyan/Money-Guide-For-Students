@@ -1,62 +1,86 @@
-import { type ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import {
-  Route,
-  Switch,
-  useLocation,
-  Router as WouterRouter,
-} from 'wouter';
+import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Coins, Compass, GraduationCap, Heart, Leaf, Menu, MessageCircle, Send, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
 
 const queryClient = new QueryClient();
 
-function Home() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">
-          Replit Agent is building...
-        </h1>
-        <p className="mt-2 text-sm text-gray-600">
-          Your app will appear here once it's ready.
-        </p>
-      </div>
+type Message = { role: 'student' | 'coach'; text: string };
+const prompts = ['How do I start a budget?', 'How much should I save?', 'I have student loan debt. Now what?', 'How does investing actually work?'];
+
+function answerFor(input: string) {
+  const q = input.toLowerCase();
+  if (/invest|stock|etf|market|broker/.test(q)) return 'Investing is a long-term way to put money to work, but it comes with risk and there are no guaranteed returns. Start by learning the basics: diversify rather than betting on one company, understand fees, and only consider money you will not need soon. Before investing, many people build a small cash buffer and handle high-interest debt. I can explain terms, but I can’t recommend specific investments.';
+  if (/debt|loan|credit|interest/.test(q)) return 'Debt can feel heavy, but a clear list is a solid first move. Write down each balance, interest rate, minimum payment, and due date. Keep making at least the minimums, then put any extra toward either the highest-rate balance (to reduce interest) or the smallest balance (for momentum). If payments feel unmanageable, your school’s financial aid office or a nonprofit credit counselor may help you understand options.';
+  if (/save|saving|emergency|buffer/.test(q)) return 'There is no magic starting number. Pick a small amount that fits your real life—even $5 each week builds the habit. Keep savings somewhere safe and easy to access, separate from everyday spending if that helps. Give the money a name, like “textbooks” or “unexpected bus ride,” then raise your target when your budget allows.';
+  if (/budget|spend|money|paycheck|income|rent/.test(q)) return 'A budget is just a plan for the money you have, not a test you can fail. Start with one month: note money coming in, fixed costs (like rent), flexible needs (food and transport), and the things you enjoy. Subtract expenses from income, then choose one small adjustment that feels realistic. You can use a notes app or a simple sheet—no fancy setup needed.';
+  return 'That is a good question to bring here. A useful first step is to name what feels most urgent: making a spending plan, starting a savings cushion, understanding debt, or learning investing basics. I can explain those topics in plain language, but I can’t make personal financial decisions for you. What part would you like to untangle first?';
+}
+
+function Coach({ embedded = false }: { embedded?: boolean }) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [draft, setDraft] = useState('');
+  const [busy, setBusy] = useState(false);
+  const sendMessage = (text: string) => {
+    const clean = text.trim();
+    if (!clean || busy) return;
+    setMessages((current) => [...current, { role: 'student', text: clean }]);
+    setDraft('');
+    setBusy(true);
+    window.setTimeout(() => {
+      setMessages((current) => [...current, { role: 'coach', text: answerFor(clean) }]);
+      setBusy(false);
+    }, 450);
+  };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); sendMessage(draft); };
+  return <section className={`coach ${embedded ? 'coach-embedded' : ''}`} id="coach" aria-labelledby="coach-title" data-testid="section-money-coach">
+    <div className="coach-top"><div className="coach-badge"><MessageCircle size={19} strokeWidth={1.8}/></div><div><div className="eyebrow light-eyebrow">A little clarity, right here</div><h2 id="coach-title">Money questions?<br/><em>Start anywhere.</em></h2></div><span className="coach-online"><span/>Here to help</span></div>
+    <p className="coach-intro">No jargon, no judgment. Ask a real-life money question and get a thoughtful place to begin.</p>
+    <div className="chat-window" aria-live="polite" data-testid="chat-transcript">
+      {messages.length === 0 ? <div className="coach-welcome"><div className="coach-orbit"><Sparkles size={21}/></div><div><strong>Hey, you’re in the right place.</strong><p>Money is a learnable thing. What’s on your mind?</p></div></div> : messages.map((message, index) => <div className={`chat-line ${message.role}`} key={`${message.role}-${index}`} data-testid={`chat-message-${index}`}><span className="chat-avatar">{message.role === 'student' ? 'You' : 'P'}</span><p>{message.text}</p></div>)}
+      {busy && <div className="chat-line coach-line"><span className="chat-avatar">P</span><p className="typing-dots" aria-label="Penny is thinking"><i/><i/><i/></p></div>}
     </div>
-  );
+    <div className="prompt-label">TRY ASKING</div><div className="prompt-list">{prompts.map((prompt, index) => <button type="button" className="prompt-chip" key={prompt} onClick={() => sendMessage(prompt)} data-testid={`button-prompt-${index}`}>{prompt}<ArrowUpRight size={13}/></button>)}</div>
+    <form className="chat-form" onSubmit={submit}><label className="sr-only" htmlFor="coach-input">Ask a money question</label><input id="coach-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type a money question…" data-testid="input-coach-question"/><button aria-label="Send question" type="submit" disabled={!draft.trim() || busy} data-testid="button-send-question"><Send size={17}/></button></form>
+    <p className="coach-disclaimer"><ShieldCheck size={14}/> For learning, not personal financial, tax, or investment advice.</p>
+  </section>;
 }
 
-function Router() {
-  return (
-    // Keep a shared shell (sidebar, navbar) outside the boundary so it
-    // survives a page crash.
-    <RoutedErrorBoundary>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route component={NotFound} />
-      </Switch>
-    </RoutedErrorBoundary>
-  );
+function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const faqs = [
+    ['Do I need a lot of money to get started?', 'Not at all. Learning is the first step, and tiny habits count. You can practice making a plan with the money you already have, even if the amount changes month to month.'],
+    ['Is this financial advice?', 'No. Pennywise is an educational guide. It can help explain concepts and questions to ask, but it does not know your full situation or recommend what you should do.'],
+    ['What if I’m already behind?', 'You are not alone, and you do not have to solve everything today. Start with the next due date and the next conversation. Your school’s student support or financial aid team can often point you toward local help.'],
+  ];
+  return <main>
+    <header className="site-header"><a className="brand" href="#home" data-testid="link-brand"><span className="brand-mark"><Coins size={20}/></span><span>pennywise<span className="brand-period">.</span></span></a><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} data-testid="button-mobile-menu">{menuOpen ? <X/> : <Menu/>}</button><nav className={menuOpen ? 'nav-open' : ''} aria-label="Main navigation"><a href="#start" onClick={() => setMenuOpen(false)} data-testid="link-get-started">Get started</a><a href="#learn" onClick={() => setMenuOpen(false)} data-testid="link-learn">Explore the basics</a><a href="#coach" onClick={() => setMenuOpen(false)} data-testid="link-coach">Ask Penny</a><a href="#faq" onClick={() => setMenuOpen(false)} data-testid="link-faq">FAQ</a></nav><a className="nav-cta" href="#coach" data-testid="button-nav-ask">Ask a question <ArrowUpRight size={15}/></a></header>
+
+    <section className="hero" id="home"><div className="hero-grain"/><div className="hero-copy"><p className="eyebrow"><span className="eyebrow-dot"/> YOUR MONEY, YOUR PACE</p><h1>Money stuff<br/>doesn’t have to<br/><em>feel like a lot.</em></h1><p className="hero-description">A friendly starting point for the money questions nobody covered in class. Learn a little. Try one small thing. Build from there.</p><div className="hero-actions"><a href="#start" className="button-primary" data-testid="button-start-exploring">Find your first step <ArrowRight size={17}/></a><a href="#coach" className="button-text" data-testid="button-talk-to-penny"><span className="play-icon"><MessageCircle size={15}/></span> Ask Penny a question</a></div><div className="hero-proof"><div className="proof-avatars"><span>J</span><span>M</span><span>A</span><span>+</span></div><p>Made for the <strong>figuring-it-out</strong> years</p></div></div>
+    <div className="hero-art" aria-label="Illustrated plant growing from a coin pot" role="img" data-testid="hero-illustration"><div className="art-sun"/><div className="art-note note-one"><span>little by little</span><ArrowDown size={13}/></div><div className="art-note note-two"><span>you’ve got this</span><Heart size={13}/></div><svg className="plant-svg" viewBox="0 0 510 550" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M245 353C245 284 241 220 226 161M246 300C282 257 305 220 313 175M238 254C204 224 178 189 169 143M254 337C287 307 324 289 362 279" stroke="#285D4C" strokeWidth="8" strokeLinecap="round"/><path d="M224 184C173 172 144 132 148 89C194 86 233 118 230 164C229 173 227 180 224 184Z" fill="#9BBE94" stroke="#285D4C" strokeWidth="5"/><path d="M307 194C304 147 333 112 376 105C389 148 371 191 330 204C322 207 313 204 307 194Z" fill="#BED1A6" stroke="#285D4C" strokeWidth="5"/><path d="M178 198C139 221 94 209 71 176C104 145 149 147 177 177C183 183 183 192 178 198Z" fill="#E59E75" stroke="#285D4C" strokeWidth="5"/><path d="M355 288C375 249 419 234 457 251C445 293 408 316 368 303C360 301 355 295 355 288Z" fill="#9BBE94" stroke="#285D4C" strokeWidth="5"/><path d="M247 347C195 334 170 353 167 391C202 402 236 385 247 347Z" fill="#BED1A6" stroke="#285D4C" strokeWidth="5"/><path d="M203 356L219 542H310L328 356H203Z" fill="#D9835B" stroke="#285D4C" strokeWidth="6"/><path d="M203 357C233 369 300 370 328 357" stroke="#285D4C" strokeWidth="7"/><path d="M216 418C248 429 282 429 316 418" stroke="#EBA98A" strokeWidth="5"/><circle cx="263" cy="467" r="24" fill="#F4D9A5" stroke="#285D4C" strokeWidth="4"/><path d="M257 467H269M263 459V475" stroke="#285D4C" strokeWidth="3" strokeLinecap="round"/><path d="M166 542H342" stroke="#285D4C" strokeWidth="7" strokeLinecap="round"/></svg><div className="art-caption"><span className="caption-line"/>A little growth adds up.</div><div className="art-dot dot-a"/><div className="art-dot dot-b"/></div><Coach embedded/><div className="hero-bottom"><span>01 / A BETTER PLACE TO BEGIN</span><a href="#start" aria-label="Scroll to get started" data-testid="link-scroll-start">SCROLL TO EXPLORE <ArrowDown size={13}/></a></div></section>
+
+    <section className="start-section" id="start"><div className="section-head"><p className="eyebrow"><span className="eyebrow-dot"/> SMALL STEPS, REAL LIFE</p><h2>You don’t need it<br/><em>all figured out.</em></h2><p className="section-description">Just pick the thing that’s on your mind. There’s no wrong place to begin.</p></div><div className="start-layout"><div className="path-list"><a href="#learn" className="path-row" data-testid="link-path-budget"><span className="path-icon budget"><Wallet size={21}/></span><span className="path-copy"><small>01 / THE EVERYDAY</small><strong>Make a money plan</strong><span>Give your money a place to go, without giving up everything fun.</span></span><ArrowUpRight className="path-arrow" size={20}/></a><a href="#learn" className="path-row" data-testid="link-path-save"><span className="path-icon save"><Leaf size={21}/></span><span className="path-copy"><small>02 / YOUR SAFETY NET</small><strong>Start a savings habit</strong><span>Build a little breathing room, one realistic amount at a time.</span></span><ArrowUpRight className="path-arrow" size={20}/></a><a href="#learn" className="path-row" data-testid="link-path-debt"><span className="path-icon debt"><Compass size={21}/></span><span className="path-copy"><small>03 / FIND YOUR FOOTING</small><strong>Understand your debt</strong><span>Make sense of balances, interest, and what to tackle first.</span></span><ArrowUpRight className="path-arrow" size={20}/></a><a href="#learn" className="path-row" data-testid="link-path-invest"><span className="path-icon invest"><ArrowUpRight size={21}/></span><span className="path-copy"><small>04 / THINKING AHEAD</small><strong>Explore investing basics</strong><span>Learn the language and the risks before you make a move.</span></span><ArrowUpRight className="path-arrow" size={20}/></a></div><aside className="side-note"><div className="note-stamp"><GraduationCap size={21}/><span>REAL TALK</span></div><p className="side-quote">A budget isn’t about saying no to everything. It’s about making room for the things that matter—<em>on purpose.</em></p><div className="quote-credit"><span className="credit-avatar"><Check size={14}/></span><div><strong>A plan, not a punishment</strong><span>Room for real life, too</span></div></div><div className="note-footer"><span>THERE’S NO PERFECT START</span><span>JUST YOURS <ArrowRight size={13}/></span></div></aside></div></section>
+
+    <section className="learn-section" id="learn"><div className="learn-top"><div><p className="eyebrow"><span className="eyebrow-dot"/> THE MONEY BASICS, MADE HUMAN</p><h2>Let’s make money<br/><em>make sense.</em></h2></div><p className="learn-intro">You don’t need a finance degree. A few good building blocks can make the next decision feel a lot less mysterious.</p></div><div className="learn-grid"><article className="learn-card card-plan"><div className="learn-card-index">01 <span>GET GROUNDED</span></div><div className="learn-graphic plan-graphic"><div className="plan-paper"><div className="paper-heading">THIS MONTH</div><div className="paper-line"><i/><span>Rent + bills</span><b>$640</b></div><div className="paper-line"><i/><span>Food + life</span><b>$285</b></div><div className="paper-line"><i/><span>Future you</span><b>$35</b></div><div className="paper-total"><span>Still yours</span><strong>$120</strong></div></div><div className="paper-sticker"><Check size={18}/></div></div><h3>A budget that bends</h3><p>A budget isn’t a punishment. It’s a snapshot of your priorities—with room for real life.</p><a href="#coach" className="learn-link" data-testid="link-budget-coach">Talk through a budget <ArrowRight size={15}/></a></article><article className="learn-card card-save"><div className="learn-card-index">02 <span>MAKE ROOM</span></div><div className="learn-graphic save-graphic"><div className="jar"><span className="jar-label">JUST IN CASE</span><div className="jar-coins"><i/><i/><i/><i/><i/></div></div><div className="jar-caption">$5 at a time</div><div className="leaf-sprig"></div></div><h3>A cushion of your own</h3><p>Even a small emergency fund can turn a surprise expense into a speed bump.</p><a href="#coach" className="learn-link" data-testid="link-savings-coach">Explore saving <ArrowRight size={15}/></a></article><article className="learn-card card-invest"><div className="learn-card-index">03 <span>LOOK AHEAD</span></div><div className="learn-graphic invest-graphic"><div className="growth-label">TIME HORIZON</div><svg viewBox="0 0 270 122" role="img" aria-label="Illustration of an uneven upward trend, showing investing can fluctuate"><path d="M7 98C38 78 38 89 64 77S100 92 123 62 157 78 178 48 211 60 230 29 248 36 264 10" fill="none" stroke="#285D4C" strokeWidth="4" strokeLinecap="round"/><path d="M8 98C38 78 38 89 64 77S100 92 123 62 157 78 178 48 211 60 230 29 248 36 264 10V120H8Z" fill="url(#chart-fill)" opacity=".53"/><defs><linearGradient id="chart-fill" x1="135" y1="10" x2="135" y2="120" gradientUnits="userSpaceOnUse"><stop stopColor="#9BBE94"/><stop offset="1" stopColor="#9BBE94" stopOpacity="0"/></linearGradient></defs><circle cx="123" cy="62" r="5" fill="#D9835B"/><circle cx="230" cy="29" r="5" fill="#D9835B"/></svg><div className="chart-axis"><span>NOW</span><span>OVER TIME</span></div><div className="chart-note">Not a straight line. That’s normal.</div></div><h3>Plant the long game</h3><p>Learn how risk, time, and diversification fit together—before choosing your own path.</p><a href="#coach" className="learn-link" data-testid="link-investing-coach">Learn the language <ArrowRight size={15}/></a></article></div><div className="learn-footnote"><BookOpen size={16}/><span>No quizzes. No pressure. Learn one useful thing and call it a win.</span><a href="#coach" data-testid="link-learn-ask">Ask what you’re wondering <ArrowRight size={14}/></a></div></section>
+
+    <section className="coach-band"><div className="coach-band-copy"><p className="eyebrow light-eyebrow"><span className="eyebrow-dot"/> NO QUESTION TOO BASIC</p><h2>Ask the thing<br/>you’ve been <em>Googling.</em></h2><p>Whether it’s “what even is interest?” or “how do I make my paycheck last?”—you can start with the question, not the jargon.</p><a href="#coach" className="button-cream" data-testid="button-ask-penny">Meet your money coach <ArrowRight size={16}/></a><div className="coach-reassurance"><ShieldCheck size={16}/> Just education, always. Your choices stay yours.</div></div><div className="coach-preview"><div className="preview-head"><div className="preview-avatar"><Coins size={17}/></div><div><strong>Penny</strong><span>YOUR MONEY EXPLAINER</span></div><span className="preview-live"><i/> HERE</span></div><div className="preview-bubble user-bubble">I only have $20 left until Friday. What do I do?</div><div className="preview-bubble reply-bubble"><span className="reply-kicker">A GOOD FIRST QUESTION</span>First, take a breath. What essentials still need covering before Friday—like food or getting to class? We can map the next few days together, one step at a time.<span className="bubble-spark"></span></div><div className="preview-input">Ask anything, really… <Send size={15}/></div><div className="preview-caption">A patient sounding board, whenever you need one.</div></div><div className="band-flower flower-left"></div><div className="band-flower flower-right"></div></section>
+
+    <section className="values-section"><div className="values-heading"><p className="eyebrow"><span className="eyebrow-dot"/> A NOTE FROM PENNYWISE</p><h2>Money is personal.<br/><em>Learning can be, too.</em></h2><p>There isn’t one right timeline, one right income, or one right way to get started. This is a place to learn without feeling behind.</p></div><div className="values-list"><div className="value-row"><span className="value-number">01</span><div><strong>We speak human.</strong><p>Plain words first. We’ll explain the finance-y ones when they matter.</p></div><Heart size={19}/></div><div className="value-row"><span className="value-number">02</span><div><strong>Small counts.</strong><p>A first question is progress. So is saving five dollars. Both matter.</p></div><Coins size={19}/></div><div className="value-row"><span className="value-number">03</span><div><strong>You stay in charge.</strong><p>Learn the trade-offs, ask better questions, choose what fits you.</p></div><ShieldCheck size={19}/></div></div></section>
+
+    <section className="faq-section" id="faq"><div className="faq-intro"><p className="eyebrow"><span className="eyebrow-dot"/> A FEW THINGS YOU MIGHT WONDER</p><h2>Fair questions.<br/><em>Honest answers.</em></h2><a href="#coach" className="faq-ask" data-testid="link-faq-ask">Still wondering? Ask Penny <ArrowRight size={15}/></a></div><div className="faq-list">{faqs.map(([question, answer], index) => <div className={`faq-item ${activeFaq === index ? 'faq-active' : ''}`} key={question}><button type="button" className="faq-question" onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index} data-testid={`button-faq-${index}`}><span><small>0{index + 1}</small>{question}</span><ChevronDown size={18}/></button>{activeFaq === index && <p className="faq-answer" data-testid={`text-faq-answer-${index}`}>{answer}</p>}</div>)}</div></section>
+
+    <section className="closing"><div className="closing-seal"><Sparkles size={20}/></div><p className="eyebrow light-eyebrow">YOU’RE ALREADY GETTING STARTED</p><h2>Curiosity looks<br/><em>good on you.</em></h2><p>One useful question can change how the whole thing feels.</p><a href="#coach" className="button-cream" data-testid="button-closing-ask">Let’s talk money <ArrowRight size={16}/></a><span className="closing-small">NO JUDGMENT. NO FINANCE BRO ENERGY.</span></section>
+
+    <footer className="site-footer"><a className="brand footer-brand" href="#home" data-testid="link-footer-brand"><span className="brand-mark"><Coins size={19}/></span><span>pennywise<span className="brand-period">.</span></span></a><p>A softer place to start with money.</p><div className="footer-links"><a href="#learn" data-testid="link-footer-learn">The basics</a><a href="#coach" data-testid="link-footer-coach">Ask Penny</a><a href="#faq" data-testid="link-footer-faq">FAQ</a></div><span className="footer-note">© 2025 PENNYWISE · LEARN AT YOUR OWN PACE</span></footer>
+  </main>;
 }
 
-function RoutedErrorBoundary({ children }: { children: ReactNode }) {
-  const [location] = useLocation();
-  return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
-}
-
-function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
-  );
-}
-
+function Router() { return <RoutedErrorBoundary><Switch><Route path="/" component={Home}/><Route component={NotFound}/></Switch></RoutedErrorBoundary>; }
+function RoutedErrorBoundary({ children }: { children: ReactNode }) { const [location] = useLocation(); return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>; }
+function App() { return <QueryClientProvider client={queryClient}><TooltipProvider><WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router/></WouterRouter><Toaster/></TooltipProvider></QueryClientProvider>; }
 export default App;
