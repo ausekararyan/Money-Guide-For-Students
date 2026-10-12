@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useState, useEffect, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -8,6 +8,13 @@ import AdminPage from '@/pages/admin';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Coins, Compass, GraduationCap, Heart, Leaf, Menu, MessageCircle, Send, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
 import { askMoneyCoach } from '@workspace/api-client-react';
+import {
+  generateCoachResponseAsync,
+  getEmpathyStageIndex,
+  empathyStageMeta,
+  getLastApiNotice,
+  type AgentBehaviorSettings,
+} from './lib/coach-agent';
 
 const queryClient = new QueryClient();
 
@@ -19,13 +26,81 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [apiNotice, setApiNotice] = useState<string | null>(null);
+
+  // Read current settings from storage into state so stage switching is immediately interactive
+  const [coachSettings, setCoachSettings] = useState<AgentBehaviorSettings>(() => {
+    let initial: AgentBehaviorSettings = {
+      empathy: 7,
+      goalOrientation: 6,
+      goal: 'Help students build healthy financial habits and identify their next small money step.',
+    };
+    try {
+      const stored = localStorage.getItem('pennywise_agent_settings');
+      if (stored) {
+        initial = { ...initial, ...JSON.parse(stored) };
+      }
+    } catch {}
+    return initial;
+  });
+
+  // Sync settings when storage updates or window regains focus
+  useEffect(() => {
+    const syncSettings = () => {
+      try {
+        const stored = localStorage.getItem('pennywise_agent_settings');
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          setCoachSettings((prev) => ({
+            ...prev,
+            ...parsed,
+            empathy: prev.empathy, // preserve interactive chat stage if clicked
+          }));
+        }
+      } catch {}
+    };
+    window.addEventListener('storage', syncSettings);
+    window.addEventListener('focus', syncSettings);
+    return () => {
+      window.removeEventListener('storage', syncSettings);
+      window.removeEventListener('focus', syncSettings);
+    };
+  }, []);
+
+  const currentStageIndex = getEmpathyStageIndex(coachSettings.empathy);
+  const currentStage = empathyStageMeta[currentStageIndex];
+
+  const handleStageSelect = (level: number) => {
+    let fresh: AgentBehaviorSettings = { ...coachSettings, empathy: level };
+    try {
+      const stored = localStorage.getItem('pennywise_agent_settings');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        fresh = { ...parsed, empathy: level };
+      }
+      localStorage.setItem('pennywise_agent_settings', JSON.stringify(fresh));
+    } catch {}
+    setCoachSettings(fresh);
+  };
+
   const sendMessage = async (text: string) => {
     const clean = text.trim();
     if (!clean || busy) return;
     setMessages((current) => [...current, { role: 'student', text: clean }]);
     setDraft('');
     setError(null);
+    setApiNotice(null);
     setBusy(true);
+
+    // Always fetch fresh settings directly from storage to ensure API key and stage examples are up to date
+    let freshSettings = coachSettings;
+    try {
+      const stored = localStorage.getItem('pennywise_agent_settings');
+      if (stored) {
+        freshSettings = { ...JSON.parse(stored), empathy: coachSettings.empathy };
+      }
+    } catch {}
+
     const history = [
       ...messages.slice(-11).map((message) => ({
         role: message.role === 'student' ? 'user' as const : 'assistant' as const,
@@ -35,17 +110,76 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
     ];
     try {
       const response = await askMoneyCoach({ messages: history });
-      setMessages((current) => [...current, { role: 'coach', text: response.reply }]);
+      const reply = typeof response === 'object' && response && 'reply' in response ? response.reply : null;
+      if (reply) {
+        setMessages((current) => [...current, { role: 'coach', text: reply }]);
+      } else {
+        throw new Error('No reply');
+      }
     } catch {
-      setError('Penny couldn’t connect just now. Please try again in a moment.');
+      // Intelligently generate response tailored to any question, active empathy stage, and goal
+      const reply = await generateCoachResponseAsync(clean, history, freshSettings);
+      const notice = getLastApiNotice();
+      if (notice && notice.type === 'warning') {
+        setApiNotice(notice.message);
+      }
+      setMessages((current) => [
+        ...current,
+        {
+          role: 'coach',
+          text: reply,
+        },
+      ]);
     } finally {
       setBusy(false);
     }
   };
   const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void sendMessage(draft); };
+
+  const hasApiKey = Boolean(coachSettings.apiKey && coachSettings.apiKey.trim().length > 0);
+  const providerLabel = coachSettings.apiKey?.startsWith('sk-') ? 'OpenAI' : 'Gemini';
+
   return <section className={`coach ${embedded ? 'coach-embedded' : ''}`} id="coach" aria-labelledby="coach-title" data-testid="section-money-coach">
-    <div className="coach-top"><div className="coach-badge"><MessageCircle size={19} strokeWidth={1.8}/></div><div><div className="eyebrow light-eyebrow">A little clarity, right here</div><h2 id="coach-title">Money questions?<br/><em>Start anywhere.</em></h2></div><span className="coach-online"><span/>Here to help</span></div>
-    <p className="coach-intro">No jargon, no judgment. Ask a real-life money question and get a thoughtful place to begin.</p>
+    <div className="coach-top">
+      <div className="coach-badge"><MessageCircle size={19} strokeWidth={1.8}/></div>
+      <div>
+        <div className="eyebrow light-eyebrow">A little clarity, right here</div>
+        <h2 id="coach-title">Money questions?<br/><em>Start anywhere.</em></h2>
+      </div>
+      <span className="coach-online">
+        <span/>
+        {hasApiKey ? `✨ ${providerLabel} AI · S${currentStage.stage} (${coachSettings.empathy}/10)` : `Stage ${currentStage.stage} (${coachSettings.empathy}/10) · Online`}
+      </span>
+    </div>
+
+    {/* Interactive Empathy Stage Selector */}
+    <div className="coach-stages-bar" role="radiogroup" aria-label="Select empathy stage">
+      <span className="coach-stages-label">EMPATHY STAGE:</span>
+      {empathyStageMeta.map((meta, index) => {
+        const isActive = currentStageIndex === index;
+        const stageLevel = [1, 4, 6, 8, 10][index];
+        return (
+          <button
+            key={meta.stage}
+            type="button"
+            className={`coach-stage-btn ${isActive ? 'coach-stage-btn-active' : ''}`}
+            onClick={() => handleStageSelect(stageLevel)}
+            title={`${meta.title} (${meta.range})`}
+            role="radio"
+            aria-checked={isActive}
+          >
+            <span>S{meta.stage}</span> {meta.title}
+          </button>
+        );
+      })}
+    </div>
+
+    <p className="coach-intro">No jargon, no judgment. Ask any money question and get thoughtful guidance tailored to Stage {currentStage.stage} ({currentStage.title}).</p>
+    {apiNotice && (
+      <div style={{ margin: '0 0 12px', padding: '8px 12px', background: '#fffbeb', border: '1px solid #fef3c7', borderRadius: '9px', fontSize: '12px', color: '#92400e' }}>
+        ℹ️ {apiNotice}
+      </div>
+    )}
     <div className="chat-window" aria-live="polite" data-testid="chat-transcript">
       {messages.length === 0 ? <div className="coach-welcome"><div className="coach-orbit"><Sparkles size={21}/></div><div><strong>Hey, you’re in the right place.</strong><p>Money is a learnable thing. What’s on your mind?</p></div></div> : messages.map((message, index) => <div className={`chat-line ${message.role}`} key={`${message.role}-${index}`} data-testid={`chat-message-${index}`}><span className="chat-avatar">{message.role === 'student' ? 'You' : 'P'}</span><p>{message.text}</p></div>)}
       {busy && <div className="chat-line coach-line"><span className="chat-avatar">P</span><p className="typing-dots" aria-label="Penny is thinking"><i/><i/><i/></p></div>}

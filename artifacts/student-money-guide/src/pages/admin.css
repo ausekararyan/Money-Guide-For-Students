@@ -191,6 +191,7 @@
 }
 
 .admin-section > label,
+.admin-goal-setting label,
 .admin-login-form label {
   display: block;
   margin-bottom: 8px;
@@ -298,6 +299,171 @@
   color: #72867c;
   font-size: 12px;
   line-height: 1.5;
+}
+
+.admin-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.admin-empathy-stages-container {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #edf1ec;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-empathy-stages-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 2px;
+}
+
+.admin-empathy-stages-header h3 {
+  margin: 0 0 4px;
+  color: #203f35;
+  font-size: 14px;
+  font-weight: 720;
+}
+
+.admin-empathy-stages-header p {
+  margin: 0;
+  color: #73877d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid #d5e2d8;
+  border-radius: 9px;
+  background: #fdfefe;
+  color: #43655b;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 120ms ease;
+  flex-shrink: 0;
+}
+
+.admin-secondary-button:hover {
+  background: #f0f7f2;
+  color: #1f473c;
+  border-color: #b3c9ba;
+}
+
+.admin-empathy-stages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-stage-card {
+  border: 1px solid #e1e9e2;
+  border-radius: 13px;
+  background: #fafbf9;
+  padding: 14px 16px 12px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.admin-stage-card-active {
+  border-color: #5aa17f;
+  background: #f2f9f5;
+  box-shadow: 0 4px 18px rgba(46, 107, 79, 0.08);
+}
+
+.admin-stage-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.admin-stage-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-stage-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #e1ede4;
+  color: #265a45;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+
+.admin-stage-card-active .admin-stage-pill {
+  background: #235c43;
+  color: #ffffff;
+}
+
+.admin-stage-range-tag {
+  color: #5c796e;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.admin-stage-title {
+  color: #1b3d32;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-stage-active-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #d4ebd9;
+  color: #19523b;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.admin-stage-hint {
+  margin: 0 0 10px;
+  color: #6f8379;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.admin-stage-input-row textarea {
+  min-height: 58px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #ffffff;
+}
+
+.admin-stage-card-active .admin-stage-input-row textarea {
+  border-color: #83b9a0;
+}
+
+.admin-stage-input-row .admin-character-count {
+  margin-top: 4px;
 }
 
 .admin-save-row {

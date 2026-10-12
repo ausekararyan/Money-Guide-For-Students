@@ -62,3 +62,11 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   .hero > .coach .coach-disclaimer {font-size:7px;margin-top:6px}
 }
 .chat-error {margin:10px 0 0;padding:9px 11px;background:#fff1e8;border:1px solid #edd2c2;color:#8c4e37;border-radius:4px;font-size:11px;line-height:1.5}
+.coach-stages-bar {display:flex;align-items:center;gap:5px;margin:8px 0 10px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+.coach-stages-label {font-size:8px;font-weight:750;letter-spacing:1px;color:#7a8a7c;white-space:nowrap;margin-right:2px;flex-shrink:0}
+.coach-stage-btn {display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:5px;border:1px solid #ded6c5;background:#fcfbf7;color:#4f6458;font-size:8.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all 120ms ease;flex-shrink:0}
+.coach-stage-btn span {color:#8c9b8f;font-size:8px}
+.coach-stage-btn:hover {background:#edf3ea;color:#225240;border-color:#c4d3c1}
+.coach-stage-btn-active {background:#275b49;color:#ffffff;border-color:#1c4536}
+.coach-stage-btn-active span {color:#b7dfcf}
+.coach-stage-btn-active:hover {background:#1f4c3c;color:#ffffff}
