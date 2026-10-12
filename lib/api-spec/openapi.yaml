@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: money-coach
+    description: Educational student money coaching
 paths:
   /healthz:
     get:
@@ -24,6 +26,49 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /coach/chat:
+    post:
+      operationId: askMoneyCoach
+      tags: [money-coach]
+      summary: Ask Penny a personal finance question
+      description: Returns educational information about budgeting, saving, debt, and investing basics.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MoneyCoachChatInput"
+      responses:
+        "200":
+          description: Educational response from Penny
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MoneyCoachChatResponse"
+        "400":
+          description: Invalid chat request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: OpenAI is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: OpenAI key is not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +78,39 @@ components:
           type: string
       required:
         - status
+    MoneyCoachMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+          minLength: 1
+          maxLength: 1500
+      required: [role, content]
+    MoneyCoachChatInput:
+      type: object
+      properties:
+        messages:
+          type: array
+          minItems: 1
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/MoneyCoachMessage"
+      required: [messages]
+    MoneyCoachChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+          minLength: 1
+          maxLength: 1500
+      required: [reply]
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
 

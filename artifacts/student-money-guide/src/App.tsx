@@ -6,37 +6,42 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Coins, Compass, GraduationCap, Heart, Leaf, Menu, MessageCircle, Send, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
+import { askMoneyCoach } from '@workspace/api-client-react';
 
 const queryClient = new QueryClient();
 
 type Message = { role: 'student' | 'coach'; text: string };
 const prompts = ['How do I start a budget?', 'How much should I save?', 'I have student loan debt. Now what?', 'How does investing actually work?'];
 
-function answerFor(input: string) {
-  const q = input.toLowerCase();
-  if (/invest|stock|etf|market|broker/.test(q)) return 'Investing is a long-term way to put money to work, but it comes with risk and there are no guaranteed returns. Start by learning the basics: diversify rather than betting on one company, understand fees, and only consider money you will not need soon. Before investing, many people build a small cash buffer and handle high-interest debt. I can explain terms, but I can’t recommend specific investments.';
-  if (/debt|loan|credit|interest/.test(q)) return 'Debt can feel heavy, but a clear list is a solid first move. Write down each balance, interest rate, minimum payment, and due date. Keep making at least the minimums, then put any extra toward either the highest-rate balance (to reduce interest) or the smallest balance (for momentum). If payments feel unmanageable, your school’s financial aid office or a nonprofit credit counselor may help you understand options.';
-  if (/save|saving|emergency|buffer/.test(q)) return 'There is no magic starting number. Pick a small amount that fits your real life—even $5 each week builds the habit. Keep savings somewhere safe and easy to access, separate from everyday spending if that helps. Give the money a name, like “textbooks” or “unexpected bus ride,” then raise your target when your budget allows.';
-  if (/budget|spend|money|paycheck|income|rent/.test(q)) return 'A budget is just a plan for the money you have, not a test you can fail. Start with one month: note money coming in, fixed costs (like rent), flexible needs (food and transport), and the things you enjoy. Subtract expenses from income, then choose one small adjustment that feels realistic. You can use a notes app or a simple sheet—no fancy setup needed.';
-  return 'That is a good question to bring here. A useful first step is to name what feels most urgent: making a spending plan, starting a savings cushion, understanding debt, or learning investing basics. I can explain those topics in plain language, but I can’t make personal financial decisions for you. What part would you like to untangle first?';
-}
-
 function Coach({ embedded = false }: { embedded?: boolean }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
-  const sendMessage = (text: string) => {
+  const [error, setError] = useState<string | null>(null);
+  const sendMessage = async (text: string) => {
     const clean = text.trim();
     if (!clean || busy) return;
     setMessages((current) => [...current, { role: 'student', text: clean }]);
     setDraft('');
+    setError(null);
     setBusy(true);
-    window.setTimeout(() => {
-      setMessages((current) => [...current, { role: 'coach', text: answerFor(clean) }]);
+    const history = [
+      ...messages.slice(-11).map((message) => ({
+        role: message.role === 'student' ? 'user' as const : 'assistant' as const,
+        content: message.text,
+      })),
+      { role: 'user' as const, content: clean },
+    ];
+    try {
+      const response = await askMoneyCoach({ messages: history });
+      setMessages((current) => [...current, { role: 'coach', text: response.reply }]);
+    } catch {
+      setError('Penny couldn’t connect just now. Please try again in a moment.');
+    } finally {
       setBusy(false);
-    }, 450);
+    }
   };
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); sendMessage(draft); };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void sendMessage(draft); };
   return <section className={`coach ${embedded ? 'coach-embedded' : ''}`} id="coach" aria-labelledby="coach-title" data-testid="section-money-coach">
     <div className="coach-top"><div className="coach-badge"><MessageCircle size={19} strokeWidth={1.8}/></div><div><div className="eyebrow light-eyebrow">A little clarity, right here</div><h2 id="coach-title">Money questions?<br/><em>Start anywhere.</em></h2></div><span className="coach-online"><span/>Here to help</span></div>
     <p className="coach-intro">No jargon, no judgment. Ask a real-life money question and get a thoughtful place to begin.</p>
@@ -44,8 +49,9 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
       {messages.length === 0 ? <div className="coach-welcome"><div className="coach-orbit"><Sparkles size={21}/></div><div><strong>Hey, you’re in the right place.</strong><p>Money is a learnable thing. What’s on your mind?</p></div></div> : messages.map((message, index) => <div className={`chat-line ${message.role}`} key={`${message.role}-${index}`} data-testid={`chat-message-${index}`}><span className="chat-avatar">{message.role === 'student' ? 'You' : 'P'}</span><p>{message.text}</p></div>)}
       {busy && <div className="chat-line coach-line"><span className="chat-avatar">P</span><p className="typing-dots" aria-label="Penny is thinking"><i/><i/><i/></p></div>}
     </div>
+    {error && <p className="chat-error" role="alert">{error}</p>}
     <div className="prompt-label">TRY ASKING</div><div className="prompt-list">{prompts.map((prompt, index) => <button type="button" className="prompt-chip" key={prompt} onClick={() => sendMessage(prompt)} data-testid={`button-prompt-${index}`}>{prompt}<ArrowUpRight size={13}/></button>)}</div>
-    <form className="chat-form" onSubmit={submit}><label className="sr-only" htmlFor="coach-input">Ask a money question</label><input id="coach-input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type a money question…" data-testid="input-coach-question"/><button aria-label="Send question" type="submit" disabled={!draft.trim() || busy} data-testid="button-send-question"><Send size={17}/></button></form>
+    <form className="chat-form" onSubmit={submit}><label className="sr-only" htmlFor="coach-input">Ask a money question</label><input id="coach-input" value={draft} maxLength={1500} onChange={(e) => setDraft(e.target.value)} placeholder="Type a money question…" data-testid="input-coach-question"/><button aria-label="Send question" type="submit" disabled={!draft.trim() || busy} data-testid="button-send-question"><Send size={17}/></button></form>
     <p className="coach-disclaimer"><ShieldCheck size={14}/> For learning, not personal financial, tax, or investment advice.</p>
   </section>;
 }

@@ -61,3 +61,4 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   .hero > .coach .chat-form {margin-top:7px}
   .hero > .coach .coach-disclaimer {font-size:7px;margin-top:6px}
 }
+.chat-error {margin:10px 0 0;padding:9px 11px;background:#fff1e8;border:1px solid #edd2c2;color:#8c4e37;border-radius:4px;font-size:11px;line-height:1.5}
