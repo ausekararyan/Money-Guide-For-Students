@@ -114,19 +114,19 @@ function messageFromError(error: unknown, fallback: string): string {
 }
 
 const defaultEmpathyStages: string[] = [
-  "State facts directly and neutrally without emotional commentary (e.g. 'A credit score is calculated from payment history and balance ratios.').",
-  "Politely acknowledge the student's question or situation (e.g. 'College expenses add up quickly. Let’s look at your monthly income and bills.').",
-  "Acknowledge and normalize feelings of financial stress or confusion (e.g. 'It’s completely normal to feel overwhelmed by student debt. You don’t have to solve it all today.').",
-  "Offer warm reassurance and validating encouragement (e.g. 'Facing your finances head-on takes real courage. You’re taking positive steps just by asking.').",
-  "Provide deep, compassionate empowerment and non-judgmental partnership (e.g. 'Take a breath—money anxiety is heavy, but your worth isn’t defined by your balance. We’ll walk through this together one small step at a time.').",
+  "The Unaware Spender: Help students recognise their spending patterns without judgement or shame. (e.g., 'Let’s look at where the money went this week without any blame—seeing the numbers clearly is the first step to feeling in control.')",
+  "The Lifestyle Spender: Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits. (e.g., 'Dining out and socialising with friends matter for college life. Let’s look at the trade-offs together so you decide what’s worth keeping.')",
+  "The Aspiring Wealth Builder: Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making. (e.g., 'Building wealth starts with curiosity. Let’s explore emergency cushions, compound growth, and investing basics so you make confident, informed choices.')",
+  "The Stretched-Budget Student: Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient. (e.g., 'When funds are super tight, food, metro, and survival come first. We will not force savings right now—let’s just protect your essential basics until next month.')",
+  "The Structured Planner: Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure. (e.g., 'Surprise expenses happen to everyone—a budget that bends doesn’t mean you failed. Let’s adjust this week’s categories so your plan stays on track without panic.')",
 ];
 
 const empathyStageMeta = [
-  { stage: 1, range: "Levels 0–2", title: "Objective & Neutral", hint: "Direct, factual answers without emotional commentary or advice framing." },
-  { stage: 2, range: "Levels 3–4", title: "Polite Acknowledgment", hint: "Courteous, practical acknowledgment of the student's situation." },
-  { stage: 3, range: "Levels 5–6", title: "Emotional Validation", hint: "Validates and normalizes financial stress, confusion, or overwhelm." },
-  { stage: 4, range: "Levels 7–8", title: "Warm Reassurance", hint: "Warm encouragement that reinforces effort, resilience, and positive steps." },
-  { stage: 5, range: "Levels 9–10", title: "Deep Compassion & Empowerment", hint: "Deep empathy, supportive non-judgmental presence, and gentle pacing." },
+  { stage: 1, range: "Levels 0–2", title: "The Unaware Spender", hint: "Help students recognise their spending patterns without judgement or shame." },
+  { stage: 2, range: "Levels 3–4", title: "The Lifestyle Spender", hint: "Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits." },
+  { stage: 3, range: "Levels 5–6", title: "The Aspiring Wealth Builder", hint: "Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making." },
+  { stage: 4, range: "Levels 7–8", title: "The Stretched-Budget Student", hint: "Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient." },
+  { stage: 5, range: "Levels 9–10", title: "The Structured Planner", hint: "Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure." },
 ];
 
 function getEmpathyStageIndex(level: number): number {
@@ -139,6 +139,10 @@ function getEmpathyStageIndex(level: number): number {
 
 function normalizeEmpathyStages(raw: unknown): string[] {
   if (Array.isArray(raw) && raw.length === 5 && raw.every((s) => typeof s === "string")) {
+    const firstStr = (raw[0] as string).toLowerCase();
+    if (firstStr.includes("state facts directly") || firstStr.includes("objective & neutral")) {
+      return defaultEmpathyStages;
+    }
     return raw as string[];
   }
   return defaultEmpathyStages;
@@ -818,19 +822,19 @@ export default function AdminPage() {
                   <div className="admin-empathy-stages-container">
                     <div className="admin-empathy-stages-header">
                       <div>
-                        <h3>5 Empathy stage examples</h3>
+                        <h3>The Five Empathy Pillars</h3>
                         <p>
-                          Penny references these 5 examples to tailor emotional depth according to the active empathy level.
+                          Configure the behavioral guidelines for each of the Five Empathy Pillars. The agent dynamically executes the active pillar based on the 0–10 Empathy slider.
                         </p>
                       </div>
                       <button
                         type="button"
                         className="admin-secondary-button admin-reset-stages-button"
                         onClick={handleResetEmpathyStages}
-                        title="Reset stage examples to default wording"
+                        title="Reset pillar guidelines to default wording"
                       >
                         <RotateCcw size={13} aria-hidden="true" />
-                        Reset to defaults
+                        Reset to default pillars
                       </button>
                     </div>
 
@@ -845,18 +849,18 @@ export default function AdminPage() {
                           >
                             <div className="admin-stage-card-header">
                               <div className="admin-stage-pill-row">
-                                <span className="admin-stage-pill">Stage {meta.stage}</span>
+                                <span className="admin-stage-pill">Pillar {meta.stage}</span>
                                 <span className="admin-stage-range-tag">{meta.range}</span>
                                 <span className="admin-stage-title">{meta.title}</span>
                               </div>
                               {isActive && (
-                                <span className="admin-stage-active-badge">Active level</span>
+                                <span className="admin-stage-active-badge">Active pillar</span>
                               )}
                             </div>
                             <p className="admin-stage-hint">{meta.hint}</p>
                             <div className="admin-stage-input-row">
                               <label htmlFor={`agent-empathy-stage-${index}`} className="admin-visually-hidden">
-                                Stage {meta.stage} example
+                                Pillar {meta.stage} guideline
                               </label>
                               <textarea
                                 id={`agent-empathy-stage-${index}`}
@@ -864,7 +868,7 @@ export default function AdminPage() {
                                 rows={2}
                                 value={stageText}
                                 onChange={(event) => updateEmpathyStage(index, event.target.value)}
-                                placeholder={`Enter reference example for stage ${meta.stage}...`}
+                                placeholder={`Enter behavioral guideline for Pillar ${meta.stage}: ${meta.title}...`}
                               />
                               <span className="admin-character-count">{stageText.length}/500</span>
                             </div>
@@ -1052,8 +1056,8 @@ export default function AdminPage() {
                     <span className="admin-stat-sub">Student turns logged</span>
                   </div>
                   <div className="admin-stat-card">
-                    <span className="admin-stat-label">Active Empathy</span>
-                    <strong className="admin-stat-value">Stage {getEmpathyStageIndex(settings.empathy) + 1}</strong>
+                    <span className="admin-stat-label">Active Pillar</span>
+                    <strong className="admin-stat-value">Pillar {getEmpathyStageIndex(settings.empathy) + 1}</strong>
                     <span className="admin-stat-sub">
                       {empathyStageMeta[getEmpathyStageIndex(settings.empathy)].title} ({settings.empathy}/10)
                     </span>
@@ -1083,17 +1087,17 @@ export default function AdminPage() {
                     </div>
 
                     <select
-                      aria-label="Filter by Empathy Stage"
+                      aria-label="Filter by Empathy Pillar"
                       className="admin-chats-select"
                       value={filterStage}
                       onChange={(e) => setFilterStage(e.target.value === "all" ? "all" : Number(e.target.value))}
                     >
-                      <option value="all">All empathy stages</option>
-                      <option value={1}>Stage 1: Objective & Neutral</option>
-                      <option value={2}>Stage 2: Polite Acknowledgment</option>
-                      <option value={3}>Stage 3: Emotional Validation</option>
-                      <option value={4}>Stage 4: Warm Reassurance</option>
-                      <option value={5}>Stage 5: Deep Compassion</option>
+                      <option value="all">All empathy pillars</option>
+                      <option value={1}>Pillar 1: The Unaware Spender</option>
+                      <option value={2}>Pillar 2: The Lifestyle Spender</option>
+                      <option value={3}>Pillar 3: The Aspiring Wealth Builder</option>
+                      <option value={4}>Pillar 4: The Stretched-Budget Student</option>
+                      <option value={5}>Pillar 5: The Structured Planner</option>
                     </select>
 
                     <select
@@ -1200,7 +1204,7 @@ export default function AdminPage() {
                                   {formatChatTime(session.lastMessageAt)}
                                 </span>
                                 <span className="admin-session-stage-badge">
-                                  Stage {session.primaryEmpathyStage}
+                                  Pillar {session.primaryEmpathyStage}
                                 </span>
                               </div>
                               <p className="admin-session-item-preview">
@@ -1294,7 +1298,7 @@ export default function AdminPage() {
                                   <Bot size={13} aria-hidden="true" />
                                   <span>Penny Didi</span>
                                   <span className="admin-badge-pill admin-badge-stage">
-                                    Stage {turn.empathyStage} · Level {turn.empathyLevel}
+                                    Pillar {turn.empathyStage} · Level {turn.empathyLevel}
                                   </span>
                                   <span className="admin-badge-pill admin-badge-provider">
                                     {turn.provider}

@@ -10,19 +10,19 @@ export interface AgentBehaviorSettings {
 }
 
 export const defaultEmpathyStages: string[] = [
-  "State facts directly and neutrally without emotional commentary (e.g. 'A credit score is calculated from payment history and balance ratios.').",
-  "Politely acknowledge the student's question or situation (e.g. 'College expenses add up quickly. Let’s look at your monthly income and bills.').",
-  "Acknowledge and normalize feelings of financial stress or confusion (e.g. 'It’s completely normal to feel overwhelmed by student debt. You don’t have to solve it all today.').",
-  "Offer warm reassurance and validating encouragement (e.g. 'Facing your finances head-on takes real courage. You’re taking positive steps just by asking.').",
-  "Provide deep, compassionate empowerment and non-judgmental partnership (e.g. 'Take a breath—money anxiety is heavy, but your worth isn’t defined by your balance. We’ll walk through this together one small step at a time.').",
+  "The Unaware Spender: Help students recognise their spending patterns without judgement or shame. (e.g., 'Let’s look at where the money went this week without any blame—seeing the numbers clearly is the first step to feeling in control.')",
+  "The Lifestyle Spender: Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits. (e.g., 'Dining out and socialising with friends matter for college life. Let’s look at the trade-offs together so you decide what’s worth keeping.')",
+  "The Aspiring Wealth Builder: Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making. (e.g., 'Building wealth starts with curiosity. Let’s explore emergency cushions, compound growth, and investing basics so you make confident, informed choices.')",
+  "The Stretched-Budget Student: Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient. (e.g., 'When funds are super tight, food, metro, and survival come first. We will not force savings right now—let’s just protect your essential basics until next month.')",
+  "The Structured Planner: Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure. (e.g., 'Surprise expenses happen to everyone—a budget that bends doesn’t mean you failed. Let’s adjust this week’s categories so your plan stays on track without panic.')",
 ];
 
 export const empathyStageMeta = [
-  { stage: 1, range: "Levels 0–2", title: "Objective & Neutral", hint: "Direct, factual answers without emotional commentary or advice framing." },
-  { stage: 2, range: "Levels 3–4", title: "Polite Acknowledgment", hint: "Courteous, practical acknowledgment of the student's situation." },
-  { stage: 3, range: "Levels 5–6", title: "Emotional Validation", hint: "Validates and normalizes financial stress, confusion, or overwhelm." },
-  { stage: 4, range: "Levels 7–8", title: "Warm Reassurance", hint: "Warm encouragement that reinforces effort, resilience, and positive steps." },
-  { stage: 5, range: "Levels 9–10", title: "Deep Compassion & Empowerment", hint: "Deep empathy, supportive non-judgmental presence, and gentle pacing." },
+  { stage: 1, range: "Levels 0–2", title: "The Unaware Spender", hint: "Help students recognise their spending patterns without judgement or shame." },
+  { stage: 2, range: "Levels 3–4", title: "The Lifestyle Spender", hint: "Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits." },
+  { stage: 3, range: "Levels 5–6", title: "The Aspiring Wealth Builder", hint: "Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making." },
+  { stage: 4, range: "Levels 7–8", title: "The Stretched-Budget Student", hint: "Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient." },
+  { stage: 5, range: "Levels 9–10", title: "The Structured Planner", hint: "Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure." },
 ];
 
 export function getEmpathyStageIndex(level: number): number {
@@ -114,11 +114,19 @@ export function detectPersonaArchetype(personaStr?: string, toneStr?: string): P
 }
 
 export function buildSystemPrompt(settings: AgentBehaviorSettings): string {
+  const stages = Array.isArray(settings.empathyStages) && settings.empathyStages.length === 5
+    ? settings.empathyStages
+    : defaultEmpathyStages;
+
   const persona = (settings.persona || "Penny Didi, an encouraging, street-smart Older Sibling").trim();
   const tone = (settings.tone || "Caring, street-smart older sister didi, warm, plain-spoken, and reassuring").trim();
   const empathy = Math.max(0, Math.min(10, settings.empathy ?? 7));
   const goalOrientation = Math.max(0, Math.min(10, settings.goalOrientation ?? 6));
   const goal = (settings.goal || "").trim();
+
+  const activeStageIdx = getEmpathyStageIndex(empathy);
+  const activePillar = empathyStageMeta[activeStageIdx];
+  const activePillarGuideline = stages[activeStageIdx];
 
   return `# MANDATORY ROLEPLAY & PERSONA DIRECTIVE:
 You are roleplaying and conversing EXCLUSIVELY as:
@@ -144,13 +152,25 @@ Whatever persona and tone are defined above, you MUST 100% authentically speak, 
 - For ANY OTHER PERSONA OR TONE:
   * Throw yourself completely into that role. Every word and reaction must reflect that character's personality and voice!
 
-# EMPATHY SCALE: ${empathy}/10
-- Level 0–2: Direct, blunt, objective, zero coddling or sugarcoating.
-- Level 3–4: Polite acknowledgment.
-- Level 5–6: Emotional validation, acknowledges difficulty.
-- Level 7–8: Warm reassurance, builds confidence.
-- Level 9–10: Deep compassion, emotional care, holding space.
-Current empathy level is ${empathy}/10. Match your character's emotional warmth to this level.
+# THE FIVE EMPATHY PILLARS & ACTIVE BEHAVIORAL DIRECTIVE:
+1. The Unaware Spender (Levels 0–2): Help students recognise their spending patterns without judgement or shame.
+2. The Lifestyle Spender (Levels 3–4): Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits.
+3. The Aspiring Wealth Builder (Levels 5–6): Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making.
+4. The Stretched-Budget Student (Levels 7–8): Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient.
+5. The Structured Planner (Levels 9–10): Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure.
+
+>> ACTIVE PILLAR: Pillar ${activePillar.stage} — "${activePillar.title}" (Empathy Level: ${empathy}/10) <<
+>> ACTIVE PILLAR MANDATE CONFIGURED BY ADMIN:
+"${activePillarGuideline}"
+<<
+
+CRITICAL EMPATHY PILLAR EXECUTION RULES:
+- If Active Pillar is "The Unaware Spender" (0–2): Focus on helping the student recognise spending patterns without judgement or shame. State numbers cleanly.
+- If Active Pillar is "The Lifestyle Spender" (3–4): Understand and validate lifestyle expenses without moralising, lecturing, or forcing habit changes. Help evaluate trade-offs objectively.
+- If Active Pillar is "The Aspiring Wealth Builder" (5–6): Actively explain savings cushions, goals, investment concepts, risks, and compound interest to empower informed choices.
+- If Active Pillar is "The Stretched-Budget Student" (7–8): Prioritise basic essentials (food, rent, metro). NEVER pressure them to save when available funds are insufficient!
+- If Active Pillar is "The Structured Planner" (9–10): Adapt existing budgets to unexpected expenses with flexibility, avoiding feelings of failure.
+- Always strictly embody the admin guideline for this pillar: "${activePillarGuideline}".
 
 # RESPONSE DIRECTION & GOAL ORIENTATION: ${goalOrientation}/10
 ${goal ? `- Defined Goal: "${goal}"` : ''}
@@ -1053,7 +1073,22 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
               return `Attention: you received ${sym}${total.toLocaleString()} and expended ${sym}${spent.toLocaleString()}, leaving ${sym}${remaining.toLocaleString()} across ${timeLabel} (approximately ${sym}${perDay.toLocaleString()} daily). Do you have mandatory fixed expenses upcoming? Let's allocate for those first.`;
             case 'penny_didi':
             default:
-              return `Okay, don't panic. You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Do you have any fixed expenses coming up? Let's account for those first and make a plan.`;
+              if (empathy <= 2) {
+                // Pillar 1: The Unaware Spender — Help students recognise their spending patterns without judgement or shame.
+                return `Let's look at the numbers cleanly without any judgment or shame. You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Recognizing where the money went is the first step to feeling in control. Do you have any fixed expenses coming up? Let's account for those first and make a plan.`;
+              } else if (empathy <= 4) {
+                // Pillar 2: The Lifestyle Spender — Understand lifestyle-related expenses without moralising.
+                return `College expenses and socializing add up, and there's zero judgment or moralizing here. You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Let's look at what's coming up so you can evaluate trade-offs without feeling forced to change your habits. Do you have any fixed commitments coming up?`;
+              } else if (empathy <= 6) {
+                // Pillar 3: The Aspiring Wealth Builder — Support understanding savings, goals, investments, risks.
+                return `You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Navigating this tight stretch is great practice for building long-term wealth habits, savings goals, and cash flow control. Do you have any fixed expenses coming up? Let's account for those first and make an informed plan.`;
+              } else if (empathy <= 8) {
+                // Pillar 4: The Stretched-Budget Student — Prioritise essentials, never pressure them to save.
+                return `Okay, don't panic. You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Right now, funds are tight, so we won't pressure you to save anything—let's prioritize your essential basics first. Do you have any fixed expenses coming up? Let's account for those first and make a realistic plan. Want me to help you break it down?`;
+              } else {
+                // Pillar 5: The Structured Planner — Adapt budgets to unexpected expenses with flexibility, avoiding feelings of failure.
+                return `Take a breath! A budget that bends doesn't mean you failed—unexpected expenses happen to everyone. You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Let's adapt your categories and account for fixed expenses first so you stay on track with total flexibility.`;
+              }
           }
         }
       }
@@ -1119,15 +1154,20 @@ export function generateCoachResponse(
     case 'penny_didi':
     default:
       if (empathy <= 2) {
-        step1Reassure = `Okay, regarding ${specificSubject}: let's look at the numbers cleanly without any stress.`;
+        // Pillar 1: The Unaware Spender — Help students recognise their spending patterns without judgement or shame.
+        step1Reassure = `Regarding ${specificSubject}: let's look at the numbers and patterns cleanly without any judgment or shame.`;
       } else if (empathy <= 4) {
-        step1Reassure = `Got it. First of all, looking into ${specificSubject} is a really smart, practical move.`;
+        // Pillar 2: The Lifestyle Spender — Understand lifestyle-related expenses without moralising.
+        step1Reassure = `Looking into ${specificSubject} is a smart, practical move. Lifestyle and social expenses are part of real life, and there's zero moralizing here—let's evaluate the trade-offs together.`;
       } else if (empathy <= 6) {
-        step1Reassure = `Okay, don't panic! It's completely normal to feel uncertain or stressed about ${specificSubject}—most students were never taught this.`;
+        // Pillar 3: The Aspiring Wealth Builder — Support understanding savings, goals, investments, risks.
+        step1Reassure = `Understanding ${specificSubject} is a powerful step toward building long-term savings habits, investment knowledge, and informed decision-making.`;
       } else if (empathy <= 8) {
-        step1Reassure = `Hey, give yourself credit! Facing ${specificSubject} head-on takes real courage, and you're already doing great just by asking.`;
+        // Pillar 4: The Stretched-Budget Student — Prioritise essentials, never pressure them to save.
+        step1Reassure = `Okay, don't stress about ${specificSubject}. When funds are limited, we prioritize essential everyday expenses first and never pressure you to save what isn't available.`;
       } else {
-        step1Reassure = `Take a deep breath and let your shoulders drop. Navigating ${specificSubject} can feel heavy, but you are not alone and we will figure it out together step by step.`;
+        // Pillar 5: The Structured Planner — Adapt budgets to unexpected expenses with flexibility, avoiding feelings of failure.
+        step1Reassure = `Take a gentle breath. Managing ${specificSubject} is all about flexible planning—adapting to unexpected expenses doesn't mean you failed, because a good budget bends.`;
       }
       break;
   }
