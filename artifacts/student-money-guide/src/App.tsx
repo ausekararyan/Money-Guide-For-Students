@@ -183,7 +183,6 @@ function Coach() {
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [apiNotice, setApiNotice] = useState<string | null>(null);
 
 
   // Auto-open chatbot after 2.5s delay when user lands on webpage
@@ -307,7 +306,6 @@ function Coach() {
     setMessages([getIntroMessageForProfile(personaProfile)]);
     setDraft('');
     setError(null);
-    setApiNotice(null);
   };
 
   const chatWindowRef = useRef<HTMLDivElement>(null);
@@ -399,7 +397,6 @@ function Coach() {
     setMessages((current) => [...current, { role: 'student', text: clean }]);
     setDraft('');
     setError(null);
-    setApiNotice(null);
     setBusy(true);
 
     // Always fetch fresh settings directly from storage to ensure persona, tone, API key and stage examples are up to date
@@ -427,9 +424,7 @@ function Coach() {
       if (freshSettings.apiKey && freshSettings.apiKey.trim().length > 0) {
         reply = await generateCoachResponseAsync(clean, history, freshSettings);
         const notice = getLastApiNotice();
-        if (notice && notice.type === 'warning') {
-          setApiNotice(notice.message);
-        } else if (notice && notice.type === 'success') {
+        if (notice && notice.type === 'success') {
           usedProvider = freshSettings.apiProvider || (freshSettings.apiKey?.startsWith('sk-') ? 'openai' : 'gemini');
           usedModel = notice.message;
         }
@@ -552,12 +547,6 @@ function Coach() {
             </button>
           </div>
         </div>
-
-        {apiNotice && (
-          <div className="penny-notice-bar">
-            ℹ️ {apiNotice}
-          </div>
-        )}
 
         {/* Messages Body */}
         <div

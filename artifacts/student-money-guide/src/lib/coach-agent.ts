@@ -479,11 +479,22 @@ export async function generateCoachResponseAsync(
           const errJson = await res.json().catch(() => null);
           const errMsg = errJson?.error?.message || `HTTP ${res.status}`;
           console.warn(`[Penny Coach] Gemini API error (${res.status}): ${errMsg}`);
-          lastApiNotice = { type: 'warning', message: `Gemini API: ${errMsg}. Using built-in engine.` };
+          if (res.status === 400 && String(errMsg).toLowerCase().includes("api key not valid")) {
+            // Automatically clean out invalid API key from localStorage so it doesn't keep failing
+            try {
+              const raw = localStorage.getItem('pennywise_agent_settings');
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                delete parsed.apiKey;
+                localStorage.setItem('pennywise_agent_settings', JSON.stringify(parsed));
+              }
+            } catch {}
+          }
+          lastApiNotice = null;
           break; // Don't retry invalid keys
         } catch (err) {
           console.warn(`[Penny Coach] Gemini network error:`, err);
-          lastApiNotice = { type: 'warning', message: "Gemini connection error. Using built-in engine." };
+          lastApiNotice = null;
           break;
         }
       }
@@ -525,13 +536,20 @@ export async function generateCoachResponseAsync(
         const errJson = await res.json().catch(() => null);
         const errMsg = errJson?.error?.message || `HTTP ${res.status}`;
         console.warn(`[Penny Coach] OpenAI API error: ${errMsg}`);
-        lastApiNotice = { type: 'warning', message: `OpenAI API: ${errMsg}. Using built-in engine.` };
+        if (res.status === 401 || (res.status === 400 && String(errMsg).toLowerCase().includes("invalid"))) {
+          try {
+            const raw = localStorage.getItem('pennywise_agent_settings');
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              delete parsed.apiKey;
+              localStorage.setItem('pennywise_agent_settings', JSON.stringify(parsed));
+            }
+          } catch {}
+        }
+        lastApiNotice = null;
       } catch (err) {
         console.warn(`[Penny Coach] OpenAI request error (likely CORS):`, err);
-        lastApiNotice = {
-          type: 'warning',
-          message: "OpenAI browser call blocked (CORS). We recommend Google Gemini (free at ai.google.dev). Using built-in engine.",
-        };
+        lastApiNotice = null;
       }
     }
   }
