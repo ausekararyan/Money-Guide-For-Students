@@ -27,9 +27,30 @@ export interface RecordedChatSession {
 }
 
 const STORAGE_KEY = "pennywise_recorded_chats";
-const SEEDED_KEY = "pennywise_chats_seeded_v2";
+const SEEDED_KEY = "pennywise_chats_seeded_v_original_193";
 const ACTIVE_SESSION_KEY = "pennywise_active_session_id";
 const ACTIVE_MESSAGES_KEY = "pennywise_current_chat_session";
+
+export const SYNTHETIC_SESSION_IDS = new Set([
+  "sess_ref_framework_5000",
+  "sess_pillar1_unaware_spender",
+  "sess_pillar2_lifestyle_spender",
+  "sess_pillar3_wealth_builder",
+  "sess_pillar4_stretched_budget",
+  "sess_pillar5_structured_planner",
+  "sess_persona_rude_aunty",
+  "sess_persona_child",
+  "sess_persona_drill_sergeant",
+  "sess_persona_sarcastic",
+  "sess_domain_offtopic_twist",
+  "sess_inactivity_check",
+]);
+
+export function isSyntheticTurn(turn: { id?: string; sessionId?: string }): boolean {
+  if (turn.id && turn.id.startsWith("seed_turn_")) return true;
+  if (turn.sessionId && SYNTHETIC_SESSION_IDS.has(turn.sessionId)) return true;
+  return false;
+}
 
 /**
  * Get or initialize current conversation session ID
@@ -138,33 +159,43 @@ export function getRecordedChatTurns(): RecordedChatTurn[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const seedVersion = localStorage.getItem(SEEDED_KEY);
-    if (raw) {
+
+    if (seedVersion === "cleared") {
+      return [];
+    }
+
+    if (seedVersion === "v_original_193" && raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        if (seedVersion === "cleared" && parsed.length === 0) {
-          return [];
+        const clean = parsed.filter((t) => !isSyntheticTurn(t));
+        if (clean.length !== parsed.length) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
         }
-        if (seedVersion === "v2" && parsed.length >= SEED_RECORDED_CHATS.length) {
-          return parsed;
-        }
-
-        // If from older seed or missing turns, merge so all 193 original chats are present without losing newer turns
-        const existingIds = new Set(parsed.map((p: any) => p.id));
-        const missingFromSeed = SEED_RECORDED_CHATS.filter((s) => !existingIds.has(s.id));
-        const combined = [...parsed, ...missingFromSeed];
-        combined.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(combined));
-        localStorage.setItem(SEEDED_KEY, "v2");
-        return combined;
+        return clean;
       }
     }
 
-    // Fresh visit: initialize with all 193 pre-recorded conversations
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_RECORDED_CHATS));
-    localStorage.setItem(SEEDED_KEY, "v2");
-    return [...SEED_RECORDED_CHATS];
+    // Reset strictly to the authentic original 193 turns from CSV:
+    let extraUserTurns: RecordedChatTurn[] = [];
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          const seedIds = new Set(SEED_RECORDED_CHATS.map((s) => s.id));
+          extraUserTurns = parsed.filter(
+            (t) => !isSyntheticTurn(t) && !seedIds.has(t.id) && String(t.id).startsWith("chat_")
+          );
+        }
+      } catch {}
+    }
+
+    const cleanList = [...extraUserTurns, ...SEED_RECORDED_CHATS.filter((t) => !isSyntheticTurn(t))];
+    cleanList.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanList));
+    localStorage.setItem(SEEDED_KEY, "v_original_193");
+    return cleanList;
   } catch {}
-  return [...SEED_RECORDED_CHATS];
+  return [...SEED_RECORDED_CHATS.filter((t) => !isSyntheticTurn(t))];
 }
 
 /**

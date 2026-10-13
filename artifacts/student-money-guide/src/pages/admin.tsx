@@ -84,6 +84,7 @@ import {
   deleteRecordedChatSession,
   exportChatsAsJSON,
   exportChatsAsCSV,
+  isSyntheticTurn,
   type RecordedChatSession,
   type RecordedChatTurn,
 } from "../lib/chat-recorder";
@@ -197,14 +198,15 @@ export default function AdminPage() {
   const [clearing, setClearing] = useState(false);
 
   const loadSessions = async () => {
-    let localSessions = getRecordedChatSessions();
+    let localSessions = getRecordedChatSessions().filter((s) => !isSyntheticTurn({ sessionId: s.sessionId }));
     try {
       const serverRes = await getRecordedChats();
       if (serverRes?.records && serverRes.records.length > 0) {
+        const cleanServerRecords = serverRes.records.filter((r) => !isSyntheticTurn(r));
         const existingTurnIds = new Set(localSessions.flatMap((s) => s.turns.map((t) => t.id)));
-        const missingTurns = serverRes.records.filter((c) => !existingTurnIds.has(c.id));
+        const missingTurns = cleanServerRecords.filter((c) => !existingTurnIds.has(c.id));
         if (missingTurns.length > 0) {
-          const allTurns = [...localSessions.flatMap((s) => s.turns), ...missingTurns];
+          const allTurns = [...localSessions.flatMap((s) => s.turns), ...missingTurns].filter((t) => !isSyntheticTurn(t));
           const sessionMap = new Map<string, RecordedChatTurn[]>();
           for (const turn of allTurns) {
             const list = sessionMap.get(turn.sessionId) || [];

@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import type { RecordChatInput } from "@workspace/api-zod";
 import { db, chatLogsTable, type ChatLog } from "@workspace/db";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, inArray } from "drizzle-orm";
 import { SEED_STORED_CHAT_RECORDS } from "./seed-chats";
 
 export interface StoredChatRecord {
@@ -20,6 +20,27 @@ export interface StoredChatRecord {
   createdAt: string;
 }
 
+export const SYNTHETIC_SESSION_IDS = new Set([
+  "sess_ref_framework_5000",
+  "sess_pillar1_unaware_spender",
+  "sess_pillar2_lifestyle_spender",
+  "sess_pillar3_wealth_builder",
+  "sess_pillar4_stretched_budget",
+  "sess_pillar5_structured_planner",
+  "sess_persona_rude_aunty",
+  "sess_persona_child",
+  "sess_persona_drill_sergeant",
+  "sess_persona_sarcastic",
+  "sess_domain_offtopic_twist",
+  "sess_inactivity_check",
+]);
+
+export function isSyntheticTurn(turn: { id?: string; sessionId?: string }): boolean {
+  if (turn.id && turn.id.startsWith("seed_turn_")) return true;
+  if (turn.sessionId && SYNTHETIC_SESSION_IDS.has(turn.sessionId)) return true;
+  return false;
+}
+
 function resolveDataFilePath(): string {
   const possiblePaths = [
     path.resolve(process.cwd(), "artifacts/api-server/data/recorded-chats.json"),
@@ -33,7 +54,6 @@ function resolveDataFilePath(): string {
     }
   }
 
-  // Default to first path and ensure directory exists
   const target = possiblePaths[0];
   try {
     const dir = path.dirname(target);
@@ -51,15 +71,16 @@ function loadPersistedChatLogs(): StoredChatRecord[] {
       const content = fs.readFileSync(filePath, "utf-8");
       const parsed = JSON.parse(content);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        const clean = parsed.filter((r) => !isSyntheticTurn(r));
+        if (clean.length > 0) return clean;
       }
     }
   } catch (err) {
     console.warn("[Penny ChatLogger] Could not read persisted file:", err);
   }
 
-  // Fallback to seed records
-  return [...SEED_STORED_CHAT_RECORDS];
+  // Fallback to the authentic 193 original records
+  return SEED_STORED_CHAT_RECORDS.filter((r) => !isSyntheticTurn(r));
 }
 
 function persistChatLogs(records: StoredChatRecord[]): void {
@@ -69,14 +90,23 @@ function persistChatLogs(records: StoredChatRecord[]): void {
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(filePath, JSON.stringify(records, null, 2), "utf-8");
+    const clean = records.filter((r) => !isSyntheticTurn(r));
+    fs.writeFileSync(filePath, JSON.stringify(clean, null, 2), "utf-8");
   } catch (err) {
     console.warn("[Penny ChatLogger] Could not persist chat logs to disk:", err);
   }
 }
 
-// In-memory cache seeded with pre-recorded reference conversations and pillars
+// In-memory cache loaded with only original 193 recorded chats
 const memoryLogs: StoredChatRecord[] = loadPersistedChatLogs();
+
+// Clean out any synthetic records from DB if database is connected
+setTimeout(async () => {
+  try {
+    const syntheticArray = Array.from(SYNTHETIC_SESSION_IDS);
+    await db.delete(chatLogsTable).where(inArray(chatLogsTable.sessionId, syntheticArray));
+  } catch {}
+}, 2000);
 
 export async function logChatTurn(input: RecordChatInput): Promise<StoredChatRecord> {
   const fallbackRecord: StoredChatRecord = {
@@ -143,9 +173,11 @@ export async function logChatTurn(input: RecordChatInput): Promise<StoredChatRec
 export async function getRecordedChatLogs(): Promise<StoredChatRecord[]> {
   const mergedMap = new Map<string, StoredChatRecord>();
 
-  // Include all memory / seed logs first
+  // Include only authentic memory logs
   for (const log of memoryLogs) {
-    mergedMap.set(log.id, log);
+    if (!isSyntheticTurn(log)) {
+      mergedMap.set(log.id, log);
+    }
   }
 
   try {
@@ -153,24 +185,26 @@ export async function getRecordedChatLogs(): Promise<StoredChatRecord[]> {
       .select()
       .from(chatLogsTable)
       .orderBy(desc(chatLogsTable.createdAt))
-      .limit(500);
+      .limit(1000);
 
     if (rows && rows.length > 0) {
       for (const row of rows as ChatLog[]) {
-        mergedMap.set(String(row.id), {
-          id: String(row.id),
-          sessionId: row.sessionId,
-          studentMessage: row.studentMessage,
-          coachReply: row.coachReply,
-          empathyLevel: row.empathyLevel,
-          empathyStage: row.empathyStage,
-          stageTitle: row.stageTitle ?? undefined,
-          goalOrientation: row.goalOrientation ?? undefined,
-          goal: row.goal ?? undefined,
-          provider: row.provider,
-          model: row.model ?? undefined,
-          createdAt: row.createdAt.toISOString(),
-        });
+        if (!isSyntheticTurn({ id: String(row.id), sessionId: row.sessionId })) {
+          mergedMap.set(String(row.id), {
+            id: String(row.id),
+            sessionId: row.sessionId,
+            studentMessage: row.studentMessage,
+            coachReply: row.coachReply,
+            empathyLevel: row.empathyLevel,
+            empathyStage: row.empathyStage,
+            stageTitle: row.stageTitle ?? undefined,
+            goalOrientation: row.goalOrientation ?? undefined,
+            goal: row.goal ?? undefined,
+            provider: row.provider,
+            model: row.model ?? undefined,
+            createdAt: row.createdAt.toISOString(),
+          });
+        }
       }
     }
   } catch (err) {
