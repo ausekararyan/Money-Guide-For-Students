@@ -27,7 +27,7 @@ export interface RecordedChatSession {
 }
 
 const STORAGE_KEY = "pennywise_recorded_chats";
-const SEEDED_KEY = "pennywise_chats_seeded_v1";
+const SEEDED_KEY = "pennywise_chats_seeded_v2";
 const ACTIVE_SESSION_KEY = "pennywise_active_session_id";
 const ACTIVE_MESSAGES_KEY = "pennywise_current_chat_session";
 
@@ -137,22 +137,31 @@ export async function recordChatTurn(turn: Omit<RecordedChatTurn, "id" | "create
 export function getRecordedChatTurns(): RecordedChatTurn[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const hasSeeded = localStorage.getItem(SEEDED_KEY);
+    const seedVersion = localStorage.getItem(SEEDED_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        if (parsed.length > 0) {
+        if (seedVersion === "cleared" && parsed.length === 0) {
+          return [];
+        }
+        if (seedVersion === "v2" && parsed.length >= SEED_RECORDED_CHATS.length) {
           return parsed;
         }
-        if (hasSeeded === "true") {
-          return []; // Explicitly cleared by user
-        }
+
+        // If from older seed or missing turns, merge so all 193 original chats are present without losing newer turns
+        const existingIds = new Set(parsed.map((p: any) => p.id));
+        const missingFromSeed = SEED_RECORDED_CHATS.filter((s) => !existingIds.has(s.id));
+        const combined = [...parsed, ...missingFromSeed];
+        combined.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(combined));
+        localStorage.setItem(SEEDED_KEY, "v2");
+        return combined;
       }
     }
 
-    // Unseeded / fresh visit: initialize with all pre-recorded conversations
+    // Fresh visit: initialize with all 193 pre-recorded conversations
     localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_RECORDED_CHATS));
-    localStorage.setItem(SEEDED_KEY, "true");
+    localStorage.setItem(SEEDED_KEY, "v2");
     return [...SEED_RECORDED_CHATS];
   } catch {}
   return [...SEED_RECORDED_CHATS];
@@ -200,7 +209,7 @@ export function getRecordedChatSessions(): RecordedChatSession[] {
 export function clearAllRecordedChats(): void {
   try {
     localStorage.setItem(STORAGE_KEY, "[]");
-    localStorage.setItem(SEEDED_KEY, "true");
+    localStorage.setItem(SEEDED_KEY, "cleared");
     localStorage.removeItem(ACTIVE_MESSAGES_KEY);
     window.dispatchEvent(new CustomEvent("pennywise:chat-recorded", { detail: null }));
   } catch {}
