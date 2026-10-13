@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type FormEvent, type ReactNode } from 'react';
+import { useState, useEffect, useRef, useMemo, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -13,6 +13,7 @@ import {
   getEmpathyStageIndex,
   empathyStageMeta,
   getLastApiNotice,
+  detectPersonaArchetype,
   type AgentBehaviorSettings,
 } from './lib/coach-agent';
 import {
@@ -25,8 +26,98 @@ import {
 
 const queryClient = new QueryClient();
 
+export interface PersonaProfile {
+  archetype: string;
+  name: string;
+  avatarText: string;
+  launcherText: string;
+  statusRole: string;
+  welcomeTitle: string;
+  welcomeSubtitle: string;
+}
+
+export function getPersonaProfile(persona?: string, tone?: string): PersonaProfile {
+  const archetype = detectPersonaArchetype(persona, tone);
+  switch (archetype) {
+    case 'rude_aunty':
+      return {
+        archetype,
+        name: 'Rude Aunty',
+        avatarText: 'RA',
+        launcherText: 'Chat with Aunty',
+        statusRole: 'Strict Aunty',
+        welcomeTitle: 'Hanji? What nonsense did you spend money on now? 🤨',
+        welcomeSubtitle: 'Don’t sit there crying. Tell me how much you wasted, and let’s see if Sharma ji’s son could do any better.',
+      };
+    case 'child':
+      return {
+        archetype,
+        name: 'Penny (Little Kid)',
+        avatarText: '👶',
+        launcherText: 'Talk to Penny (Kid)',
+        statusRole: 'Piggy Bank Expert (Age 7)',
+        welcomeTitle: 'Hi hi! Look at my shiny piggy bank! 🐷✨',
+        welcomeSubtitle: 'Did you spend all your allowance on candies? Tell me what happened, let’s count our shiny coins!',
+      };
+    case 'drill_sergeant':
+      return {
+        archetype,
+        name: 'Drill Sergeant Penny',
+        avatarText: '🪖',
+        launcherText: 'Report to Sergeant',
+        statusRole: 'Financial Recon Commander',
+        welcomeTitle: 'ATTENTION RECRUIT! 🪖',
+        welcomeSubtitle: 'Drop your excuses and report your budget status immediately! We are putting financial leaks on lockdown.',
+      };
+    case 'sarcastic':
+      return {
+        archetype,
+        name: 'Sarcastic Penny',
+        avatarText: '😏',
+        launcherText: 'Chat with Penny',
+        statusRole: 'Brutally Honest Bestie',
+        welcomeTitle: 'Oh great, what did we buy this time? 🙄',
+        welcomeSubtitle: 'Another 3 AM iced matcha latte? Spill the details and let’s fix your bank account before it cries.',
+      };
+    case 'gen_z':
+      return {
+        archetype,
+        name: 'Penny (Bestie)',
+        avatarText: '💅',
+        launcherText: 'Talk to Bestie',
+        statusRole: 'Finance Bestie',
+        welcomeTitle: 'Bestie, we need to talk about your spending no cap 💅',
+        welcomeSubtitle: 'Main character energy only, but let’s stop letting your bank balance stay in its flop era.',
+      };
+    case 'custom': {
+      const customName = (persona && persona.split(/[,.\n]/)[0].trim().slice(0, 24)) || 'AI Coach';
+      return {
+        archetype,
+        name: customName,
+        avatarText: customName.slice(0, 2).toUpperCase(),
+        launcherText: `Ask ${customName}`,
+        statusRole: tone ? tone.slice(0, 24) : 'Custom Coach',
+        welcomeTitle: `Hello! I’m ${customName} 👋`,
+        welcomeSubtitle: `Ready to assist with your money questions following your configured persona and tone.`,
+      };
+    }
+    case 'penny_didi':
+    default:
+      return {
+        archetype: 'penny_didi',
+        name: 'Penny Didi',
+        avatarText: 'PD',
+        launcherText: 'Ask Penny Didi',
+        statusRole: 'Older Sister & Coach',
+        welcomeTitle: 'Hey! I’m Penny Didi 👋',
+        welcomeSubtitle: 'Your street-smart older sister for all money questions. No stress, no panic, no judgment. What’s on your mind?',
+      };
+  }
+}
+
 type Message = { role: 'student' | 'coach'; text: string };
 const prompts = ['How do I start a budget?', 'How much should I save?', 'I have student loan debt. Now what?', 'How does investing actually work?'];
+
 
 function Coach() {
   const [isOpen, setIsOpen] = useState(false);
@@ -103,7 +194,6 @@ function Coach() {
           setCoachSettings((prev) => ({
             ...prev,
             ...parsed,
-            empathy: prev.empathy, // preserve interactive chat stage if clicked
           }));
         }
       } catch {}
@@ -118,6 +208,11 @@ function Coach() {
 
   const currentStageIndex = getEmpathyStageIndex(coachSettings.empathy);
   const currentStage = empathyStageMeta[currentStageIndex];
+
+  const personaProfile = useMemo(() => {
+    return getPersonaProfile(coachSettings.persona, coachSettings.tone);
+  }, [coachSettings.persona, coachSettings.tone]);
+
 
   const handleStageSelect = (level: number) => {
     let fresh: AgentBehaviorSettings = { ...coachSettings, empathy: level };
@@ -228,12 +323,12 @@ function Coach() {
     setApiNotice(null);
     setBusy(true);
 
-    // Always fetch fresh settings directly from storage to ensure API key and stage examples are up to date
+    // Always fetch fresh settings directly from storage to ensure persona, tone, API key and stage examples are up to date
     let freshSettings = coachSettings;
     try {
       const stored = localStorage.getItem('pennywise_agent_settings');
       if (stored) {
-        freshSettings = { ...JSON.parse(stored), empathy: coachSettings.empathy };
+        freshSettings = { ...coachSettings, ...JSON.parse(stored) };
       }
     } catch {}
 
@@ -247,20 +342,10 @@ function Coach() {
 
     let reply = '';
     let usedProvider: 'gemini' | 'openai' | 'built-in' = 'built-in';
-    let usedModel = 'Penny Multi-Stage Engine';
+    let usedModel = `${personaProfile.name} Engine`;
 
     try {
-      try {
-        const response = await askMoneyCoach({ messages: history });
-        const serverReply = typeof response === 'object' && response && 'reply' in response ? response.reply : null;
-        if (serverReply) {
-          reply = serverReply;
-          usedProvider = 'built-in';
-        } else {
-          throw new Error('No reply');
-        }
-      } catch {
-        // Intelligently generate response tailored to any question, active empathy stage, and goal
+      if (freshSettings.apiKey && freshSettings.apiKey.trim().length > 0) {
         reply = await generateCoachResponseAsync(clean, history, freshSettings);
         const notice = getLastApiNotice();
         if (notice && notice.type === 'warning') {
@@ -269,7 +354,24 @@ function Coach() {
           usedProvider = freshSettings.apiProvider || (freshSettings.apiKey?.startsWith('sk-') ? 'openai' : 'gemini');
           usedModel = notice.message;
         }
+      } else {
+        try {
+          const response = await askMoneyCoach({ messages: history, settings: freshSettings } as any);
+          const serverReply = typeof response === 'object' && response && 'reply' in response ? response.reply : null;
+          if (serverReply) {
+            reply = serverReply;
+            usedProvider = 'built-in';
+            usedModel = `Server Engine (${personaProfile.name})`;
+          } else {
+            throw new Error('No reply');
+          }
+        } catch {
+          reply = await generateCoachResponseAsync(clean, history, freshSettings);
+          usedProvider = 'built-in';
+          usedModel = `Client Engine (${personaProfile.name})`;
+        }
       }
+
 
       setMessages((current) => [
         ...current,
@@ -311,14 +413,14 @@ function Coach() {
           type="button"
           className="penny-launcher"
           onClick={() => setIsOpen(true)}
-          aria-label="Open Penny Didi chatbot"
+          aria-label={`Open ${personaProfile.name} chatbot`}
           data-testid="button-open-penny"
         >
           <span className="penny-launcher-avatar">
-            PD
+            {personaProfile.avatarText}
             <span className="penny-launcher-status" />
           </span>
-          <span className="penny-launcher-text">Ask Penny Didi</span>
+          <span className="penny-launcher-text">{personaProfile.launcherText}</span>
           <Sparkles size={15} className="penny-launcher-sparkle" aria-hidden="true" />
         </button>
       </aside>
@@ -330,7 +432,7 @@ function Coach() {
     <aside
       className="penny-chat-widget"
       id="coach"
-      aria-label="Penny Didi Money Coach"
+      aria-label={`${personaProfile.name} Money Coach`}
       data-testid="section-money-coach"
     >
       <div className="penny-chat-window">
@@ -338,16 +440,17 @@ function Coach() {
         <div className="penny-chat-header">
           <div className="penny-header-left">
             <div className="penny-header-avatar">
-              PD
+              {personaProfile.avatarText}
               <span className="penny-avatar-status" />
             </div>
             <div>
-              <div className="penny-header-title">Penny Didi</div>
+              <div className="penny-header-title">{personaProfile.name}</div>
               <div className="penny-header-status">
-                {hasApiKey ? `✨ ${providerLabel} AI · Online` : `Stage ${currentStage.stage} (${coachSettings.empathy}/10) · Online`}
+                {hasApiKey ? `✨ ${providerLabel} AI · Online` : `${personaProfile.statusRole} · Stage ${currentStage.stage}`}
               </div>
             </div>
           </div>
+
           <div className="penny-header-actions">
             <button
               type="button"
@@ -408,11 +511,11 @@ function Coach() {
           {messages.length === 0 ? (
             <div className="penny-welcome-card">
               <div className="penny-welcome-avatar">
-                PD
+                {personaProfile.avatarText}
                 <Sparkles size={14} className="penny-welcome-spark" />
               </div>
-              <h3>Hey! I’m Penny Didi 👋</h3>
-              <p>Your street-smart older sister for all money questions. No stress, no panic, no judgment. What’s on your mind?</p>
+              <h3>{personaProfile.welcomeTitle}</h3>
+              <p>{personaProfile.welcomeSubtitle}</p>
               <div className="penny-welcome-chips-label">POPULAR QUESTIONS</div>
               <div className="penny-welcome-chips">
                 {prompts.map((prompt, index) => (
@@ -437,7 +540,7 @@ function Coach() {
                 data-testid={`chat-message-${index}`}
               >
                 <div className="penny-msg-avatar">
-                  {message.role === 'student' ? 'You' : 'PD'}
+                  {message.role === 'student' ? 'You' : personaProfile.avatarText}
                 </div>
                 <div className="penny-msg-bubble">
                   <p>{message.text}</p>
@@ -448,9 +551,9 @@ function Coach() {
 
           {busy && (
             <div className="penny-msg-row penny-msg-coach">
-              <div className="penny-msg-avatar">PD</div>
+              <div className="penny-msg-avatar">{personaProfile.avatarText}</div>
               <div className="penny-msg-bubble">
-                <div className="penny-msg-typing" aria-label="Penny Didi is typing">
+                <div className="penny-msg-typing" aria-label={`${personaProfile.name} is typing`}>
                   <span />
                   <span />
                   <span />
@@ -466,13 +569,13 @@ function Coach() {
 
         {/* Chat Input Form */}
         <form className="penny-input-form" onSubmit={submit}>
-          <label className="sr-only" htmlFor="penny-input">Ask Penny Didi a question</label>
+          <label className="sr-only" htmlFor="penny-input">Ask {personaProfile.name} a question</label>
           <input
             id="penny-input"
             value={draft}
             maxLength={1500}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="Ask Penny Didi anything…"
+            placeholder={`Ask ${personaProfile.name} anything…`}
             data-testid="input-coach-question"
           />
           <button

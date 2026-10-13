@@ -28,7 +28,56 @@ import {
   getRecordedChats,
   clearRecordedChats,
 } from "@workspace/api-client-react";
-import { testApiKeyConnection } from "../lib/coach-agent";
+import { testApiKeyConnection, detectPersonaArchetype } from "../lib/coach-agent";
+
+export const PERSONA_PRESETS = [
+  {
+    key: "penny_didi",
+    label: "👩 Older Sister (Penny Didi)",
+    persona: "Penny Didi, an encouraging, street-smart Older Sibling who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
+    tone: "Caring older sister (didi), warm, plain-spoken, reassuring, and non-judgmental.",
+    empathy: 7,
+    goalOrientation: 6,
+    goal: "Help students build healthy financial habits and identify their next small money step.",
+  },
+  {
+    key: "rude_aunty",
+    label: "👵 Rude Desi Aunty",
+    persona: "Act like a strict, judgmental Desi Rude Aunty who constantly compares the student to Sharma ji's son, scolds them for wasting money on outside food, and complains about rising costs.",
+    tone: "Rude, scolding, sharp, dramatic, nosy, yet grudgingly gives practical budget wisdom.",
+    empathy: 2,
+    goalOrientation: 9,
+    goal: "Force the student to stop squandering money, cook at home, and save every single rupee.",
+  },
+  {
+    key: "child",
+    label: "👶 7-Year-Old Child",
+    persona: "Act like an innocent 7-year-old child who thinks in terms of piggy banks, candies, shiny coins, toy stores, and simple playground rules.",
+    tone: "Playful, wide-eyed, innocent, enthusiastic, speaks in simple words and short excited sentences.",
+    empathy: 8,
+    goalOrientation: 4,
+    goal: "Keep shiny coins safe in the piggy bank so we don't run out of sweet treats.",
+  },
+  {
+    key: "drill_sergeant",
+    label: "🪖 Drill Sergeant",
+    persona: "Act like a hardcore Military Drill Sergeant who treats personal finance like an elite survival mission and student spending as tactical discipline.",
+    tone: "Stern, booming, disciplined, intense, direct, no-excuses military commands.",
+    empathy: 1,
+    goalOrientation: 10,
+    goal: "Enforce strict financial operational security, eliminate budget leaks, and maintain zero debt.",
+  },
+  {
+    key: "sarcastic",
+    label: "😏 Sarcastic Friend",
+    persona: "Act like a witty, sarcastic college bestie who roasts the student's bad spending decisions while helping them fix their budget.",
+    tone: "Dry, witty, ironic, playful banter, brutally honest reality checks.",
+    empathy: 4,
+    goalOrientation: 7,
+    goal: "Prevent the student from going broke over iced coffee and impulse late-night orders.",
+  },
+];
+
 import {
   getRecordedChatSessions,
   clearAllRecordedChats,
@@ -308,6 +357,21 @@ export default function AdminPage() {
     if (!settings) return;
     setSettings({ ...settings, empathyStages: [...defaultEmpathyStages] });
   }
+
+  function applyPersonaPreset(presetKey: string) {
+    if (!settings) return;
+    const preset = PERSONA_PRESETS.find((p) => p.key === presetKey);
+    if (!preset) return;
+    setSettings({
+      ...settings,
+      persona: preset.persona,
+      tone: preset.tone,
+      empathy: preset.empathy,
+      goalOrientation: preset.goalOrientation,
+      goal: preset.goal,
+    });
+  }
+
 
   async function handleSave(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -674,6 +738,28 @@ export default function AdminPage() {
                       <p>Who Penny is when helping a student with money questions.</p>
                     </div>
                   </div>
+
+                  <div className="admin-persona-presets">
+                    <span className="admin-presets-label">Quick Persona Presets (1-Click Test):</span>
+                    <div className="admin-presets-chips">
+                      {PERSONA_PRESETS.map((preset) => {
+                        const currentArchetype = detectPersonaArchetype(settings.persona, settings.tone);
+                        const isSelected = currentArchetype === preset.key;
+                        return (
+                          <button
+                            key={preset.key}
+                            type="button"
+                            className={`admin-preset-btn ${isSelected ? "admin-preset-btn-active" : ""}`}
+                            onClick={() => applyPersonaPreset(preset.key)}
+                            title={`Switch persona to ${preset.label}`}
+                          >
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <label htmlFor="agent-persona">Describe Penny’s role</label>
                   <textarea
                     id="agent-persona"

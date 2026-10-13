@@ -1339,3 +1339,62 @@
   margin: 0;
   color: #173c34;
 }
+
+.admin-persona-presets {
+  margin: 14px 0 16px 0;
+  background: #ffffff;
+  border: 1px solid #cce1d2;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.admin-presets-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #2b594b;
+  margin-bottom: 8px;
+}
+
+.admin-presets-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f4faf6;
+  border: 1px solid #b7dbc4;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #174235;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.admin-preset-btn:hover {
+  background: #e2f4e9;
+  border-color: #21634e;
+  color: #0f3328;
+  transform: translateY(-1px);
+}
+
+.admin-preset-btn-active {
+  background: #174235;
+  border-color: #174235;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(23, 66, 53, 0.25);
+}
+
+.admin-preset-btn-active:hover {
+  background: #123429;
+  color: #ffffff;
+}
+

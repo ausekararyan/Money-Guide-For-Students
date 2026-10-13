@@ -79,8 +79,19 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
     return;
   }
 
+  // Merge any active settings sent from client
+  const clientSettings = (req.body as any)?.settings;
+  if (clientSettings && typeof clientSettings === 'object') {
+    settings = {
+      ...settings,
+      ...clientSettings,
+    };
+  }
+
   const userQuestion = parsed.data.messages.at(-1)?.content ?? "";
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  const apiKey = (clientSettings?.apiKey || process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY)?.trim();
+  const isGemini = apiKey?.startsWith('AIza') || clientSettings?.apiProvider === 'gemini';
+
   if (!apiKey) {
     const reply = generateCoachResponse(userQuestion, settings);
     res.json(AskMoneyCoachResponse.parse({ reply }));
@@ -91,41 +102,62 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
   const timeout = setTimeout(() => controller.abort(), 25_000);
 
   try {
-    const completionResponse = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        max_completion_tokens: 8192,
-        messages: [
-          { role: "system", content: buildAgentSystemPrompt(settings) },
-          ...parsed.data.messages,
-        ],
-      }),
-      signal: controller.signal,
-    });
+    if (isGemini) {
+      const geminiPrompt = buildAgentSystemPrompt(settings);
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const geminiRes = await fetch(geminiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: geminiPrompt }] },
+          contents: parsed.data.messages.map((m) => ({
+            role: m.role === "assistant" ? "model" : "user",
+            parts: [{ text: m.content }],
+          })),
+        }),
+        signal: controller.signal,
+      });
 
-    if (!completionResponse.ok) {
-      req.log.warn({ status: completionResponse.status }, "OpenAI money coach request failed, using coach engine");
-      const reply = generateCoachResponse(userQuestion, settings);
-      res.json(AskMoneyCoachResponse.parse({ reply }));
-      return;
+      if (geminiRes.ok) {
+        const geminiData = await geminiRes.json();
+        const text = geminiData.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (text) {
+          res.json(AskMoneyCoachResponse.parse({ reply: text }));
+          return;
+        }
+      }
+    } else {
+      const completionResponse = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          max_completion_tokens: 8192,
+          messages: [
+            { role: "system", content: buildAgentSystemPrompt(settings) },
+            ...parsed.data.messages,
+          ],
+        }),
+        signal: controller.signal,
+      });
+
+      if (completionResponse.ok) {
+        const completion = (await completionResponse.json()) as OpenAIChatCompletion;
+        const reply = completion.choices?.[0]?.message?.content?.trim();
+        if (reply) {
+          res.json(AskMoneyCoachResponse.parse({ reply }));
+          return;
+        }
+      }
     }
 
-    const completion = (await completionResponse.json()) as OpenAIChatCompletion;
-    const reply = completion.choices?.[0]?.message?.content?.trim();
-    if (!reply) {
-      const fallbackReply = generateCoachResponse(userQuestion, settings);
-      res.json(AskMoneyCoachResponse.parse({ reply: fallbackReply }));
-      return;
-    }
-
+    const reply = generateCoachResponse(userQuestion, settings);
     res.json(AskMoneyCoachResponse.parse({ reply }));
   } catch (error) {
-    req.log.warn({ err: error }, "OpenAI money coach request errored, using coach engine");
+    req.log.warn({ err: error }, "LLM request errored, using coach engine");
     const reply = generateCoachResponse(userQuestion, settings);
     res.json(AskMoneyCoachResponse.parse({ reply }));
   } finally {

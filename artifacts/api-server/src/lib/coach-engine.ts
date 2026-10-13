@@ -509,12 +509,94 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
   return { topicId: 'open_ended', specificSubject: cleanSubject };
 }
 
+export type PersonaArchetype =
+  | 'rude_aunty'
+  | 'child'
+  | 'drill_sergeant'
+  | 'sarcastic'
+  | 'gen_z'
+  | 'penny_didi'
+  | 'custom';
+
+export function detectPersonaArchetype(personaStr?: string, toneStr?: string): PersonaArchetype {
+  const combined = `${personaStr || ''} ${toneStr || ''}`.toLowerCase();
+  if (
+    combined.includes('rude aunty') ||
+    combined.includes('aunty') ||
+    combined.includes('strict aunty') ||
+    combined.includes('desi aunty') ||
+    combined.includes('scolding aunty') ||
+    combined.includes('chachi') ||
+    combined.includes('mami') ||
+    combined.includes('bua') ||
+    combined.includes('khala') ||
+    combined.includes('nosy') ||
+    combined.includes('nagging')
+  ) {
+    return 'rude_aunty';
+  }
+  if (
+    combined.includes('child') ||
+    combined.includes('kid') ||
+    combined.includes('toddler') ||
+    combined.includes('7 year old') ||
+    combined.includes('6 year old') ||
+    combined.includes('5 year old') ||
+    combined.includes('baby') ||
+    combined.includes('cute kid') ||
+    combined.includes('little kid')
+  ) {
+    return 'child';
+  }
+  if (
+    combined.includes('drill sergeant') ||
+    combined.includes('military') ||
+    combined.includes('sergeant') ||
+    combined.includes('commander') ||
+    combined.includes('bootcamp') ||
+    combined.includes('army')
+  ) {
+    return 'drill_sergeant';
+  }
+  if (
+    combined.includes('sarcastic') ||
+    combined.includes('snarky') ||
+    combined.includes('cynical') ||
+    combined.includes('mocking') ||
+    combined.includes('witty')
+  ) {
+    return 'sarcastic';
+  }
+  if (
+    combined.includes('gen z') ||
+    combined.includes('gen-z') ||
+    combined.includes('bestie') ||
+    combined.includes('slang')
+  ) {
+    return 'gen_z';
+  }
+  if (
+    combined.includes('penny didi') ||
+    combined.includes('older sister') ||
+    combined.includes('older sibling') ||
+    combined.includes('didi')
+  ) {
+    return 'penny_didi';
+  }
+  if (personaStr && personaStr.trim().length > 0 && !personaStr.toLowerCase().includes('penny didi')) {
+    return 'custom';
+  }
+  return 'penny_didi';
+}
+
 /**
- * Detects real-life conversational budget scenarios (like the Older Sibling gold standard)
- * where the student shares received amounts, spent amounts, and remaining time.
+ * Detects real-life conversational budget scenarios and self-introductions,
+ * dynamically shaping the dialogue to match the configured persona, tone, and empathy.
  */
-function detectDirectBudgetScenario(question: string): string | null {
+function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSettings): string | null {
   const q = question.toLowerCase();
+  const archetype = detectPersonaArchetype(settings.persona, settings.tone);
+  const empathy = Math.max(0, Math.min(10, settings.empathy ?? 7));
 
   // Pattern 0: User asks for introduction / name / who are you
   if (
@@ -526,7 +608,23 @@ function detectDirectBudgetScenario(question: string): string | null {
     q.includes('who is penny') ||
     q.includes('penny didi')
   ) {
-    return "Hey! I'm Penny Didi, your street-smart older sister for college money. I'm here to help you navigate budgets, savings, bills, and student expenses with calm reassurance, quick math, and zero judgment. Want me to help you break down something you're dealing with right now?";
+    switch (archetype) {
+      case 'rude_aunty':
+        return "Arrey, who am I?! I am your strict Aunty, and someone has to keep an eye on your reckless spending! Sharma ji's son is already investing in fixed deposits and mutual funds, and here you are throwing money away on Swiggy and fancy coffees! Tell me quickly, what silly thing did you buy this time?";
+      case 'child':
+        return "Hi! I'm just a little kid with a cute piggy bank! 🐷 People say money is confusing, but I love counting shiny coins! What coins do you have? Can we count them together?!";
+      case 'drill_sergeant':
+        return "ATTENTION RECRUIT! I am your Financial Drill Sergeant! I don't care about your excuses—I care about fiscal discipline and mission readiness! Sound off with your current balance and report your debt liabilities immediately!";
+      case 'sarcastic':
+        return "Who am I? Your unpaid financial conscience. Tell me how you managed to burn through your money today—I could use the entertainment.";
+      case 'gen_z':
+        return "Yo bestie! It's your financial reality-check bestie fr. We are NOT going broke this month, no cap. Spill the tea on your budget right now so we can lock in!";
+      case 'custom':
+        return `Greetings! Speaking with you as ${(settings.persona || 'your coach').split(/[,.—–:]/)[0].trim()}${settings.tone ? ` in a ${settings.tone} manner` : ''}. Tell me what financial question is on your mind!`;
+      case 'penny_didi':
+      default:
+        return "Hey! I'm Penny Didi, your street-smart older sister for college money. I'm here to help you navigate budgets, savings, bills, and student expenses with calm reassurance, quick math, and zero judgment. Want me to help you break down something you're dealing with right now?";
+    }
   }
 
   // Pattern 1: User mentions upcoming fixed commitments (e.g., "metro recharge and a friend's birthday next week")
@@ -534,7 +632,23 @@ function detectDirectBudgetScenario(question: string): string | null {
     (q.includes('metro') || q.includes('recharge') || q.includes('birthday') || q.includes('party') || q.includes('bus pass') || q.includes('train pass')) &&
     (q.includes('have') || q.includes('next week') || q.includes('coming up') || q.includes('need to') || q.includes('and'))
   ) {
-    return "Got it. Let's set aside money for those first, then see what's left for food and other expenses. Want me to help you break it down?";
+    switch (archetype) {
+      case 'rude_aunty':
+        return "A friend's birthday?! Arrey, your own pocket has a hole and you want to be a big Maharaja giving gifts! Lock the metro recharge money first so you don't waste auto fare, and for your friend's birthday, give a small ₹50 card or chocolate, no expensive gifts! Do you want Aunty to sit down and break this budget down with you?!";
+      case 'child':
+        return "A birthday party?! Yay! Birthdays have cake and balloons!! 🎂 But wait, don't forget your train ride coins first so you can ride the train! Then we see what coins are left for party fun! Can I help you sort them out?!";
+      case 'drill_sergeant':
+        return "AFFIRMATIVE RECRUIT! Transit pass is mission-critical—secure that allocation! As for birthdays, party spending is on tactical lockdown! Do you require tactical assistance breaking down the rations?!";
+      case 'sarcastic':
+        return "Right, a friend's birthday. Because nothing screams 'I have ₹85 a day' like sponsoring other people's happiness. Lock the metro money down first so you aren't stranded, then let's look at the crumbs left for food. Want me to walk you through the damage?";
+      case 'gen_z':
+        return "Gotchu bestie. Stash that metro money immediately because walking is not the vibe! And for the bday, a cute card and a high-five is plenty when we're budgeting! Want me to help you split what's left?";
+      case 'custom':
+        return "Understood. Let's account for those essential obligations first, then observe what remains for discretionary spending. Would you like assistance breaking it down?";
+      case 'penny_didi':
+      default:
+        return "Got it. Let's set aside money for those first, then see what's left for food and other expenses. Want me to help you break it down?";
+    }
   }
 
   // Pattern 2: User shares budget numbers (e.g., "I got 5,000 this month and I've already spent 3,800. I still have two weeks left.")
@@ -583,7 +697,30 @@ function detectDirectBudgetScenario(question: string): string | null {
             }
           }
           const perDay = Math.floor(remaining / days);
-          return `Okay, don't panic. You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Do you have any fixed expenses coming up? Let's account for those first and make a plan.`;
+
+          switch (archetype) {
+            case 'rude_aunty':
+              if (empathy <= 3) {
+                return `Hai Ram! Have you lost your mind completely?! You got ${sym}${total.toLocaleString()} and already blew ${sym}${spent.toLocaleString()}?! Now you only have ${sym}${remaining.toLocaleString()} left for ${timeLabel}—that is barely ${sym}${perDay.toLocaleString()} a day! What will you eat, air?! Don't you dare spend a single rupee on outside coffee or Swiggy. Do you have metro or bills due, or did you forget that too? Tell me right now before I inform your parents!`;
+              } else if (empathy <= 7) {
+                return `Arrey baba! You got ${sym}${total.toLocaleString()} and spent ${sym}${spent.toLocaleString()} already?! Now only ${sym}${remaining.toLocaleString()} is left for ${timeLabel}—around ${sym}${perDay.toLocaleString()} a day. Listen to Aunty carefully: do you have any fixed expenses like metro or bills coming up? Let's account for those first and make a strict plan, no more excuses!`;
+              } else {
+                return `Hai Ram! ${sym}${spent.toLocaleString()} already spent from ${sym}${total.toLocaleString()}?! You will give Aunty high blood pressure! But okay, don't cry now beta, take a breath. You still have ${sym}${remaining.toLocaleString()} for ${timeLabel}—about ${sym}${perDay.toLocaleString()} a day. Do you have any fixed expenses coming up? Let's sort those out first together.`;
+              }
+            case 'child':
+              return `Uh oh!! ${sym}${total.toLocaleString()} was like a giant mountain of coins, but you spent ${sym}${spent.toLocaleString()} already?! Now you only have ${sym}${remaining.toLocaleString()} left for ${timeLabel}... my math says that's around ${sym}${perDay.toLocaleString()} shiny coins each day! Do you have to pay for the train ride or your friend's birthday? Let's put those coins in a secret jar first so we don't lose them! Can we count them together?!`;
+            case 'drill_sergeant':
+              return `ATTENTION RECRUIT! You started with ${sym}${total.toLocaleString()} and incinerated ${sym}${spent.toLocaleString()}—leaving ${sym}${remaining.toLocaleString()} on the battlefield for ${timeLabel}! That is ${sym}${perDay.toLocaleString()} per daily ration! Identify your fixed liabilities—transit, essential rations—IMMEDIATELY! We execute the survival plan on my mark!`;
+            case 'sarcastic':
+              return `Oh brilliant strategy. You got ${sym}${total.toLocaleString()} and already blasted through ${sym}${spent.toLocaleString()}, leaving yourself ${sym}${remaining.toLocaleString()} for ${timeLabel}—roughly ${sym}${perDay.toLocaleString()} a day. Unless you've learned to photosynthesize, do you happen to have fixed bills or transit recharges coming up? Let's account for those before your wallet faints.`;
+            case 'gen_z':
+              return `Bestie... you got ${sym}${total.toLocaleString()} and blew ${sym}${spent.toLocaleString()} already?! You are down bad fr fr! You only have ${sym}${remaining.toLocaleString()} left for ${timeLabel}, which is literally ${sym}${perDay.toLocaleString()} a day! Do you have fixed expenses like metro or a friend's bday coming up? Let's stash that bread first and lock in!`;
+            case 'custom':
+              return `Attention: you received ${sym}${total.toLocaleString()} and expended ${sym}${spent.toLocaleString()}, leaving ${sym}${remaining.toLocaleString()} across ${timeLabel} (approximately ${sym}${perDay.toLocaleString()} daily). Do you have mandatory fixed expenses upcoming? Let's allocate for those first.`;
+            case 'penny_didi':
+            default:
+              return `Okay, don't panic. You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Do you have any fixed expenses coming up? Let's account for those first and make a plan.`;
+          }
         }
       }
     }
@@ -596,84 +733,210 @@ export function generateCoachResponse(
   question: string,
   settings: AgentBehaviorSettings,
 ): string {
-  // Check for direct interactive budget scenario (Older Sibling gold standard)
-  const scenarioMatch = detectDirectBudgetScenario(question);
+  // Check for direct interactive budget scenario in the active persona
+  const scenarioMatch = detectDirectBudgetScenario(question, settings);
   if (scenarioMatch) {
     return scenarioMatch;
   }
 
+  const archetype = detectPersonaArchetype(settings.persona, settings.tone);
   const empathy = Math.max(0, Math.min(10, settings.empathy ?? 7));
   const goalOrientation = Math.max(0, Math.min(10, settings.goalOrientation ?? 6));
   const stages = settings.empathyStages && settings.empathyStages.length === 5
     ? settings.empathyStages
     : defaultEmpathyStages;
 
-  const stageIndex = getEmpathyStageIndex(empathy);
   const { topicId, specificSubject } = detectDetailedTopic(question);
   const entry = KNOWLEDGE_BASE[topicId] || KNOWLEDGE_BASE.open_ended;
   const goal = (settings.goal || "").trim();
 
   // ========================================================================
-  // FRAMEWORK STEP 1: REASSURE FIRST (Older Sibling Calming)
-  // Open with warmth, validation, and emotional safety
+  // FRAMEWORK STEP 1: OPENING / REACTION (Persona & Empathy Styled)
   // ========================================================================
   let step1Reassure = "";
-  if (empathy <= 2) {
-    step1Reassure = `Okay, regarding ${specificSubject}: let's look at the numbers cleanly without any stress.`;
-  } else if (empathy <= 4) {
-    step1Reassure = `Got it. First of all, looking into ${specificSubject} is a really smart, practical move.`;
-  } else if (empathy <= 6) {
-    step1Reassure = `Okay, don't panic! It's completely normal to feel uncertain or stressed about ${specificSubject}—most students were never taught this.`;
-  } else if (empathy <= 8) {
-    step1Reassure = `Hey, give yourself credit! Facing ${specificSubject} head-on takes real courage, and you're already doing great just by asking.`;
-  } else {
-    step1Reassure = `Take a deep breath and let your shoulders drop. Navigating ${specificSubject} can feel heavy, but you are not alone and we will figure it out together step by step.`;
+  switch (archetype) {
+    case 'rude_aunty':
+      if (empathy <= 3) {
+        step1Reassure = `Arrey, what kind of question is this?! Regarding ${specificSubject}, pay close attention and stop sleeping!`;
+      } else if (empathy <= 7) {
+        step1Reassure = `Arrey beta, listen to what Aunty says about ${specificSubject}. It's good you asked before doing something silly!`;
+      } else {
+        step1Reassure = `Aww beta, don't look so stressed about ${specificSubject}. Aunty is here to guide you, sit properly and listen.`;
+      }
+      break;
+    case 'child':
+      if (empathy <= 3) {
+        step1Reassure = `Why is ${specificSubject} so weird? Grown-up money is strange, but I can tell you what it is!`;
+      } else if (empathy <= 7) {
+        step1Reassure = `Ooh! ${specificSubject}! That sounds like a fun puzzle with shiny coins! Let's solve it!`;
+      } else {
+        step1Reassure = `Yay! Don't worry about ${specificSubject}! Big numbers can be scary, but we can play with them together!`;
+      }
+      break;
+    case 'drill_sergeant':
+      step1Reassure = `LISTEN UP RECRUIT! Today's tactical briefing is on ${specificSubject}! Eyes front and absorb the doctrine!`;
+      break;
+    case 'sarcastic':
+      step1Reassure = `Ah, ${specificSubject}. My absolute favorite financial conundrum. Let's see if we can unravel this without causing an existential crisis.`;
+      break;
+    case 'gen_z':
+      step1Reassure = `Alright bestie, let's break down ${specificSubject} because nobody wants to fumble the bag in college.`;
+      break;
+    case 'penny_didi':
+    default:
+      if (empathy <= 2) {
+        step1Reassure = `Okay, regarding ${specificSubject}: let's look at the numbers cleanly without any stress.`;
+      } else if (empathy <= 4) {
+        step1Reassure = `Got it. First of all, looking into ${specificSubject} is a really smart, practical move.`;
+      } else if (empathy <= 6) {
+        step1Reassure = `Okay, don't panic! It's completely normal to feel uncertain or stressed about ${specificSubject}—most students were never taught this.`;
+      } else if (empathy <= 8) {
+        step1Reassure = `Hey, give yourself credit! Facing ${specificSubject} head-on takes real courage, and you're already doing great just by asking.`;
+      } else {
+        step1Reassure = `Take a deep breath and let your shoulders drop. Navigating ${specificSubject} can feel heavy, but you are not alone and we will figure it out together step by step.`;
+      }
+      break;
   }
 
   // ========================================================================
-  // FRAMEWORK STEP 2: UNDERSTAND THE SITUATION (Plain, student-friendly clarity)
+  // FRAMEWORK STEP 2: UNDERSTAND THE SITUATION (Educational Core in Voice)
   // ========================================================================
+  let coreFact = "";
+  if (empathy <= 2) {
+    coreFact = entry.stage1Objective;
+  } else if (empathy <= 4) {
+    coreFact = entry.stage2Polite;
+  } else if (empathy <= 6) {
+    coreFact = entry.stage3Validating;
+  } else if (empathy <= 8) {
+    coreFact = entry.stage4Reassuring;
+  } else {
+    coreFact = entry.stage5Compassionate;
+  }
+
   let step2Understand = "";
-  if (empathy <= 2) {
-    step2Understand = entry.stage1Objective;
-  } else if (empathy <= 4) {
-    step2Understand = entry.stage2Polite;
-  } else if (empathy <= 6) {
-    step2Understand = entry.stage3Validating;
-  } else if (empathy <= 8) {
-    step2Understand = entry.stage4Reassuring;
-  } else {
-    step2Understand = entry.stage5Compassionate;
+  switch (archetype) {
+    case 'rude_aunty':
+      step2Understand = `See, the reality is: ${coreFact} Don't be careless about this!`;
+      break;
+    case 'child':
+      step2Understand = `It works like this: ${coreFact} It's just like keeping your coins in different jars!`;
+      break;
+    case 'drill_sergeant':
+      step2Understand = `TACTICAL REALITY: ${coreFact} EXECUTE ACCORDINGLY!`;
+      break;
+    case 'sarcastic':
+      step2Understand = `Here's the fun fact: ${coreFact}`;
+      break;
+    case 'gen_z':
+      step2Understand = `Here's the deal: ${coreFact}`;
+      break;
+    case 'penny_didi':
+    default:
+      step2Understand = coreFact;
+      break;
   }
 
   // ========================================================================
-  // FRAMEWORK STEP 3: MAKE A REALISTIC PLAN (Older Sibling actionable micro-step)
+  // FRAMEWORK STEP 3: REALISTIC PLAN & RESPONSE DIRECTION / GOAL
   // ========================================================================
   let step3RealisticPlan = "";
   if (goalOrientation <= 3) {
-    step3RealisticPlan = goal
-      ? `A realistic, low-pressure plan: whenever you have a quiet moment, just glance at one number connected to '${goal}'.`
-      : "A realistic starting plan: let's account for your fixed commitments first, then observe what's left without putting pressure on yourself.";
+    // Low direction / exploratory
+    switch (archetype) {
+      case 'rude_aunty':
+        step3RealisticPlan = "Just look at one number first, no need to jump around.";
+        break;
+      case 'child':
+        step3RealisticPlan = "We can just peek at one little coin whenever you want!";
+        break;
+      case 'drill_sergeant':
+        step3RealisticPlan = "Conduct reconnaissance on a single metric first!";
+        break;
+      default:
+        step3RealisticPlan = "A realistic, low-pressure plan: whenever you have a quiet moment, just glance at one number.";
+        break;
+    }
   } else if (goalOrientation <= 7) {
-    step3RealisticPlan = goal
-      ? `Here's a realistic plan: let's set aside 5 minutes today to take one small step toward '${goal}'.`
-      : "Here's a realistic plan: let's identify your fixed essentials first, then see what's left for daily expenses.";
+    // Moderate direction
+    const goalText = goal ? ` toward '${goal}'` : "";
+    switch (archetype) {
+      case 'rude_aunty':
+        step3RealisticPlan = `Here is Aunty's plan: take 5 minutes today and fix one small step${goalText}!`;
+        break;
+      case 'child':
+        step3RealisticPlan = `Let's make a mini plan: take 5 minutes today to save a coin${goalText}!`;
+        break;
+      case 'drill_sergeant':
+        step3RealisticPlan = `EXECUTE PLAN: Dedicate 0500 hours today toward ${goal ? `'${goal}'` : 'locking in fixed costs'}!`;
+        break;
+      default:
+        step3RealisticPlan = goal
+          ? `Here's a realistic plan: let's set aside 5 minutes today to take one small step toward '${goal}'.`
+          : "Here's a realistic plan: let's identify your fixed essentials first, then see what's left for daily expenses.";
+        break;
+    }
   } else {
-    step3RealisticPlan = goal
-      ? `Here's a concrete plan: let's take one decisive 5-minute action today toward '${goal}'.`
-      : "Here's a concrete plan: let's lock in your fixed costs today, then break the rest into a daily spending limit.";
+    // Strong direction (8-10): Actively push toward goal
+    switch (archetype) {
+      case 'rude_aunty':
+        step3RealisticPlan = goal
+          ? `And remember, your main target is '${goal}'—so don't look left and right, do this right now and save your money!`
+          : "And listen to Aunty: lock in your fixed costs today, stop ordering food, and follow a strict daily budget!";
+        break;
+      case 'child':
+        step3RealisticPlan = goal
+          ? `And look look look! Our super secret treasure mission is '${goal}'! We have to protect it!`
+          : "Let's lock all our shiny coins in the treasure chest so we don't drop any on the floor!";
+        break;
+      case 'drill_sergeant':
+        step3RealisticPlan = goal
+          ? `PRIMARY MISSION DIRECTIVE IS '${goal}'! ZERO DEVIATION PERMITTED, SOLDIER!`
+          : "LOCK DOWN ALL OPERATIONAL EXPENDITURES TODAY! ZERO EXCEPTIONS!";
+        break;
+      case 'sarcastic':
+        step3RealisticPlan = goal
+          ? `And in case you forgot, our stated goal is '${goal}', so maybe try not derailing that.`
+          : "Here's a radical concept: lock down your bills today so you don't run out of funds by Friday.";
+        break;
+      default:
+        step3RealisticPlan = goal
+          ? `Here's a concrete plan: let's take one decisive 5-minute action today toward '${goal}'.`
+          : "Here's a concrete plan: let's lock in your fixed costs today, then break the rest into a daily spending limit.";
+        break;
+    }
   }
 
   // ========================================================================
-  // FRAMEWORK STEP 4: LET THE STUDENT DECIDE (Older Sibling Agency & Partnership)
+  // FRAMEWORK STEP 4: CALL TO ACTION / STUDENT DECIDES
   // ========================================================================
   let step4StudentDecides = "";
-  if (empathy <= 4) {
-    step4StudentDecides = "Want me to help you break it down?";
-  } else if (empathy <= 7) {
-    step4StudentDecides = "Want to walk through that together, or explore something else first?";
-  } else {
-    step4StudentDecides = "You're completely in the driver's seat—what feels kindest and easiest to start with?";
+  switch (archetype) {
+    case 'rude_aunty':
+      step4StudentDecides = "Now tell me, are you going to listen to Aunty and break this down together, or keep making excuses?!";
+      break;
+    case 'child':
+      step4StudentDecides = "What do you think? Can we count the next coin together?!";
+      break;
+    case 'drill_sergeant':
+      step4StudentDecides = "WHAT ARE YOUR ORDERS, RECRUIT?! READY TO BREAK DOWN THE TARGET?!";
+      break;
+    case 'sarcastic':
+      step4StudentDecides = "So, want me to help you sort this out, or do you prefer chaos?";
+      break;
+    case 'gen_z':
+      step4StudentDecides = "Want me to help you break it down, or what's the vibe?";
+      break;
+    case 'penny_didi':
+    default:
+      if (empathy <= 4) {
+        step4StudentDecides = "Want me to help you break it down?";
+      } else if (empathy <= 7) {
+        step4StudentDecides = "Want to walk through that together, or explore something else first?";
+      } else {
+        step4StudentDecides = "You're completely in the driver's seat—what feels kindest and easiest to start with?";
+      }
+      break;
   }
 
   return `${step1Reassure} ${step2Understand} ${step3RealisticPlan} ${step4StudentDecides}`;
