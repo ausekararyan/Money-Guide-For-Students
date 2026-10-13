@@ -1,4 +1,5 @@
 import { recordChatTurn as apiRecordChatTurn } from "@workspace/api-client-react";
+import { SEED_RECORDED_CHATS } from "./seed-chats";
 
 export interface RecordedChatTurn {
   id: string;
@@ -26,6 +27,7 @@ export interface RecordedChatSession {
 }
 
 const STORAGE_KEY = "pennywise_recorded_chats";
+const SEEDED_KEY = "pennywise_chats_seeded_v1";
 const ACTIVE_SESSION_KEY = "pennywise_active_session_id";
 const ACTIVE_MESSAGES_KEY = "pennywise_current_chat_session";
 
@@ -135,14 +137,25 @@ export async function recordChatTurn(turn: Omit<RecordedChatTurn, "id" | "create
 export function getRecordedChatTurns(): RecordedChatTurn[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
+    const hasSeeded = localStorage.getItem(SEEDED_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        return parsed;
+        if (parsed.length > 0) {
+          return parsed;
+        }
+        if (hasSeeded === "true") {
+          return []; // Explicitly cleared by user
+        }
       }
     }
+
+    // Unseeded / fresh visit: initialize with all pre-recorded conversations
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_RECORDED_CHATS));
+    localStorage.setItem(SEEDED_KEY, "true");
+    return [...SEED_RECORDED_CHATS];
   } catch {}
-  return [];
+  return [...SEED_RECORDED_CHATS];
 }
 
 /**
@@ -186,7 +199,8 @@ export function getRecordedChatSessions(): RecordedChatSession[] {
  */
 export function clearAllRecordedChats(): void {
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(STORAGE_KEY, "[]");
+    localStorage.setItem(SEEDED_KEY, "true");
     localStorage.removeItem(ACTIVE_MESSAGES_KEY);
     window.dispatchEvent(new CustomEvent("pennywise:chat-recorded", { detail: null }));
   } catch {}
