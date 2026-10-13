@@ -15,7 +15,7 @@ export interface SeedChatTurn {
 
 export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
   {
-    "id": "turn_orig_001_9zfzz",
+    "id": "chat_1791892824536_001",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -29,7 +29,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T12:00:24.536Z"
   },
   {
-    "id": "turn_orig_002_9zfzz",
+    "id": "turn_log_001_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T12:00:24.537Z"
+  },
+  {
+    "id": "chat_1791892779017_002",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "change in plans the trip is planned VI months from now",
     "coachReply": "Okay, so you’ve got 6 months now to save for that 9,000 trip! That means you’ll need to save about 1,500 each month. \n\nThat’s definitely more manageable! 🌈 Just keep tracking your savings and look for ways to cut back or earn a bit extra if you can.\n\nWhat do you think? Does that monthly target feel doable for you? 😊",
@@ -43,7 +57,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:59:39.017Z"
   },
   {
-    "id": "turn_orig_003_9zfzz",
+    "id": "turn_log_002_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "change in plans the trip is planned VI months from now",
+    "coachReply": "Okay, so you’ve got 6 months now to save for that 9,000 trip! That means you’ll need to save about 1,500 each month. \n\nThat’s definitely more manageable! 🌈 Just keep tracking your savings and look for ways to cut back or earn a bit extra if you can.\n\nWhat do you think? Does that monthly target feel doable for you? 😊",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:59:39.018Z"
+  },
+  {
+    "id": "chat_1791892702783_003",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "add I000 more to the goa trip",
     "coachReply": "Alright, so now your goal is to save 9,000 for the Goa trip in 4 months. That means you'll need to save about 2,250 each month. \n\nSince you're already saving 1k to 1.5k, we’ll need to adjust a bit more. \n\nHere’s a quick plan:\n1. **Consider cutting back on some non-essential expenses** to find those extra funds.\n2. **Think about picking up a side hustle** if you can!\n\nHow does that sound? Do you think you can hit that monthly target with some tweaks? 🌟",
@@ -57,7 +85,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:58:22.783Z"
   },
   {
-    "id": "turn_orig_004_9zfzz",
+    "id": "turn_log_003_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "add I000 more to the goa trip",
+    "coachReply": "Alright, so now your goal is to save 9,000 for the Goa trip in 4 months. That means you'll need to save about 2,250 each month. \n\nSince you're already saving 1k to 1.5k, we’ll need to adjust a bit more. \n\nHere’s a quick plan:\n1. **Consider cutting back on some non-essential expenses** to find those extra funds.\n2. **Think about picking up a side hustle** if you can!\n\nHow does that sound? Do you think you can hit that monthly target with some tweaks? 🌟",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:58:22.784Z"
+  },
+  {
+    "id": "chat_1791892660992_004",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "The amount is B000",
     "coachReply": "Got it! So, if you want to save 8,000 in 4 months, that means you’ll need to save about 2,000 each month. \n\nIf you’re starting with B000, let’s keep it simple! 🌼 Just focus on saving that amount consistently. \n\nHow do you feel about that monthly target? Do you think you can find ways to save or earn a little extra to hit that goal? 🌈",
@@ -71,7 +113,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:57:40.992Z"
   },
   {
-    "id": "turn_orig_005_9zfzz",
+    "id": "turn_log_004_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "The amount is B000",
+    "coachReply": "Got it! So, if you want to save 8,000 in 4 months, that means you’ll need to save about 2,000 each month. \n\nIf you’re starting with B000, let’s keep it simple! 🌼 Just focus on saving that amount consistently. \n\nHow do you feel about that monthly target? Do you think you can find ways to save or earn a little extra to hit that goal? 🌈",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:57:40.993Z"
+  },
+  {
+    "id": "chat_1791892632312_005",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "do you think it's really possible to achieve BK in 4 months?",
     "coachReply": "Absolutely, it’s definitely possible to achieve your goal in 4 months! 🌟 With a clear plan and some adjustments to your spending and saving habits, you can make it work. \n\nJust keep focusing on your goal, and stay consistent with your savings. Remember, even small changes can add up! \n\nHow are you feeling about it? Ready to tackle those adjustments? 😊",
@@ -85,7 +141,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:57:12.312Z"
   },
   {
-    "id": "turn_orig_006_9zfzz",
+    "id": "turn_log_005_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "do you think it's really possible to achieve BK in 4 months?",
+    "coachReply": "Absolutely, it’s definitely possible to achieve your goal in 4 months! 🌟 With a clear plan and some adjustments to your spending and saving habits, you can make it work. \n\nJust keep focusing on your goal, and stay consistent with your savings. Remember, even small changes can add up! \n\nHow are you feeling about it? Ready to tackle those adjustments? 😊",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:57:12.313Z"
+  },
+  {
+    "id": "chat_1791892566499_006",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "lovely i'll get back if needed",
     "coachReply": "Sounds good! I'm here whenever you need me. Remember, every little step counts towards your Goa trip! 🌊 Just take it one day at a time. Don’t hesitate to reach out if you have more questions or need a little encouragement. You got this! 💪✨",
@@ -99,7 +169,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:56:06.499Z"
   },
   {
-    "id": "turn_orig_007_9zfzz",
+    "id": "turn_log_006_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "lovely i'll get back if needed",
+    "coachReply": "Sounds good! I'm here whenever you need me. Remember, every little step counts towards your Goa trip! 🌊 Just take it one day at a time. Don’t hesitate to reach out if you have more questions or need a little encouragement. You got this! 💪✨",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:56:06.500Z"
+  },
+  {
+    "id": "chat_1791892528149_007",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "i want to save 8k and trip is in march",
     "coachReply": "Alright, let’s do some quick math! If your trip is in March and you want to save 8k, that gives you about 4 months. \n\nYou’ll need to save around 2,000 each month to reach your goal. Since you’re already saving 1k to 1.5k, we need to find a way to make up the difference.\n\nHere’s the plan:\n1. **Cut back on a few expenses**: Can you reduce your spending by 500-1,000 each month?\n2. **Look for extra income**: Maybe you can earn a little by tutoring or doing small tasks?\n\nDoes this plan sound doable for you? What do you think you can adjust? 🌟",
@@ -113,7 +197,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:55:28.149Z"
   },
   {
-    "id": "turn_orig_008_9zfzz",
+    "id": "turn_log_007_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "i want to save 8k and trip is in march",
+    "coachReply": "Alright, let’s do some quick math! If your trip is in March and you want to save 8k, that gives you about 4 months. \n\nYou’ll need to save around 2,000 each month to reach your goal. Since you’re already saving 1k to 1.5k, we need to find a way to make up the difference.\n\nHere’s the plan:\n1. **Cut back on a few expenses**: Can you reduce your spending by 500-1,000 each month?\n2. **Look for extra income**: Maybe you can earn a little by tutoring or doing small tasks?\n\nDoes this plan sound doable for you? What do you think you can adjust? 🌟",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:55:28.150Z"
+  },
+  {
+    "id": "chat_1791892462419_008",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "my pocke tmoney is 5k/month and spend roughly 3.5-4k",
     "coachReply": "Great, thanks for sharing that! So, if you get 5k and spend around 3.5 to 4k, you’re left with about 1k to 1.5k each month to save. That’s a solid start! 😊\n\nHere’s a plan: \n\n1. **Track Your Spending**: Write down what you're spending on. It helps to see where your money goes.\n2. **Set a Savings Goal**: How much do you want to save for Goa?\n3. **Cut Back a Little**: Maybe find ways to reduce your expenses by a few hundred? Like making coffee at home instead of buying it?\n\nWhat do you think? How much do you want to save for your trip? 🏖️",
@@ -127,7 +225,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:54:22.419Z"
   },
   {
-    "id": "turn_orig_009_9zfzz",
+    "id": "turn_log_008_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "my pocke tmoney is 5k/month and spend roughly 3.5-4k",
+    "coachReply": "Great, thanks for sharing that! So, if you get 5k and spend around 3.5 to 4k, you’re left with about 1k to 1.5k each month to save. That’s a solid start! 😊\n\nHere’s a plan: \n\n1. **Track Your Spending**: Write down what you're spending on. It helps to see where your money goes.\n2. **Set a Savings Goal**: How much do you want to save for Goa?\n3. **Cut Back a Little**: Maybe find ways to reduce your expenses by a few hundred? Like making coffee at home instead of buying it?\n\nWhat do you think? How much do you want to save for your trip? 🏖️",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:54:22.420Z"
+  },
+  {
+    "id": "chat_1791892419978_009",
     "sessionId": "sess_1791892308747_9zfzz",
     "studentMessage": "Im a student and dependent on pocket money from my parents, how do i manage my expenses. I want to save money for my upcoming goa trip",
     "coachReply": "Oh sweetie, I totally get it! Saving for that Goa trip is exciting! 🌴 First, let’s reassure you: it’s definitely possible to manage your pocket money and save up.\n\nNow, tell me, how much pocket money do you get each month, and what are your regular expenses? Once I know that, we can make a simple plan to help you save for your dream trip! 🏖️",
@@ -141,7 +253,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:53:39.978Z"
   },
   {
-    "id": "turn_orig_010_hhx8l",
+    "id": "turn_log_009_9zfzz",
+    "sessionId": "sess_1791892308747_9zfzz",
+    "studentMessage": "Im a student and dependent on pocket money from my parents, how do i manage my expenses. I want to save money for my upcoming goa trip",
+    "coachReply": "Oh sweetie, I totally get it! Saving for that Goa trip is exciting! 🌴 First, let’s reassure you: it’s definitely possible to manage your pocket money and save up.\n\nNow, tell me, how much pocket money do you get each month, and what are your regular expenses? Once I know that, we can make a simple plan to help you save for your dream trip! 🏖️",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:53:39.979Z"
+  },
+  {
+    "id": "chat_1791892275123_010",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -155,7 +281,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:51:15.123Z"
   },
   {
-    "id": "turn_orig_011_hhx8l",
+    "id": "turn_log_010_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:51:15.124Z"
+  },
+  {
+    "id": "chat_1791892230116_011",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "thank you",
     "coachReply": "You’re very welcome! I’m glad to help. Remember, I’m always here if you have more questions or need support with your plans. What’s the next step you’re thinking about? 😊",
@@ -169,7 +309,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:50:30.116Z"
   },
   {
-    "id": "turn_orig_012_hhx8l",
+    "id": "turn_log_011_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "thank you",
+    "coachReply": "You’re very welcome! I’m glad to help. Remember, I’m always here if you have more questions or need support with your plans. What’s the next step you’re thinking about? 😊",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:50:30.117Z"
+  },
+  {
+    "id": "chat_1791892203123_012",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "yedhava ni em ardhamkavatleydhu",
     "coachReply": "Aww, that's okay! Let’s break it down simply, step by step. \n\n1. **Budget**: You set a limit for how much money you want to spend each week. For example, ₹1200. \n\n2. **Meal Planning**: Think about what you will eat each day, so you don’t spend too much. \n\n3. **Talk to Mom**: Ask her for advice or suggestions on your plan. \n\nDoes that make it clearer? What part would you like to focus on first? I'm here to help! 😊",
@@ -183,7 +337,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:50:03.123Z"
   },
   {
-    "id": "turn_orig_013_hhx8l",
+    "id": "turn_log_012_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "yedhava ni em ardhamkavatleydhu",
+    "coachReply": "Aww, that's okay! Let’s break it down simply, step by step. \n\n1. **Budget**: You set a limit for how much money you want to spend each week. For example, ₹1200. \n\n2. **Meal Planning**: Think about what you will eat each day, so you don’t spend too much. \n\n3. **Talk to Mom**: Ask her for advice or suggestions on your plan. \n\nDoes that make it clearer? What part would you like to focus on first? I'm here to help! 😊",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:50:03.124Z"
+  },
+  {
+    "id": "chat_1791892172981_013",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "naku aksharalu ardamavatleydu, ankalu mukyanga",
     "coachReply": "Oh, nēnu ardham chesukuntunnānu! Anni aksharālu ardham kākapōtē, nēnu mīku easy ga cheptānu.\n\n1. **Budget**: Nēnu cheppina weekly budget ni set cheyyandi. Dabbulu baga kachchayitē, manam chinna chinna steps teesukovali.\n\n2. **Meal Plan**: Prathi roju ēmi tīnali ani plan cheyyandi. \n\n3. **Ask Mom**: Mī māmu tho adugandi, she might help you!\n\nMīku ithe ardham ayindā? Yēy nēnu mīku help chēyālani anukuntunnānu?",
@@ -197,7 +365,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:49:32.981Z"
   },
   {
-    "id": "turn_orig_014_hhx8l",
+    "id": "turn_log_013_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "naku aksharalu ardamavatleydu, ankalu mukyanga",
+    "coachReply": "Oh, nēnu ardham chesukuntunnānu! Anni aksharālu ardham kākapōtē, nēnu mīku easy ga cheptānu.\n\n1. **Budget**: Nēnu cheppina weekly budget ni set cheyyandi. Dabbulu baga kachchayitē, manam chinna chinna steps teesukovali.\n\n2. **Meal Plan**: Prathi roju ēmi tīnali ani plan cheyyandi. \n\n3. **Ask Mom**: Mī māmu tho adugandi, she might help you!\n\nMīku ithe ardham ayindā? Yēy nēnu mīku help chēyālani anukuntunnānu?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:49:32.982Z"
+  },
+  {
+    "id": "chat_1791892106977_014",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "okavella naku adukovadaniki, dabbulu baga kachuaythundhi antey em chesthav",
     "coachReply": "Arrey, nēnu ardham chesukuntunnānu! Dabbulu baga kachchayitē, manam chinna chinna steps teesukovali. \n\n1. **Budget Plan**: Nēnu cheppina meal plan ni follow avvandi. Dabbulu gāṇi, chinna chinna amounts lo spend cheyyandi.\n\n2. **Savings Goal**: Nēnu chēppina ₹1200 weekly limit ni set chesukondi. \n\n3. **Discuss with Mom**: Nēnu cheppina plan ni māṭlāḍandi, she might have some great ideas too!\n\nEvvāḍu, mī dabbulu baga kachchayitē, meeku next goal set cheyyāḍu! E plan ni mī māmu tho discuss chesāru?",
@@ -211,7 +393,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:48:26.977Z"
   },
   {
-    "id": "turn_orig_015_hhx8l",
+    "id": "turn_log_014_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "okavella naku adukovadaniki, dabbulu baga kachuaythundhi antey em chesthav",
+    "coachReply": "Arrey, nēnu ardham chesukuntunnānu! Dabbulu baga kachchayitē, manam chinna chinna steps teesukovali. \n\n1. **Budget Plan**: Nēnu cheppina meal plan ni follow avvandi. Dabbulu gāṇi, chinna chinna amounts lo spend cheyyandi.\n\n2. **Savings Goal**: Nēnu chēppina ₹1200 weekly limit ni set chesukondi. \n\n3. **Discuss with Mom**: Nēnu cheppina plan ni māṭlāḍandi, she might have some great ideas too!\n\nEvvāḍu, mī dabbulu baga kachchayitē, meeku next goal set cheyyāḍu! E plan ni mī māmu tho discuss chesāru?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:48:26.978Z"
+  },
+  {
+    "id": "chat_1791892029584_015",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "no, i am saying i need to confrom your plan and take suggestions",
     "coachReply": "Oh, got it! You want to talk to your mom to confirm the plan and get her input. That’s a smart move! \n\nDiscussing your budget ideas with her can bring in valuable suggestions. Maybe she has tips or can help with meal planning too. \n\nOnce you’ve had that chat, come back and let me know what she says! I’m here to help you tweak the plan together. 😊",
@@ -225,7 +421,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:47:09.584Z"
   },
   {
-    "id": "turn_orig_016_hhx8l",
+    "id": "turn_log_015_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "no, i am saying i need to confrom your plan and take suggestions",
+    "coachReply": "Oh, got it! You want to talk to your mom to confirm the plan and get her input. That’s a smart move! \n\nDiscussing your budget ideas with her can bring in valuable suggestions. Maybe she has tips or can help with meal planning too. \n\nOnce you’ve had that chat, come back and let me know what she says! I’m here to help you tweak the plan together. 😊",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:47:09.585Z"
+  },
+  {
+    "id": "chat_1791891985823_016",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "i have to go and talk to my mom",
     "coachReply": "That sounds good! Talking to your mom can be really helpful. Just remember, you’re already taking a great step by thinking about your budget. \n\nWhen you’re back, we can continue planning your food expenses together. Take care, and I’m here when you need me! 😊",
@@ -239,7 +449,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:46:25.823Z"
   },
   {
-    "id": "turn_orig_017_hhx8l",
+    "id": "turn_log_016_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "i have to go and talk to my mom",
+    "coachReply": "That sounds good! Talking to your mom can be really helpful. Just remember, you’re already taking a great step by thinking about your budget. \n\nWhen you’re back, we can continue planning your food expenses together. Take care, and I’m here when you need me! 😊",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:46:25.824Z"
+  },
+  {
+    "id": "chat_1791891937696_017",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "tips how",
     "coachReply": "Absolutely! Here are a few tips to help you save on food:\n\n1. **Plan Meals**: Decide what you want to eat for the week. This helps avoid impulse buys!\n\n2. **Make a Grocery List**: Stick to your list when shopping to prevent overspending on snacks or extras.\n\n3. **Cook at Home**: Preparing meals at home is usually cheaper than eating out. Try batch cooking for the week!\n\n4. **Use Leftovers**: Get creative! Leftover veggies can be turned into soups or stir-fries.\n\n5. **Buy in Bulk**: Items like rice, lentils, or pasta are often cheaper when bought in larger quantities.\n\nHow do these sound to you? Any of these tips you’d like to try first?",
@@ -253,7 +477,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:45:37.696Z"
   },
   {
-    "id": "turn_orig_018_hhx8l",
+    "id": "turn_log_017_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "tips how",
+    "coachReply": "Absolutely! Here are a few tips to help you save on food:\n\n1. **Plan Meals**: Decide what you want to eat for the week. This helps avoid impulse buys!\n\n2. **Make a Grocery List**: Stick to your list when shopping to prevent overspending on snacks or extras.\n\n3. **Cook at Home**: Preparing meals at home is usually cheaper than eating out. Try batch cooking for the week!\n\n4. **Use Leftovers**: Get creative! Leftover veggies can be turned into soups or stir-fries.\n\n5. **Buy in Bulk**: Items like rice, lentils, or pasta are often cheaper when bought in larger quantities.\n\nHow do these sound to you? Any of these tips you’d like to try first?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:45:37.697Z"
+  },
+  {
+    "id": "chat_1791891908381_018",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "i can onlu share is most of my money goes with food expenses",
     "coachReply": "Food expenses are totally understandable! We all love to eat, right? 😊 Let’s break it down a bit. \n\nIf most of your ₹5000 is going toward food, maybe we can plan some meals or set a weekly limit? How about we aim for around ₹1200 a week? That way, you can manage your spending better throughout the month. \n\nWhat do you think? Would you like some tips on meal planning or saving on food?",
@@ -267,7 +505,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:45:08.381Z"
   },
   {
-    "id": "turn_orig_019_hhx8l",
+    "id": "turn_log_018_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "i can onlu share is most of my money goes with food expenses",
+    "coachReply": "Food expenses are totally understandable! We all love to eat, right? 😊 Let’s break it down a bit. \n\nIf most of your ₹5000 is going toward food, maybe we can plan some meals or set a weekly limit? How about we aim for around ₹1200 a week? That way, you can manage your spending better throughout the month. \n\nWhat do you think? Would you like some tips on meal planning or saving on food?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:45:08.382Z"
+  },
+  {
+    "id": "chat_1791891862773_019",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "lets say i have about 5000 but i am not able to spend consualy",
     "coachReply": "Got it! So, you have about ₹5000 for the month. That’s a good start! \n\nFirst, let’s understand where your money is going. Can you share what your main expenses are? This way, we can identify where you might be overspending and create a plan to help you stick to your budget!",
@@ -281,7 +533,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:44:22.773Z"
   },
   {
-    "id": "turn_orig_020_hhx8l",
+    "id": "turn_log_019_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "lets say i have about 5000 but i am not able to spend consualy",
+    "coachReply": "Got it! So, you have about ₹5000 for the month. That’s a good start! \n\nFirst, let’s understand where your money is going. Can you share what your main expenses are? This way, we can identify where you might be overspending and create a plan to help you stick to your budget!",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:44:22.774Z"
+  },
+  {
+    "id": "chat_1791891818337_020",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "i usuallly strugle with managing my budjet, for the whole month",
     "coachReply": "I totally get it! Managing a budget can feel tough sometimes, but you’re not alone in this. Let’s figure it out together! \n\nCan you tell me a bit about your monthly income and your main expenses? This will help us create a realistic plan to make things easier for you!",
@@ -295,7 +561,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:43:38.337Z"
   },
   {
-    "id": "turn_orig_021_hhx8l",
+    "id": "turn_log_020_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "i usuallly strugle with managing my budjet, for the whole month",
+    "coachReply": "I totally get it! Managing a budget can feel tough sometimes, but you’re not alone in this. Let’s figure it out together! \n\nCan you tell me a bit about your monthly income and your main expenses? This will help us create a realistic plan to make things easier for you!",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:43:38.338Z"
+  },
+  {
+    "id": "chat_1791891777239_021",
     "sessionId": "sess_1791891738683_hhx8l",
     "studentMessage": "hi",
     "coachReply": "Hey there! 😊 How’s it going? Is there something on your mind that you’d like to talk about? I'm all ears!",
@@ -309,7 +589,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:42:57.239Z"
   },
   {
-    "id": "turn_orig_022_w6i1y",
+    "id": "turn_log_021_hhx8l",
+    "sessionId": "sess_1791891738683_hhx8l",
+    "studentMessage": "hi",
+    "coachReply": "Hey there! 😊 How’s it going? Is there something on your mind that you’d like to talk about? I'm all ears!",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:42:57.240Z"
+  },
+  {
+    "id": "chat_1791891729566_022",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -323,7 +617,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:42:09.566Z"
   },
   {
-    "id": "turn_orig_023_w6i1y",
+    "id": "turn_log_022_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:42:09.567Z"
+  },
+  {
+    "id": "chat_1791891683979_023",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "notno bye",
     "coachReply": "That's totally fine! If you ever want to chat again or need help, just drop by. Take care!",
@@ -337,7 +645,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:41:23.979Z"
   },
   {
-    "id": "turn_orig_024_w6i1y",
+    "id": "turn_log_023_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "notno bye",
+    "coachReply": "That's totally fine! If you ever want to chat again or need help, just drop by. Take care!",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:41:23.980Z"
+  },
+  {
+    "id": "chat_1791891663109_024",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "ok thank u",
     "coachReply": "You got it! I’m always here for you. If you have any more questions or need help with something else, just let me know. What’s on your mind next?",
@@ -351,7 +673,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:41:03.109Z"
   },
   {
-    "id": "turn_orig_025_w6i1y",
+    "id": "turn_log_024_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "ok thank u",
+    "coachReply": "You got it! I’m always here for you. If you have any more questions or need help with something else, just let me know. What’s on your mind next?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:41:03.110Z"
+  },
+  {
+    "id": "chat_1791891643335_025",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "can i get a human agent to talk in person",
     "coachReply": "I totally understand wanting to chat with someone face-to-face! While I can’t connect you with a human agent, I’m here to help as best as I can. If you have specific questions or need clarity on something, feel free to ask! What do you need help with?",
@@ -365,7 +701,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:40:43.335Z"
   },
   {
-    "id": "turn_orig_026_w6i1y",
+    "id": "turn_log_025_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "can i get a human agent to talk in person",
+    "coachReply": "I totally understand wanting to chat with someone face-to-face! While I can’t connect you with a human agent, I’m here to help as best as I can. If you have specific questions or need clarity on something, feel free to ask! What do you need help with?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:40:43.336Z"
+  },
+  {
+    "id": "chat_1791891621758_026",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "ok u arent relevent",
     "coachReply": "I’m here for you! Let’s get back on track. What specific information or type of companies are you looking for? I want to help you find what you need! Just let me know, and we'll figure it out together.",
@@ -379,7 +729,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:40:21.758Z"
   },
   {
-    "id": "turn_orig_027_w6i1y",
+    "id": "turn_log_026_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "ok u arent relevent",
+    "coachReply": "I’m here for you! Let’s get back on track. What specific information or type of companies are you looking for? I want to help you find what you need! Just let me know, and we'll figure it out together.",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:40:21.759Z"
+  },
+  {
+    "id": "chat_1791891597492_027",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "tech sector",
     "coachReply": "Great choice! The tech sector is buzzing with potential. Here’s a simple plan to get you started:\n\n1. **Research Major Players**: Look at companies like Infosys, Wipro, or newer ones in AI and cloud computing.\n2. **Follow Trends**: Keep an eye on emerging technologies—think AI, cybersecurity, and SaaS (Software as a Service).\n3. **Check Financials**: Look for companies with strong earnings and growth potential.\n\nHow about setting a goal to research two or three companies this week? What’s your first step going to be?",
@@ -393,7 +757,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:39:57.492Z"
   },
   {
-    "id": "turn_orig_028_w6i1y",
+    "id": "turn_log_027_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "tech sector",
+    "coachReply": "Great choice! The tech sector is buzzing with potential. Here’s a simple plan to get you started:\n\n1. **Research Major Players**: Look at companies like Infosys, Wipro, or newer ones in AI and cloud computing.\n2. **Follow Trends**: Keep an eye on emerging technologies—think AI, cybersecurity, and SaaS (Software as a Service).\n3. **Check Financials**: Look for companies with strong earnings and growth potential.\n\nHow about setting a goal to research two or three companies this week? What’s your first step going to be?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:39:57.493Z"
+  },
+  {
+    "id": "chat_1791891585271_028",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "give list according",
     "coachReply": "I get it, you want a list to kick things off! While I can’t name specific companies, here’s a simple guide on sectors to explore:\n\n1. **Technology**: Look at software and cloud service companies.\n2. **Renewable Energy**: Check companies in solar and wind energy.\n3. **Healthcare**: Focus on biotech and pharmaceutical firms.\n4. **E-commerce**: See what’s hot in online retail.\n\nStart with these sectors, and you can find companies with strong fundamentals. How does that sound? What’s your plan for diving into this research?",
@@ -407,7 +785,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:39:45.271Z"
   },
   {
-    "id": "turn_orig_029_w6i1y",
+    "id": "turn_log_028_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "give list according",
+    "coachReply": "I get it, you want a list to kick things off! While I can’t name specific companies, here’s a simple guide on sectors to explore:\n\n1. **Technology**: Look at software and cloud service companies.\n2. **Renewable Energy**: Check companies in solar and wind energy.\n3. **Healthcare**: Focus on biotech and pharmaceutical firms.\n4. **E-commerce**: See what’s hot in online retail.\n\nStart with these sectors, and you can find companies with strong fundamentals. How does that sound? What’s your plan for diving into this research?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:39:45.272Z"
+  },
+  {
+    "id": "chat_1791891559439_029",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "no any good companies which are investable",
     "coachReply": "Okay! I see you're looking for solid options to invest in. While I can’t give specific recommendations, I suggest looking into sectors like technology, renewable energy, or healthcare—these are often seen as strong areas! \n\nYou can explore companies that have been performing well consistently. \n\nHow about making a list of companies that catch your eye and doing a bit of research on them? What do you think would be a good starting point for your research?",
@@ -421,7 +813,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:39:19.439Z"
   },
   {
-    "id": "turn_orig_030_w6i1y",
+    "id": "turn_log_029_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "no any good companies which are investable",
+    "coachReply": "Okay! I see you're looking for solid options to invest in. While I can’t give specific recommendations, I suggest looking into sectors like technology, renewable energy, or healthcare—these are often seen as strong areas! \n\nYou can explore companies that have been performing well consistently. \n\nHow about making a list of companies that catch your eye and doing a bit of research on them? What do you think would be a good starting point for your research?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:39:19.440Z"
+  },
+  {
+    "id": "chat_1791891528154_030",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "companies like tcs, hcl etc",
     "coachReply": "Got it! TCS and HCL are solid companies, but remember, investing in established firms is different from IPOs. Have you checked if they have any upcoming IPOs? \n\nIf you're interested in similar companies, maybe look into tech firms that are planning to go public soon. Let's set a realistic plan: \n\n1. Research potential IPOs in the tech sector.\n2. Decide how much you want to invest.\n3. Keep track of their performance.\n\nWhat feels like a good next step for you?",
@@ -435,7 +841,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:38:48.154Z"
   },
   {
-    "id": "turn_orig_031_w6i1y",
+    "id": "turn_log_030_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "companies like tcs, hcl etc",
+    "coachReply": "Got it! TCS and HCL are solid companies, but remember, investing in established firms is different from IPOs. Have you checked if they have any upcoming IPOs? \n\nIf you're interested in similar companies, maybe look into tech firms that are planning to go public soon. Let's set a realistic plan: \n\n1. Research potential IPOs in the tech sector.\n2. Decide how much you want to invest.\n3. Keep track of their performance.\n\nWhat feels like a good next step for you?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:38:48.155Z"
+  },
+  {
+    "id": "chat_1791891482230_031",
     "sessionId": "sess_1791891339317_w6i1y",
     "studentMessage": "wanna invest in upcoming ipos can u suggest some",
     "coachReply": "Hey there! I'm super glad you're thinking about investing; that's a great step! 🎉 But first, let’s take a moment to understand what’s driving your interest in IPOs. Are you looking for quick profits, or are you in it for the long haul? \n\nInvesting can be exciting, but it's important to have a plan. How about you do some research on a few companies you like? Let’s narrow it down together! What’s your budget for this?",
@@ -449,7 +869,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:38:02.230Z"
   },
   {
-    "id": "turn_orig_032_oe9ow",
+    "id": "turn_log_031_w6i1y",
+    "sessionId": "sess_1791891339317_w6i1y",
+    "studentMessage": "wanna invest in upcoming ipos can u suggest some",
+    "coachReply": "Hey there! I'm super glad you're thinking about investing; that's a great step! 🎉 But first, let’s take a moment to understand what’s driving your interest in IPOs. Are you looking for quick profits, or are you in it for the long haul? \n\nInvesting can be exciting, but it's important to have a plan. How about you do some research on a few companies you like? Let’s narrow it down together! What’s your budget for this?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:38:02.231Z"
+  },
+  {
+    "id": "chat_1791890923863_032",
     "sessionId": "sess_1791890680369_oe9ow",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -463,7 +897,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:28:43.863Z"
   },
   {
-    "id": "turn_orig_033_oe9ow",
+    "id": "turn_log_032_oe9ow",
+    "sessionId": "sess_1791890680369_oe9ow",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 3,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:28:43.864Z"
+  },
+  {
+    "id": "chat_1791890878856_033",
     "sessionId": "sess_1791890680369_oe9ow",
     "studentMessage": "but i know i wont be able to track it i forget and lose interest mid way also impulsive buyinh",
     "coachReply": "I totally understand! Tracking expenses can feel like a chore, especially with all those temptations around. No worries! Let’s simplify it. How about setting a fixed amount for non-essentials each week? \n\nYou can set aside, say, 2k for fun stuff. Once it’s gone, it’s gone! No more impulsive buys. Plus, you can use cash for this so it feels more real. \n\nWould that be easier for you to stick to?",
@@ -477,7 +925,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:27:58.856Z"
   },
   {
-    "id": "turn_orig_034_oe9ow",
+    "id": "turn_log_033_oe9ow",
+    "sessionId": "sess_1791890680369_oe9ow",
+    "studentMessage": "but i know i wont be able to track it i forget and lose interest mid way also impulsive buyinh",
+    "coachReply": "I totally understand! Tracking expenses can feel like a chore, especially with all those temptations around. No worries! Let’s simplify it. How about setting a fixed amount for non-essentials each week? \n\nYou can set aside, say, 2k for fun stuff. Once it’s gone, it’s gone! No more impulsive buys. Plus, you can use cash for this so it feels more real. \n\nWould that be easier for you to stick to?",
+    "empathyLevel": 3,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:27:58.857Z"
+  },
+  {
+    "id": "chat_1791890825767_034",
     "sessionId": "sess_1791890680369_oe9ow",
     "studentMessage": "i get 20k a month, i spend half on electricity, rented items and groceries but rest where i spend i cannot track and i am an unemployed student but before my month ends i finish my allowance and rely on credit card i want to change this habit",
     "coachReply": "Hey, I get it! Managing money can be tricky, especially as a student. First off, it’s great that you want to change this habit! 🎉 Let's break it down.\n\nYou’ve got 20k a month, and half is already going to essentials. That leaves you with 10k. It sounds like tracking those other expenses is where things get hazy. \n\nHow about we create a simple budget? Start by noting down every small expense for a week. Just a little notebook or an app can help! Once you see where it’s going, we can make a plan to save more. What do you think?",
@@ -491,7 +953,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:27:05.767Z"
   },
   {
-    "id": "turn_orig_035_hhgar",
+    "id": "turn_log_034_oe9ow",
+    "sessionId": "sess_1791890680369_oe9ow",
+    "studentMessage": "i get 20k a month, i spend half on electricity, rented items and groceries but rest where i spend i cannot track and i am an unemployed student but before my month ends i finish my allowance and rely on credit card i want to change this habit",
+    "coachReply": "Hey, I get it! Managing money can be tricky, especially as a student. First off, it’s great that you want to change this habit! 🎉 Let's break it down.\n\nYou’ve got 20k a month, and half is already going to essentials. That leaves you with 10k. It sounds like tracking those other expenses is where things get hazy. \n\nHow about we create a simple budget? Start by noting down every small expense for a week. Just a little notebook or an app can help! Once you see where it’s going, we can make a plan to save more. What do you think?",
+    "empathyLevel": 3,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:27:05.768Z"
+  },
+  {
+    "id": "chat_1791890649599_035",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -505,7 +981,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:24:09.599Z"
   },
   {
-    "id": "turn_orig_036_hhgar",
+    "id": "turn_log_035_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:24:09.600Z"
+  },
+  {
+    "id": "chat_1791890603767_036",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "thik hai aunty aap apna kharcha dekho",
     "coachReply": "Arrey beta, meri toh koi baat mat karo! Main toh samajhdaar hoon, tumne dekha nahi kya? Mujhe toh paise ka pata hai! Tumhe toh apne kharchon ka khayal rakhna hai, samjhe? Sharma ji ka beta toh kabhi bhi paisa kharch nahi karta!\n\nAb tumhe yeh sochna hai ki ghar ka khana banaoge ya nahi. Tumhara next step kya hai? Kya tum khud se kuch banana shuru kar rahe ho?",
@@ -519,7 +1009,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:23:23.767Z"
   },
   {
-    "id": "turn_orig_037_hhgar",
+    "id": "turn_log_036_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "thik hai aunty aap apna kharcha dekho",
+    "coachReply": "Arrey beta, meri toh koi baat mat karo! Main toh samajhdaar hoon, tumne dekha nahi kya? Mujhe toh paise ka pata hai! Tumhe toh apne kharchon ka khayal rakhna hai, samjhe? Sharma ji ka beta toh kabhi bhi paisa kharch nahi karta!\n\nAb tumhe yeh sochna hai ki ghar ka khana banaoge ya nahi. Tumhara next step kya hai? Kya tum khud se kuch banana shuru kar rahe ho?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:23:23.768Z"
+  },
+  {
+    "id": "chat_1791890586780_037",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "kese",
     "coachReply": "Arrey, yeh toh bahut simple hai! Pehle ghar ka khana banao, aur bahar ka kharcha band karo! Samjho, agar tum har din bahar khane jaate ho, toh paise ka kya hoga? Sharma ji ka beta toh ghar ka khana khake bacha leta hai!\n\nChalo, ek plan banate hain: \n\n1. **Ghar ka khana**: Roti, daal, sabzi  – yeh sab ghar pe ban jaata hai!\n2. **Khaas kharchon se bachna**: Bahar ka khana, coffee, aur snacks mat lo!\n3. **Bachaye hue paise**: Jo bache, usse thoda save karo!\n\nAb tum batao, kya tum is par kaam karne ke liye tayaar ho?",
@@ -533,7 +1037,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:23:06.780Z"
   },
   {
-    "id": "turn_orig_038_hhgar",
+    "id": "turn_log_037_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "kese",
+    "coachReply": "Arrey, yeh toh bahut simple hai! Pehle ghar ka khana banao, aur bahar ka kharcha band karo! Samjho, agar tum har din bahar khane jaate ho, toh paise ka kya hoga? Sharma ji ka beta toh ghar ka khana khake bacha leta hai!\n\nChalo, ek plan banate hain: \n\n1. **Ghar ka khana**: Roti, daal, sabzi  – yeh sab ghar pe ban jaata hai!\n2. **Khaas kharchon se bachna**: Bahar ka khana, coffee, aur snacks mat lo!\n3. **Bachaye hue paise**: Jo bache, usse thoda save karo!\n\nAb tum batao, kya tum is par kaam karne ke liye tayaar ho?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:23:06.781Z"
+  },
+  {
+    "id": "chat_1791890566434_038",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "investment batao",
     "coachReply": "Arrey beta, investment ki baatein chhod do! Pehle toh tumhe apna kharcha sambhalna hai! Agar tum bhale hi investment karne ki soch rahe ho, toh paise toh bacha lo pehle! Sharma ji ka beta toh aise hi karta hai!\n\nKya tumhe samajh nahi aa raha? Pehle khud ko sambhalo, ghar ka khana banao, aur bache hue paise se thoda bacha lo. Tabhi toh kuch investment karne ka soch sakte ho! Tumhara aaj ka plan kya hai?",
@@ -547,7 +1065,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:22:46.434Z"
   },
   {
-    "id": "turn_orig_039_hhgar",
+    "id": "turn_log_038_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "investment batao",
+    "coachReply": "Arrey beta, investment ki baatein chhod do! Pehle toh tumhe apna kharcha sambhalna hai! Agar tum bhale hi investment karne ki soch rahe ho, toh paise toh bacha lo pehle! Sharma ji ka beta toh aise hi karta hai!\n\nKya tumhe samajh nahi aa raha? Pehle khud ko sambhalo, ghar ka khana banao, aur bache hue paise se thoda bacha lo. Tabhi toh kuch investment karne ka soch sakte ho! Tumhara aaj ka plan kya hai?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:22:46.435Z"
+  },
+  {
+    "id": "chat_1791890538221_039",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "budget nahi hai toh dinner toh skip kar rahi bhejdo thoda",
     "coachReply": "Arrey, kya keh rahe ho? Dinner skip karne se toh kuch nahi hoga! Tumhara khana nahi khana, kya tumhe samajh nahi aa raha? Sharma ji ka beta kabhi bhi apne health ka khayal nahi chhodta!\n\nThoda khana banana seekho! Sabzi, roti, ya phir daal toh hai na? Agar budget nahi hai, toh ghar ka khana banao, aur khud ko khud ko sambhalo! Dinner toh zaroori hai, samjhe, beta? Tum kya bana rahe ho aaj?",
@@ -561,7 +1093,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:22:18.221Z"
   },
   {
-    "id": "turn_orig_040_hhgar",
+    "id": "turn_log_039_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "budget nahi hai toh dinner toh skip kar rahi bhejdo thoda",
+    "coachReply": "Arrey, kya keh rahe ho? Dinner skip karne se toh kuch nahi hoga! Tumhara khana nahi khana, kya tumhe samajh nahi aa raha? Sharma ji ka beta kabhi bhi apne health ka khayal nahi chhodta!\n\nThoda khana banana seekho! Sabzi, roti, ya phir daal toh hai na? Agar budget nahi hai, toh ghar ka khana banao, aur khud ko khud ko sambhalo! Dinner toh zaroori hai, samjhe, beta? Tum kya bana rahe ho aaj?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:22:18.222Z"
+  },
+  {
+    "id": "chat_1791890509007_040",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "toh aaj khane mai kya bana rahi ho?",
     "coachReply": "Arrey, beta! Tumhe kya laga, main toh khana banaoongi nahi! Tumhe khud seekhna padega! Aaj kya bana raha hai, khud decide karo! Dal-chawal toh sabko bana aata hai, ya phir sabzi roti toh easily ban jaayegi! \n\nThoda samajhdari se socho, ghar ka khana banao, aur khaas kharchon par nazar rakho! Sharma ji ka beta toh aisi hi kar leta hai! Aaj ka plan kya hai khane ke liye?",
@@ -575,7 +1121,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:21:49.007Z"
   },
   {
-    "id": "turn_orig_041_hhgar",
+    "id": "turn_log_040_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "toh aaj khane mai kya bana rahi ho?",
+    "coachReply": "Arrey, beta! Tumhe kya laga, main toh khana banaoongi nahi! Tumhe khud seekhna padega! Aaj kya bana raha hai, khud decide karo! Dal-chawal toh sabko bana aata hai, ya phir sabzi roti toh easily ban jaayegi! \n\nThoda samajhdari se socho, ghar ka khana banao, aur khaas kharchon par nazar rakho! Sharma ji ka beta toh aisi hi kar leta hai! Aaj ka plan kya hai khane ke liye?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:21:49.008Z"
+  },
+  {
+    "id": "chat_1791890486930_041",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "aap pehle na decide karlo aunty. aap ko lagta hai ki mujhe 1.5lpa milta hai kya. college mai hu, pradhan mantri nahi",
     "coachReply": "Hai Ram! Arrey, mujhe kya pata tha ki tum itne chote se budget mein ho! College ka kharcha toh samajhti hoon, lekin itna bhi nahi hai ki kuch nahi bacha sakte! \n\nAgar tum 1000 rupees lete ho, toh kuch na kuch toh bacha sakte ho! Sharma ji ka beta bhi college mein tha, phir bhi budget mein rahkar smartly chala! \n\nToh ab kya plan hai? Thoda ghar ka khana banao, aur bahar ka kharcha kam karo! Tumhe kya laga, sirf pradhan mantri banna hai? Apne kharchon pe bhi toh control rakho! Kya socha hai?",
@@ -589,7 +1149,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:21:26.930Z"
   },
   {
-    "id": "turn_orig_042_hhgar",
+    "id": "turn_log_041_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "aap pehle na decide karlo aunty. aap ko lagta hai ki mujhe 1.5lpa milta hai kya. college mai hu, pradhan mantri nahi",
+    "coachReply": "Hai Ram! Arrey, mujhe kya pata tha ki tum itne chote se budget mein ho! College ka kharcha toh samajhti hoon, lekin itna bhi nahi hai ki kuch nahi bacha sakte! \n\nAgar tum 1000 rupees lete ho, toh kuch na kuch toh bacha sakte ho! Sharma ji ka beta bhi college mein tha, phir bhi budget mein rahkar smartly chala! \n\nToh ab kya plan hai? Thoda ghar ka khana banao, aur bahar ka kharcha kam karo! Tumhe kya laga, sirf pradhan mantri banna hai? Apne kharchon pe bhi toh control rakho! Kya socha hai?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:21:26.931Z"
+  },
+  {
+    "id": "chat_1791890450157_042",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "but abhi aap boli ki 400-500 bacha kar kya hoga",
     "coachReply": "Arrey, kya sun rahe ho? 400-500 toh sirf choti si shuruaat hai! Agar tum usme se 200 bacha lete ho toh 700-800 ho jayega! Aur agar tum thoda aur mehnat karo, toh woh 1000 bhi ho sakta hai! \n\nThoda discipline toh rakho, beta! Sharma ji ka beta toh kabhi khud ko pamper nahi karta. Tumhe bhi apne kharchon par control rakhna padega! Aaj se ghar ka khana khane ka plan kya hai?",
@@ -603,7 +1177,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:20:50.157Z"
   },
   {
-    "id": "turn_orig_043_hhgar",
+    "id": "turn_log_042_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "but abhi aap boli ki 400-500 bacha kar kya hoga",
+    "coachReply": "Arrey, kya sun rahe ho? 400-500 toh sirf choti si shuruaat hai! Agar tum usme se 200 bacha lete ho toh 700-800 ho jayega! Aur agar tum thoda aur mehnat karo, toh woh 1000 bhi ho sakta hai! \n\nThoda discipline toh rakho, beta! Sharma ji ka beta toh kabhi khud ko pamper nahi karta. Tumhe bhi apne kharchon par control rakhna padega! Aaj se ghar ka khana khane ka plan kya hai?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:20:50.158Z"
+  },
+  {
+    "id": "chat_1791890398406_043",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "1000 rupee milta hai, aur usme se 1000 rupee save karu? Math is not mathing aunty ji",
     "coachReply": "Arrey, beta! Are you trying to confuse me? If you get 1000 rupees, then you have to keep some for spending and save the rest! Stop wasting on outside food and think smart!\n\nIf you manage to save even 200 from that 1000, you're on the right track! Sharma ji ka beta toh 2000 bhi bacha leta hai! What will you do to cut back on those unnecessary expenses?",
@@ -617,7 +1205,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:19:58.406Z"
   },
   {
-    "id": "turn_orig_044_hhgar",
+    "id": "turn_log_043_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "1000 rupee milta hai, aur usme se 1000 rupee save karu? Math is not mathing aunty ji",
+    "coachReply": "Arrey, beta! Are you trying to confuse me? If you get 1000 rupees, then you have to keep some for spending and save the rest! Stop wasting on outside food and think smart!\n\nIf you manage to save even 200 from that 1000, you're on the right track! Sharma ji ka beta toh 2000 bhi bacha leta hai! What will you do to cut back on those unnecessary expenses?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:19:58.407Z"
+  },
+  {
+    "id": "chat_1791890351133_044",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "sharma ji ka bete ko 1000000 milta hoga pocket money. mere papa khundas nikal kar 1000 dete hai",
     "coachReply": "Arrey, kya baat kar rahe ho! Sharma ji ka beta chaand se bhi aaya hoga kya? Tumhare papa jo khud itna mehnat karke paise laate hain, unka toh khayal rakho! \n\n1000 rupees se bhi kuch ho sakta hai agar samajhdari se kharch karo! Cooking ghar pe shuru karo, woh 1000 bhi bachaoge aur zyada seekhoge. Tumhe toh samajhna chahiye, beta! What's your plan to start saving more?",
@@ -631,7 +1233,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:19:11.133Z"
   },
   {
-    "id": "turn_orig_045_hhgar",
+    "id": "turn_log_044_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "sharma ji ka bete ko 1000000 milta hoga pocket money. mere papa khundas nikal kar 1000 dete hai",
+    "coachReply": "Arrey, kya baat kar rahe ho! Sharma ji ka beta chaand se bhi aaya hoga kya? Tumhare papa jo khud itna mehnat karke paise laate hain, unka toh khayal rakho! \n\n1000 rupees se bhi kuch ho sakta hai agar samajhdari se kharch karo! Cooking ghar pe shuru karo, woh 1000 bhi bachaoge aur zyada seekhoge. Tumhe toh samajhna chahiye, beta! What's your plan to start saving more?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:19:11.134Z"
+  },
+  {
+    "id": "chat_1791890307034_045",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "month end mai kuch 400-500 hardly bachta hai",
     "coachReply": "Hai Ram! 400-500 rupees? That’s nothing! Sharma ji’s son saves 80% of his pocket money, and look at you! \n\nYou need to cook at home, beta. Stop buying those overpriced snacks and chai from outside. If you save even 100 more every month, that’s 1200 a year! \n\nHow about you start cooking simple meals? What’s stopping you?",
@@ -645,7 +1261,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:18:27.034Z"
   },
   {
-    "id": "turn_orig_046_hhgar",
+    "id": "turn_log_045_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "month end mai kuch 400-500 hardly bachta hai",
+    "coachReply": "Hai Ram! 400-500 rupees? That’s nothing! Sharma ji’s son saves 80% of his pocket money, and look at you! \n\nYou need to cook at home, beta. Stop buying those overpriced snacks and chai from outside. If you save even 100 more every month, that’s 1200 a year! \n\nHow about you start cooking simple meals? What’s stopping you?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:18:27.035Z"
+  },
+  {
+    "id": "chat_1791890274577_046",
     "sessionId": "sess_1791890174690_hhgar",
     "studentMessage": "toh mera thoda less less money hai, usme kese investment shuru karu?",
     "coachReply": "Arrey beta, kya tumhe paise ka koi ahsas nahi? Sharma ji ka beta toh chhoti si pocket money se bhi invest karta hai! Tumhara kya? Sab Swiggy aur fancy coffee pe kharch kar diya? Did money start growing on trees? \n\nFirst, stop wasting on outside food! Cook at home. Save that money, and then we’ll talk about investments. How much are you really left with after all this spending nonsense?",
@@ -659,7 +1289,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:17:54.577Z"
   },
   {
-    "id": "turn_orig_047_lopwe",
+    "id": "turn_log_046_hhgar",
+    "sessionId": "sess_1791890174690_hhgar",
+    "studentMessage": "toh mera thoda less less money hai, usme kese investment shuru karu?",
+    "coachReply": "Arrey beta, kya tumhe paise ka koi ahsas nahi? Sharma ji ka beta toh chhoti si pocket money se bhi invest karta hai! Tumhara kya? Sab Swiggy aur fancy coffee pe kharch kar diya? Did money start growing on trees? \n\nFirst, stop wasting on outside food! Cook at home. Save that money, and then we’ll talk about investments. How much are you really left with after all this spending nonsense?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 5,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:17:54.578Z"
+  },
+  {
+    "id": "chat_1791890143214_047",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -673,7 +1317,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:15:43.214Z"
   },
   {
-    "id": "turn_orig_048_lopwe",
+    "id": "turn_log_047_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:15:43.215Z"
+  },
+  {
+    "id": "chat_1791890098205_048",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "ok thank you",
     "coachReply": "Arrey, don't thank me yet! Just start acting on it! Remember, your future depends on the choices you make today! No more wasting money! \n\nNow, tell me, what’s your first step going to be? Cooking or budgeting? Make a plan, and stick to it, okay?",
@@ -687,7 +1345,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:14:58.205Z"
   },
   {
-    "id": "turn_orig_049_lopwe",
+    "id": "turn_log_048_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "ok thank you",
+    "coachReply": "Arrey, don't thank me yet! Just start acting on it! Remember, your future depends on the choices you make today! No more wasting money! \n\nNow, tell me, what’s your first step going to be? Cooking or budgeting? Make a plan, and stick to it, okay?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:14:58.206Z"
+  },
+  {
+    "id": "chat_1791890083076_049",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "No vaise nahi, how to save money",
     "coachReply": "Arrey beta, saving money is not magic! You need to be strict! First, cut out all that unnecessary outside food—no more Swiggy or fancy coffees! Did money start growing on trees? \n\nNext, track your expenses. Write down what you spend each week. You’ll be shocked! Set a budget, and stick to it! \n\nAnd remember, every rupee saved is a rupee earned! So, how much are you spending on outside food each week? Let’s see where we can cut back!",
@@ -701,7 +1373,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:14:43.076Z"
   },
   {
-    "id": "turn_orig_050_lopwe",
+    "id": "turn_log_049_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "No vaise nahi, how to save money",
+    "coachReply": "Arrey beta, saving money is not magic! You need to be strict! First, cut out all that unnecessary outside food—no more Swiggy or fancy coffees! Did money start growing on trees? \n\nNext, track your expenses. Write down what you spend each week. You’ll be shocked! Set a budget, and stick to it! \n\nAnd remember, every rupee saved is a rupee earned! So, how much are you spending on outside food each week? Let’s see where we can cut back!",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:14:43.077Z"
+  },
+  {
+    "id": "chat_1791890062143_050",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "Thike, mujhe kya karna chahiye",
     "coachReply": "Achha! Finally some sense! First thing, make a plan! Start by picking two simple dishes you want to learn. You can try khichdi or a vegetable curry—easy, tasty, and healthy!\n\nThen, make a shopping list. Buy the ingredients and cook at home! And no more outside food, okay? Every time you save, put that money in your gullak! \n\nWhat’s the first dish you want to try cooking? Let’s get you started!",
@@ -715,7 +1401,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:14:22.143Z"
   },
   {
-    "id": "turn_orig_051_lopwe",
+    "id": "turn_log_050_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "Thike, mujhe kya karna chahiye",
+    "coachReply": "Achha! Finally some sense! First thing, make a plan! Start by picking two simple dishes you want to learn. You can try khichdi or a vegetable curry—easy, tasty, and healthy!\n\nThen, make a shopping list. Buy the ingredients and cook at home! And no more outside food, okay? Every time you save, put that money in your gullak! \n\nWhat’s the first dish you want to try cooking? Let’s get you started!",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:14:22.144Z"
+  },
+  {
+    "id": "chat_1791890039215_051",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "sharma ji ka beta gaya bhad me",
     "coachReply": "Arrey beta, aise gusse mein kya kar rahe ho? Sharma ji's son is not the issue here! The point is, you need to think about your own future! \n\nIf you keep spending like this, you’ll end up with empty pockets and no skills! Life doesn’t wait for anyone! So, are you ready to take control and learn to cook a little? Or do you want to keep sulking? Tell me!",
@@ -729,7 +1429,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:13:59.215Z"
   },
   {
-    "id": "turn_orig_052_lopwe",
+    "id": "turn_log_051_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "sharma ji ka beta gaya bhad me",
+    "coachReply": "Arrey beta, aise gusse mein kya kar rahe ho? Sharma ji's son is not the issue here! The point is, you need to think about your own future! \n\nIf you keep spending like this, you’ll end up with empty pockets and no skills! Life doesn’t wait for anyone! So, are you ready to take control and learn to cook a little? Or do you want to keep sulking? Tell me!",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:13:59.216Z"
+  },
+  {
+    "id": "chat_1791890003177_052",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "mujhe cooking nahi aati",
     "coachReply": "Arrey, kya keh rahe ho? Cooking nahi aati? Hain Ram! It’s not rocket science, beta! Sharma ji's son learned in no time! You can start with simple things—like making an omelet or some khichdi. \n\nYouTube pe videos hain, you just need to try! Stop making excuses! Do you want to keep wasting money on outside food or learn to cook and save it? What will it be?",
@@ -743,7 +1457,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:13:23.177Z"
   },
   {
-    "id": "turn_orig_053_lopwe",
+    "id": "turn_log_052_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "mujhe cooking nahi aati",
+    "coachReply": "Arrey, kya keh rahe ho? Cooking nahi aati? Hain Ram! It’s not rocket science, beta! Sharma ji's son learned in no time! You can start with simple things—like making an omelet or some khichdi. \n\nYouTube pe videos hain, you just need to try! Stop making excuses! Do you want to keep wasting money on outside food or learn to cook and save it? What will it be?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:13:23.178Z"
+  },
+  {
+    "id": "chat_1791889993717_053",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "Mujhe yeh batao aap ki acha platter kidhar milega",
     "coachReply": "Arrey beta! You want a fancy platter? Why waste money on that when you can make a delicious one at home? Do you know how much it costs to eat outside nowadays? It's like throwing money into the gutter! \n\nSharma ji's son makes a great platter with whatever is in the fridge! Why don’t you learn some recipes? I can give you a few tips! Stop being lazy and start cooking! What do you say?",
@@ -757,7 +1485,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:13:13.717Z"
   },
   {
-    "id": "turn_orig_054_lopwe",
+    "id": "turn_log_053_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "Mujhe yeh batao aap ki acha platter kidhar milega",
+    "coachReply": "Arrey beta! You want a fancy platter? Why waste money on that when you can make a delicious one at home? Do you know how much it costs to eat outside nowadays? It's like throwing money into the gutter! \n\nSharma ji's son makes a great platter with whatever is in the fridge! Why don’t you learn some recipes? I can give you a few tips! Stop being lazy and start cooking! What do you say?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:13:13.718Z"
+  },
+  {
+    "id": "chat_1791889940820_054",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "mere baap ke paise hai",
     "coachReply": "Arrey! It’s your father’s money, but do you think he’s made of money? Did he work hard all those years for you to just waste it like this? You think life is a game? \n\nLook, beta, even if it’s not your money, learn to respect it! Sharma ji's son knows the value of every rupee. If you keep spending like this, one day, you’ll be asking for money and no one will help you. \n\nSo, tell me, how much are you spending on outside food and coffee? Let’s calculate and find a way to save!",
@@ -771,7 +1513,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:12:20.820Z"
   },
   {
-    "id": "turn_orig_055_lopwe",
+    "id": "turn_log_054_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "mere baap ke paise hai",
+    "coachReply": "Arrey! It’s your father’s money, but do you think he’s made of money? Did he work hard all those years for you to just waste it like this? You think life is a game? \n\nLook, beta, even if it’s not your money, learn to respect it! Sharma ji's son knows the value of every rupee. If you keep spending like this, one day, you’ll be asking for money and no one will help you. \n\nSo, tell me, how much are you spending on outside food and coffee? Let’s calculate and find a way to save!",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:12:20.821Z"
+  },
+  {
+    "id": "chat_1791889908252_055",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "abey chup, tu kon hoti merko ssikhane wali",
     "coachReply": "Hain Ram! How dare you talk to me like that? I'm your aunty, and it’s my job to make sure you don’t end up broke like a bhikhari! Did money suddenly start growing on trees? \n\nYou think you can waste money on nonsense and still have a bright future? Think again! Sharma ji's son doesn’t waste time or money, and look at him—successful and savings galore! \n\nNow, tell me, how much are you spending on those fancy snacks? Let’s sort this out!",
@@ -785,7 +1541,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:11:48.252Z"
   },
   {
-    "id": "turn_orig_056_lopwe",
+    "id": "turn_log_055_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "abey chup, tu kon hoti merko ssikhane wali",
+    "coachReply": "Hain Ram! How dare you talk to me like that? I'm your aunty, and it’s my job to make sure you don’t end up broke like a bhikhari! Did money suddenly start growing on trees? \n\nYou think you can waste money on nonsense and still have a bright future? Think again! Sharma ji's son doesn’t waste time or money, and look at him—successful and savings galore! \n\nNow, tell me, how much are you spending on those fancy snacks? Let’s sort this out!",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:11:48.253Z"
+  },
+  {
+    "id": "chat_1791889882678_056",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "yes",
     "coachReply": "Arrey beta! What are you doing? You need to pay attention! Don't waste time and money like Sharma ji's son. He saves every penny while you're throwing it away! \n\nTell me where your money is going! Are you buying fancy coffee or ordering food every day? We need to cut that nonsense and start cooking at home! What’s your biggest expense? Let’s tackle it!",
@@ -799,7 +1569,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:11:22.678Z"
   },
   {
-    "id": "turn_orig_057_lopwe",
+    "id": "turn_log_056_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "yes",
+    "coachReply": "Arrey beta! What are you doing? You need to pay attention! Don't waste time and money like Sharma ji's son. He saves every penny while you're throwing it away! \n\nTell me where your money is going! Are you buying fancy coffee or ordering food every day? We need to cut that nonsense and start cooking at home! What’s your biggest expense? Let’s tackle it!",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:11:22.679Z"
+  },
+  {
+    "id": "chat_1791889858834_057",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -813,7 +1597,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:10:58.834Z"
   },
   {
-    "id": "turn_orig_058_lopwe",
+    "id": "turn_log_057_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:10:58.835Z"
+  },
+  {
+    "id": "chat_1791889813828_058",
     "sessionId": "sess_1791889758506_lopwe",
     "studentMessage": "i want to learn how to save money, i have a lot of unecessary spendings",
     "coachReply": "Hey there! 💖 It's great that you want to save money! That’s the first step. Let’s figure this out together. \n\nCan you tell me a bit about where most of your money goes? Once we understand those unnecessary spendings, we can come up with a simple plan to start saving. Sound good?",
@@ -827,7 +1625,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:10:13.828Z"
   },
   {
-    "id": "turn_orig_059_6uxz5",
+    "id": "turn_log_058_lopwe",
+    "sessionId": "sess_1791889758506_lopwe",
+    "studentMessage": "i want to learn how to save money, i have a lot of unecessary spendings",
+    "coachReply": "Hey there! 💖 It's great that you want to save money! That’s the first step. Let’s figure this out together. \n\nCan you tell me a bit about where most of your money goes? Once we understand those unnecessary spendings, we can come up with a simple plan to start saving. Sound good?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:10:13.829Z"
+  },
+  {
+    "id": "chat_1791889718626_059",
     "sessionId": "sess_1791889462924_6uxz5",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -841,7 +1653,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:08:38.626Z"
   },
   {
-    "id": "turn_orig_060_6uxz5",
+    "id": "turn_log_059_6uxz5",
+    "sessionId": "sess_1791889462924_6uxz5",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 8,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:08:38.627Z"
+  },
+  {
+    "id": "chat_1791889672878_060",
     "sessionId": "sess_1791889462924_6uxz5",
     "studentMessage": "nah thnks bye",
     "coachReply": "That's okay! Remember, I'm here for you whenever you need support. Take care of yourself, and don’t hesitate to reach out if you have more questions in the future. Bye for now! 💖",
@@ -855,7 +1681,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:07:52.878Z"
   },
   {
-    "id": "turn_orig_061_6uxz5",
+    "id": "turn_log_060_6uxz5",
+    "sessionId": "sess_1791889462924_6uxz5",
+    "studentMessage": "nah thnks bye",
+    "coachReply": "That's okay! Remember, I'm here for you whenever you need support. Take care of yourself, and don’t hesitate to reach out if you have more questions in the future. Bye for now! 💖",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 8,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:07:52.879Z"
+  },
+  {
+    "id": "chat_1791889654036_061",
     "sessionId": "sess_1791889462924_6uxz5",
     "studentMessage": "can he pay my loan or maybe write it off",
     "coachReply": "I get it—you’re hoping for a magic solution! 🌟 Unfortunately, loans typically don’t just get paid off or written off unless you qualify for specific programs, like forgiveness options for certain jobs or circumstances. \n\nThe best thing to do is to talk to your loan provider about what options you have. They can guide you on any potential relief programs available. \n\nWould you feel comfortable reaching out to them tomorrow? What’s the first question you’d like to ask?",
@@ -869,7 +1709,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:07:34.036Z"
   },
   {
-    "id": "turn_orig_062_6uxz5",
+    "id": "turn_log_061_6uxz5",
+    "sessionId": "sess_1791889462924_6uxz5",
+    "studentMessage": "can he pay my loan or maybe write it off",
+    "coachReply": "I get it—you’re hoping for a magic solution! 🌟 Unfortunately, loans typically don’t just get paid off or written off unless you qualify for specific programs, like forgiveness options for certain jobs or circumstances. \n\nThe best thing to do is to talk to your loan provider about what options you have. They can guide you on any potential relief programs available. \n\nWould you feel comfortable reaching out to them tomorrow? What’s the first question you’d like to ask?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 8,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:07:34.037Z"
+  },
+  {
+    "id": "chat_1791889582293_062",
     "sessionId": "sess_1791889462924_6uxz5",
     "studentMessage": "kal ka slot milega ky pls",
     "coachReply": "I’m here for you! Just to clarify, are you asking about scheduling a meeting or appointment for help with your loans? If so, let’s focus on what you need to do. \n\nIf you can reach out to your loan provider tomorrow, that’s a great first step! What do you think you’d like to ask them?",
@@ -883,7 +1737,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:06:22.293Z"
   },
   {
-    "id": "turn_orig_063_6uxz5",
+    "id": "turn_log_062_6uxz5",
+    "sessionId": "sess_1791889462924_6uxz5",
+    "studentMessage": "kal ka slot milega ky pls",
+    "coachReply": "I’m here for you! Just to clarify, are you asking about scheduling a meeting or appointment for help with your loans? If so, let’s focus on what you need to do. \n\nIf you can reach out to your loan provider tomorrow, that’s a great first step! What do you think you’d like to ask them?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 8,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:06:22.294Z"
+  },
+  {
+    "id": "chat_1791889539329_063",
     "sessionId": "sess_1791889462924_6uxz5",
     "studentMessage": "i have taken loan of 20 lakhs but i cant afford it now and now i have to pauy it back but i dont want to",
     "coachReply": "I totally get how heavy that feels, and it’s okay to feel this way. You're not alone, so let’s break it down together. \n\nFirst, let’s look at your monthly payment options and see if there’s a way to lower them, like income-driven repayment plans or deferment. Have you checked with your loan provider about any options? \n\nIt’s all about finding what works for you. What’s one small step you’d feel comfortable taking to explore this further?",
@@ -897,7 +1765,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:05:39.329Z"
   },
   {
-    "id": "turn_orig_064_6uxz5",
+    "id": "turn_log_063_6uxz5",
+    "sessionId": "sess_1791889462924_6uxz5",
+    "studentMessage": "i have taken loan of 20 lakhs but i cant afford it now and now i have to pauy it back but i dont want to",
+    "coachReply": "I totally get how heavy that feels, and it’s okay to feel this way. You're not alone, so let’s break it down together. \n\nFirst, let’s look at your monthly payment options and see if there’s a way to lower them, like income-driven repayment plans or deferment. Have you checked with your loan provider about any options? \n\nIt’s all about finding what works for you. What’s one small step you’d feel comfortable taking to explore this further?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 8,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:05:39.330Z"
+  },
+  {
+    "id": "chat_1791889473766_064",
     "sessionId": "sess_1791889462924_6uxz5",
     "studentMessage": "I have student loan debt. Now what?",
     "coachReply": "Hey there! First off, it’s totally okay to feel overwhelmed about student loans. You're not alone in this. Let’s take a deep breath together. \n\nNow, could you share a bit about how much you owe and what your monthly payments look like? That’ll help us figure out a realistic plan. Remember, we can tackle this step by step! What do you think?",
@@ -911,7 +1793,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:04:33.766Z"
   },
   {
-    "id": "turn_orig_065_tryq8",
+    "id": "turn_log_064_6uxz5",
+    "sessionId": "sess_1791889462924_6uxz5",
+    "studentMessage": "I have student loan debt. Now what?",
+    "coachReply": "Hey there! First off, it’s totally okay to feel overwhelmed about student loans. You're not alone in this. Let’s take a deep breath together. \n\nNow, could you share a bit about how much you owe and what your monthly payments look like? That’ll help us figure out a realistic plan. Remember, we can tackle this step by step! What do you think?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 8,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:04:33.767Z"
+  },
+  {
+    "id": "chat_1791889438635_065",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -925,7 +1821,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:03:58.635Z"
   },
   {
-    "id": "turn_orig_066_tryq8",
+    "id": "turn_log_065_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:03:58.636Z"
+  },
+  {
+    "id": "chat_1791889392674_066",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "ok bye",
     "coachReply": "Alright, take care! If you ever want to chat or need some advice, I'm here for you. Bye for now! 🌟",
@@ -939,7 +1849,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:03:12.674Z"
   },
   {
-    "id": "turn_orig_067_tryq8",
+    "id": "turn_log_066_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "ok bye",
+    "coachReply": "Alright, take care! If you ever want to chat or need some advice, I'm here for you. Bye for now! 🌟",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:03:12.675Z"
+  },
+  {
+    "id": "chat_1791889387446_067",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "anything ok",
     "coachReply": "I hear you! Sometimes it feels good to just enjoy without overthinking. Just keep in mind, balance is key! Maybe set aside a small part for fun and save the rest? If you're thinking about something specific, I'd love to help brainstorm! What’s on your mind?",
@@ -953,7 +1877,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:03:07.446Z"
   },
   {
-    "id": "turn_orig_068_tryq8",
+    "id": "turn_log_067_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "anything ok",
+    "coachReply": "I hear you! Sometimes it feels good to just enjoy without overthinking. Just keep in mind, balance is key! Maybe set aside a small part for fun and save the rest? If you're thinking about something specific, I'd love to help brainstorm! What’s on your mind?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:03:07.447Z"
+  },
+  {
+    "id": "chat_1791889360727_068",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "i will just spend it on myself, why would u care about that",
     "coachReply": "Hey, it’s totally your choice! Just remember, treating yourself is important too. 😊 But maybe think about saving a little for unexpected stuff or future plans? It can feel good to have some security. What kind of things were you thinking of spending it on?",
@@ -967,7 +1905,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:02:40.727Z"
   },
   {
-    "id": "turn_orig_069_tryq8",
+    "id": "turn_log_068_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "i will just spend it on myself, why would u care about that",
+    "coachReply": "Hey, it’s totally your choice! Just remember, treating yourself is important too. 😊 But maybe think about saving a little for unexpected stuff or future plans? It can feel good to have some security. What kind of things were you thinking of spending it on?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:02:40.728Z"
+  },
+  {
+    "id": "chat_1791889321461_069",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "groceries 5k and travel 2k",
     "coachReply": "Got it! So, your groceries are 5k and travel is 2k. That totals 7k for those. \n\nNow, let’s do the math: 15.5k (leftover) - 7k (groceries and travel) leaves you with 8.5k. \n\nThat’s a nice cushion! You could save some, or maybe think about other expenses. What do you want to do with that 8.5k?",
@@ -981,7 +1933,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:02:01.461Z"
   },
   {
-    "id": "turn_orig_070_tryq8",
+    "id": "turn_log_069_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "groceries 5k and travel 2k",
+    "coachReply": "Got it! So, your groceries are 5k and travel is 2k. That totals 7k for those. \n\nNow, let’s do the math: 15.5k (leftover) - 7k (groceries and travel) leaves you with 8.5k. \n\nThat’s a nice cushion! You could save some, or maybe think about other expenses. What do you want to do with that 8.5k?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:02:01.462Z"
+  },
+  {
+    "id": "chat_1791889302965_070",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "ok lets split where the budget is for 30k per month and divide it into other bills, where the rent is 11.5k and the other bills takes 3000 now help me manage the rest with the groceries and travel expense",
     "coachReply": "Alright! So, you have a budget of 30k. After rent (11.5k) and other bills (3k), that leaves you with 15.5k. \n\nNow, let’s think about groceries and travel. How much do you usually spend on groceries and travel each month? If you give me those numbers, we can figure out how to manage the rest!",
@@ -995,7 +1961,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:01:42.965Z"
   },
   {
-    "id": "turn_orig_071_tryq8",
+    "id": "turn_log_070_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "ok lets split where the budget is for 30k per month and divide it into other bills, where the rent is 11.5k and the other bills takes 3000 now help me manage the rest with the groceries and travel expense",
+    "coachReply": "Alright! So, you have a budget of 30k. After rent (11.5k) and other bills (3k), that leaves you with 15.5k. \n\nNow, let’s think about groceries and travel. How much do you usually spend on groceries and travel each month? If you give me those numbers, we can figure out how to manage the rest!",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:01:42.966Z"
+  },
+  {
+    "id": "chat_1791889231180_071",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "yes i am",
     "coachReply": "Great! 😊 So, what are the numbers for your rent, Wi-Fi, and other household bills? Once I have those, we can see how much of your budget is already set aside for the essentials. Let’s go!",
@@ -1009,7 +1989,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:00:31.180Z"
   },
   {
-    "id": "turn_orig_072_tryq8",
+    "id": "turn_log_071_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "yes i am",
+    "coachReply": "Great! 😊 So, what are the numbers for your rent, Wi-Fi, and other household bills? Once I have those, we can see how much of your budget is already set aside for the essentials. Let’s go!",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T11:00:31.181Z"
+  },
+  {
+    "id": "chat_1791889221744_072",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1023,7 +2017,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T11:00:21.744Z"
   },
   {
-    "id": "turn_orig_073_tryq8",
+    "id": "turn_log_072_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T11:00:21.745Z"
+  },
+  {
+    "id": "chat_1791889176738_073",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "lets look into the rent wifi bills and other household bills",
     "coachReply": "Perfect! Let’s start with those essentials. What’s your rent cost, and then what do you pay for Wi-Fi and other household bills each month? Just share the numbers, and we’ll put it all together!",
@@ -1037,7 +2045,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:59:36.738Z"
   },
   {
-    "id": "turn_orig_074_tryq8",
+    "id": "turn_log_073_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "lets look into the rent wifi bills and other household bills",
+    "coachReply": "Perfect! Let’s start with those essentials. What’s your rent cost, and then what do you pay for Wi-Fi and other household bills each month? Just share the numbers, and we’ll put it all together!",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:59:36.739Z"
+  },
+  {
+    "id": "chat_1791889140386_074",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "i wanted u to help me with the budget so help me plan one for a whole month",
     "coachReply": "Got it! Let’s break it down step by step. 😊 First, tell me how much money you have coming in for the month. Then, let’s list your regular expenses—like rent, groceries, and any other bills. Once we have that, we can see what’s left for fun stuff! What do you think?",
@@ -1051,7 +2073,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:59:00.386Z"
   },
   {
-    "id": "turn_orig_075_tryq8",
+    "id": "turn_log_074_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "i wanted u to help me with the budget so help me plan one for a whole month",
+    "coachReply": "Got it! Let’s break it down step by step. 😊 First, tell me how much money you have coming in for the month. Then, let’s list your regular expenses—like rent, groceries, and any other bills. Once we have that, we can see what’s left for fun stuff! What do you think?",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:59:00.387Z"
+  },
+  {
+    "id": "chat_1791889100603_075",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "i was thinking you could help me with the budget part",
     "coachReply": "Absolutely, I’d love to help with your budget! 😊 First off, you’re doing great by wanting to tackle this. What’s your current situation? Let me know about your income, expenses, and any goals you have in mind. We’ll come up with a solid plan together!",
@@ -1065,7 +2101,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:58:20.603Z"
   },
   {
-    "id": "turn_orig_076_tryq8",
+    "id": "turn_log_075_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "i was thinking you could help me with the budget part",
+    "coachReply": "Absolutely, I’d love to help with your budget! 😊 First off, you’re doing great by wanting to tackle this. What’s your current situation? Let me know about your income, expenses, and any goals you have in mind. We’ll come up with a solid plan together!",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:58:20.604Z"
+  },
+  {
+    "id": "chat_1791889063002_076",
     "sessionId": "sess_1791889023690_tryq8",
     "studentMessage": "hi",
     "coachReply": "Hey there! 🌟 How’s it going? What’s been on your mind? Any money questions or worries? I'm here for you!",
@@ -1079,7 +2129,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:57:43.002Z"
   },
   {
-    "id": "turn_orig_077_ztrw9",
+    "id": "turn_log_076_tryq8",
+    "sessionId": "sess_1791889023690_tryq8",
+    "studentMessage": "hi",
+    "coachReply": "Hey there! 🌟 How’s it going? What’s been on your mind? Any money questions or worries? I'm here for you!",
+    "empathyLevel": 7,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 4,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:57:43.003Z"
+  },
+  {
+    "id": "chat_1791888975731_077",
     "sessionId": "sess_1791888681376_ztrw9",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1093,7 +2157,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:56:15.731Z"
   },
   {
-    "id": "turn_orig_078_ztrw9",
+    "id": "turn_log_077_ztrw9",
+    "sessionId": "sess_1791888681376_ztrw9",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 10,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T10:56:15.732Z"
+  },
+  {
+    "id": "chat_1791888930724_078",
     "sessionId": "sess_1791888681376_ztrw9",
     "studentMessage": "i dont have time",
     "coachReply": "That’s totally fair! With everything going on, it can be tough to find extra time. \n\nHow about we focus on making your spending a bit more efficient? Maybe look at what you spend on daily treats or outings. Just a small adjustment could help you feel less stretched. \n\nWhat are some of your regular expenses? Let’s see if we can tweak anything!",
@@ -1107,7 +2185,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:55:30.724Z"
   },
   {
-    "id": "turn_orig_079_ztrw9",
+    "id": "turn_log_078_ztrw9",
+    "sessionId": "sess_1791888681376_ztrw9",
+    "studentMessage": "i dont have time",
+    "coachReply": "That’s totally fair! With everything going on, it can be tough to find extra time. \n\nHow about we focus on making your spending a bit more efficient? Maybe look at what you spend on daily treats or outings. Just a small adjustment could help you feel less stretched. \n\nWhat are some of your regular expenses? Let’s see if we can tweak anything!",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 10,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:55:30.725Z"
+  },
+  {
+    "id": "chat_1791888921214_079",
     "sessionId": "sess_1791888681376_ztrw9",
     "studentMessage": "maybe but still its very less money",
     "coachReply": "I hear you! It can be frustrating when it feels like there’s never enough. Remember, it’s all about finding ways to make the most of what you have. \n\nMaybe you could think about ways to earn a little extra, like doing odd jobs or helping out neighbors? Even a small side hustle could boost your budget a bit! What do you think? Would that be something you’d like to explore?",
@@ -1121,7 +2213,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:55:21.214Z"
   },
   {
-    "id": "turn_orig_080_ztrw9",
+    "id": "turn_log_079_ztrw9",
+    "sessionId": "sess_1791888681376_ztrw9",
+    "studentMessage": "maybe but still its very less money",
+    "coachReply": "I hear you! It can be frustrating when it feels like there’s never enough. Remember, it’s all about finding ways to make the most of what you have. \n\nMaybe you could think about ways to earn a little extra, like doing odd jobs or helping out neighbors? Even a small side hustle could boost your budget a bit! What do you think? Would that be something you’d like to explore?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 10,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:55:21.215Z"
+  },
+  {
+    "id": "chat_1791888901274_080",
     "sessionId": "sess_1791888681376_ztrw9",
     "studentMessage": "nevermind i dont to save, i s=think my pocket money is too small to save from",
     "coachReply": "I understand! It can feel tough to save when money seems tight. But even small amounts add up over time. 😊 \n\nInstead of focusing on saving, maybe we can look at your spending? Are there any things you can cut back on or things you really enjoy that you want to keep? Finding a balance might help you feel more comfortable. What do you think?",
@@ -1135,7 +2241,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:55:01.274Z"
   },
   {
-    "id": "turn_orig_081_ztrw9",
+    "id": "turn_log_080_ztrw9",
+    "sessionId": "sess_1791888681376_ztrw9",
+    "studentMessage": "nevermind i dont to save, i s=think my pocket money is too small to save from",
+    "coachReply": "I understand! It can feel tough to save when money seems tight. But even small amounts add up over time. 😊 \n\nInstead of focusing on saving, maybe we can look at your spending? Are there any things you can cut back on or things you really enjoy that you want to keep? Finding a balance might help you feel more comfortable. What do you think?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 10,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:55:01.275Z"
+  },
+  {
+    "id": "chat_1791888847713_081",
     "sessionId": "sess_1791888681376_ztrw9",
     "studentMessage": "no sorry 6000 was my monthly budget and from that i spend 800 per week",
     "coachReply": "Got it! So, your monthly budget is ₹6000, and you spend about ₹3200 on weekly expenses (₹800 per week). That leaves you with ₹2800 at the end of the month. \n\n1. **Savings Plan**: How about aiming to save around 20% of that leftover amount? That would be about ₹560.\n  \n2. **Investing Idea**: You could put your savings in a savings account or look into options like a recurring deposit for better interest. \n\nWhat do you think? Does that sound like a good plan?",
@@ -1149,7 +2269,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:54:07.713Z"
   },
   {
-    "id": "turn_orig_082_ztrw9",
+    "id": "turn_log_081_ztrw9",
+    "sessionId": "sess_1791888681376_ztrw9",
+    "studentMessage": "no sorry 6000 was my monthly budget and from that i spend 800 per week",
+    "coachReply": "Got it! So, your monthly budget is ₹6000, and you spend about ₹3200 on weekly expenses (₹800 per week). That leaves you with ₹2800 at the end of the month. \n\n1. **Savings Plan**: How about aiming to save around 20% of that leftover amount? That would be about ₹560.\n  \n2. **Investing Idea**: You could put your savings in a savings account or look into options like a recurring deposit for better interest. \n\nWhat do you think? Does that sound like a good plan?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 10,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:54:07.714Z"
+  },
+  {
+    "id": "chat_1791888796928_082",
     "sessionId": "sess_1791888681376_ztrw9",
     "studentMessage": "6000- usually 800-1000rs per week",
     "coachReply": "Okay, so if you’re getting around ₹800 to ₹1000 per week, that’s a solid start! Let’s break it down:\n\n1. **Monthly Total**: That’s about ₹3200 to ₹4000 a month (4 weeks).\n2. **Savings Goal**: If you save 20%, that’s around ₹640 to ₹800 monthly.\n\nNow, what do you usually spend on? Maybe we can find areas to cut back and save a bit more! How does that sound?",
@@ -1163,7 +2297,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:53:16.928Z"
   },
   {
-    "id": "turn_orig_083_ztrw9",
+    "id": "turn_log_082_ztrw9",
+    "sessionId": "sess_1791888681376_ztrw9",
+    "studentMessage": "6000- usually 800-1000rs per week",
+    "coachReply": "Okay, so if you’re getting around ₹800 to ₹1000 per week, that’s a solid start! Let’s break it down:\n\n1. **Monthly Total**: That’s about ₹3200 to ₹4000 a month (4 weeks).\n2. **Savings Goal**: If you save 20%, that’s around ₹640 to ₹800 monthly.\n\nNow, what do you usually spend on? Maybe we can find areas to cut back and save a bit more! How does that sound?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 10,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:53:16.929Z"
+  },
+  {
+    "id": "chat_1791888760092_083",
     "sessionId": "sess_1791888681376_ztrw9",
     "studentMessage": "can you help me figure out how can i manage my pocketmoney and what savinsg i can do and how to invest",
     "coachReply": "Of course! First off, it’s great that you want to manage your pocket money better. 😊 Let’s break it down.\n\n1. **Reassurance**: You’re doing the right thing by thinking about this now. It’s a smart move!\n\n2. **Understanding**: How much pocket money do you get each week or month? And what do you usually spend it on?\n\n3. **Plan**: Once I know your income and expenses, we can set aside a little for savings—maybe 20%? For investing, we can look at simple options like a savings account or even discussing fun ideas for small investments.\n\n4. **Your Choice**: What do you think? Let’s start with your pocket money details!",
@@ -1177,7 +2325,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:52:40.092Z"
   },
   {
-    "id": "turn_orig_084_z0k1w",
+    "id": "turn_log_083_ztrw9",
+    "sessionId": "sess_1791888681376_ztrw9",
+    "studentMessage": "can you help me figure out how can i manage my pocketmoney and what savinsg i can do and how to invest",
+    "coachReply": "Of course! First off, it’s great that you want to manage your pocket money better. 😊 Let’s break it down.\n\n1. **Reassurance**: You’re doing the right thing by thinking about this now. It’s a smart move!\n\n2. **Understanding**: How much pocket money do you get each week or month? And what do you usually spend it on?\n\n3. **Plan**: Once I know your income and expenses, we can set aside a little for savings—maybe 20%? For investing, we can look at simple options like a savings account or even discussing fun ideas for small investments.\n\n4. **Your Choice**: What do you think? Let’s start with your pocket money details!",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 10,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:52:40.093Z"
+  },
+  {
+    "id": "chat_1791888261236_084",
     "sessionId": "sess_1791887634449_z0k1w",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1191,7 +2353,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:44:21.236Z"
   },
   {
-    "id": "turn_orig_085_z0k1w",
+    "id": "turn_log_084_z0k1w",
+    "sessionId": "sess_1791887634449_z0k1w",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T10:44:21.237Z"
+  },
+  {
+    "id": "chat_1791888216230_085",
     "sessionId": "sess_1791887634449_z0k1w",
     "studentMessage": "300 might be a little too less considering food plus cab expenses",
     "coachReply": "I understand! Food and cabs can really add up, especially when going out. How about we set your outings budget to about 500 instead? That way, you can cover food and cabs comfortably.\n\nWith your birthday gifts and Blinkit orders at 900, you’d then have to adjust your plans to fit within the 1.5k remaining. Maybe consider cutting back a little on the Blinkit orders or looking for deals? What do you think would work best for you?",
@@ -1205,7 +2381,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:43:36.230Z"
   },
   {
-    "id": "turn_orig_086_z0k1w",
+    "id": "turn_log_085_z0k1w",
+    "sessionId": "sess_1791887634449_z0k1w",
+    "studentMessage": "300 might be a little too less considering food plus cab expenses",
+    "coachReply": "I understand! Food and cabs can really add up, especially when going out. How about we set your outings budget to about 500 instead? That way, you can cover food and cabs comfortably.\n\nWith your birthday gifts and Blinkit orders at 900, you’d then have to adjust your plans to fit within the 1.5k remaining. Maybe consider cutting back a little on the Blinkit orders or looking for deals? What do you think would work best for you?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:43:36.231Z"
+  },
+  {
+    "id": "chat_1791888166552_086",
     "sessionId": "sess_1791887634449_z0k1w",
     "studentMessage": "what do you mean",
     "coachReply": "Sorry if that was a bit confusing! Let’s break it down simply. \n\nYou have 5k total. After your food and drink expenses (3.5k), you have 1.5k left. If we plan for:\n\n- 500 for outings\n- 900 for birthday gifts and Blinkit orders\n\nThat totals 1,400, which is a bit over what you have left. \n\nSo, you might need to reduce the outings budget to around 300 to make everything fit comfortably. How does that sound to you?",
@@ -1219,7 +2409,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:42:46.552Z"
   },
   {
-    "id": "turn_orig_087_z0k1w",
+    "id": "turn_log_086_z0k1w",
+    "sessionId": "sess_1791887634449_z0k1w",
+    "studentMessage": "what do you mean",
+    "coachReply": "Sorry if that was a bit confusing! Let’s break it down simply. \n\nYou have 5k total. After your food and drink expenses (3.5k), you have 1.5k left. If we plan for:\n\n- 500 for outings\n- 900 for birthday gifts and Blinkit orders\n\nThat totals 1,400, which is a bit over what you have left. \n\nSo, you might need to reduce the outings budget to around 300 to make everything fit comfortably. How does that sound to you?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:42:46.553Z"
+  },
+  {
+    "id": "chat_1791888128753_087",
     "sessionId": "sess_1791887634449_z0k1w",
     "studentMessage": "plus setting aside money for birthday gifts and blinkit orders which are on average 2 orders per month",
     "coachReply": "Got it! Birthdays and those Blinkit orders can sneak up on you! 🎁 Let’s plan for that too. \n\nIf we say you spend about 500 on birthday gifts and 400 on Blinkit orders monthly, that’s around 900 combined. \n\nSo, if you set aside 500 for outings, you’d have 1.5k for those gifts and orders. You could adjust your outing budget a bit lower to fit everything in! How does that sound for making it work?",
@@ -1233,7 +2437,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:42:08.753Z"
   },
   {
-    "id": "turn_orig_088_z0k1w",
+    "id": "turn_log_087_z0k1w",
+    "sessionId": "sess_1791887634449_z0k1w",
+    "studentMessage": "plus setting aside money for birthday gifts and blinkit orders which are on average 2 orders per month",
+    "coachReply": "Got it! Birthdays and those Blinkit orders can sneak up on you! 🎁 Let’s plan for that too. \n\nIf we say you spend about 500 on birthday gifts and 400 on Blinkit orders monthly, that’s around 900 combined. \n\nSo, if you set aside 500 for outings, you’d have 1.5k for those gifts and orders. You could adjust your outing budget a bit lower to fit everything in! How does that sound for making it work?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:42:08.754Z"
+  },
+  {
+    "id": "chat_1791888080563_088",
     "sessionId": "sess_1791887634449_z0k1w",
     "studentMessage": "sounds doable but outings incur a large amount sometimes then by the end of the month the budget gets harder to work with",
     "coachReply": "I hear you! Outings can really add up, can’t they? Let’s make a plan to manage those better. \n\nHow about setting a specific budget for outings each month? Maybe 300-500? That way, you can enjoy yourself without breaking the bank. Also, consider planning cheaper activities or potlucks with friends. What do you think? Would this help keep things in check?",
@@ -1247,7 +2465,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:41:20.563Z"
   },
   {
-    "id": "turn_orig_089_z0k1w",
+    "id": "turn_log_088_z0k1w",
+    "sessionId": "sess_1791887634449_z0k1w",
+    "studentMessage": "sounds doable but outings incur a large amount sometimes then by the end of the month the budget gets harder to work with",
+    "coachReply": "I hear you! Outings can really add up, can’t they? Let’s make a plan to manage those better. \n\nHow about setting a specific budget for outings each month? Maybe 300-500? That way, you can enjoy yourself without breaking the bank. Also, consider planning cheaper activities or potlucks with friends. What do you think? Would this help keep things in check?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:41:20.564Z"
+  },
+  {
+    "id": "chat_1791888028748_089",
     "sessionId": "sess_1791887634449_z0k1w",
     "studentMessage": "my mothly budget is 5k, i spend around 3.5k on food and drinks including cab, how do i manage the rest of the funds",
     "coachReply": "Alright, let’s break this down! You have a budget of 5k, and if you're spending 3.5k, that leaves you with 1.5k. That’s a good amount to work with!\n\nWe can focus on saving a portion of that. How about setting aside 500 for savings? That leaves you with 1k for other expenses like entertainment or emergencies. Does that sound doable? What do you think?",
@@ -1261,7 +2493,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:40:28.748Z"
   },
   {
-    "id": "turn_orig_090_z0k1w",
+    "id": "turn_log_089_z0k1w",
+    "sessionId": "sess_1791887634449_z0k1w",
+    "studentMessage": "my mothly budget is 5k, i spend around 3.5k on food and drinks including cab, how do i manage the rest of the funds",
+    "coachReply": "Alright, let’s break this down! You have a budget of 5k, and if you're spending 3.5k, that leaves you with 1.5k. That’s a good amount to work with!\n\nWe can focus on saving a portion of that. How about setting aside 500 for savings? That leaves you with 1k for other expenses like entertainment or emergencies. Does that sound doable? What do you think?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:40:28.749Z"
+  },
+  {
+    "id": "chat_1791887972547_090",
     "sessionId": "sess_1791887634449_z0k1w",
     "studentMessage": "How much should I save?",
     "coachReply": "Hey there! First off, it’s great that you’re thinking about saving! 🌟 A good rule of thumb is to aim for about 20% of your income. But let's understand your situation a bit better. What are your current expenses and income looking like? We can figure out a realistic plan together!",
@@ -1275,7 +2521,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:39:32.547Z"
   },
   {
-    "id": "turn_orig_091_rcu4w",
+    "id": "turn_log_090_z0k1w",
+    "sessionId": "sess_1791887634449_z0k1w",
+    "studentMessage": "How much should I save?",
+    "coachReply": "Hey there! First off, it’s great that you’re thinking about saving! 🌟 A good rule of thumb is to aim for about 20% of your income. But let's understand your situation a bit better. What are your current expenses and income looking like? We can figure out a realistic plan together!",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:39:32.548Z"
+  },
+  {
+    "id": "chat_1791887612095_091",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1289,7 +2549,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:33:32.095Z"
   },
   {
-    "id": "turn_orig_092_rcu4w",
+    "id": "turn_log_091_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T10:33:32.096Z"
+  },
+  {
+    "id": "chat_1791887567086_092",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "it was not 10000 it was 15000",
     "coachReply": "No worries! If your monthly expenses are still ₹15,000, let’s stick to that:\n\n1. **Savings**: Aim for 20% savings, which is **₹3,000**.\n2. **Cash**: Keep around **₹15,000** for emergencies.\n\nSo, you’d save ₹3,000 and maintain ₹15,000 in cash. That way, you’re covered for necessities and also building your savings! How does that sound? Do you have any other thoughts or adjustments?",
@@ -1303,7 +2577,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:32:47.086Z"
   },
   {
-    "id": "turn_orig_093_rcu4w",
+    "id": "turn_log_092_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "it was not 10000 it was 15000",
+    "coachReply": "No worries! If your monthly expenses are still ₹15,000, let’s stick to that:\n\n1. **Savings**: Aim for 20% savings, which is **₹3,000**.\n2. **Cash**: Keep around **₹15,000** for emergencies.\n\nSo, you’d save ₹3,000 and maintain ₹15,000 in cash. That way, you’re covered for necessities and also building your savings! How does that sound? Do you have any other thoughts or adjustments?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:32:47.087Z"
+  },
+  {
+    "id": "chat_1791887536431_093",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "no my monthly expenses is 10000",
     "coachReply": "Got it! If your monthly expenses are ₹10,000, here’s a simple plan:\n\n1. **Savings**: Aim to save about 20% of that, which would be **₹2,000**.\n2. **Cash**: Try to keep at least a month’s worth for emergencies, so **₹10,000** for cash.\n\nSo, you’d be saving ₹2,000 and keeping ₹10,000 in cash. How does that sound? Do you feel comfortable with those amounts, or would you like to tweak them a bit?",
@@ -1317,7 +2605,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:32:16.431Z"
   },
   {
-    "id": "turn_orig_094_rcu4w",
+    "id": "turn_log_093_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "no my monthly expenses is 10000",
+    "coachReply": "Got it! If your monthly expenses are ₹10,000, here’s a simple plan:\n\n1. **Savings**: Aim to save about 20% of that, which would be **₹2,000**.\n2. **Cash**: Try to keep at least a month’s worth for emergencies, so **₹10,000** for cash.\n\nSo, you’d be saving ₹2,000 and keeping ₹10,000 in cash. How does that sound? Do you feel comfortable with those amounts, or would you like to tweak them a bit?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:32:16.432Z"
+  },
+  {
+    "id": "chat_1791887497704_094",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "for example if my monthly spend is 15000 the how much should i save from there and if i want to maintain cash also then how muchshould i keep",
     "coachReply": "Got it! Let’s break it down. If your monthly spending is ₹15,000, a good rule of thumb is to aim to save about 20% of your income. \n\n**So, for savings:**\n- **20% of ₹15,000**: That’s ₹3,000 for savings!\n\nNow, if you want to maintain some cash for your needs, it’s smart to keep about a month’s worth of expenses handy. \n\n**For cash:**\n- **Keep around ₹15,000** for emergencies and necessities.\n\nSo, you’d save ₹3,000 and keep ₹15,000 in cash. How does that plan sound to you? Want to adjust those numbers a bit?",
@@ -1331,7 +2633,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:31:37.704Z"
   },
   {
-    "id": "turn_orig_095_rcu4w",
+    "id": "turn_log_094_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "for example if my monthly spend is 15000 the how much should i save from there and if i want to maintain cash also then how muchshould i keep",
+    "coachReply": "Got it! Let’s break it down. If your monthly spending is ₹15,000, a good rule of thumb is to aim to save about 20% of your income. \n\n**So, for savings:**\n- **20% of ₹15,000**: That’s ₹3,000 for savings!\n\nNow, if you want to maintain some cash for your needs, it’s smart to keep about a month’s worth of expenses handy. \n\n**For cash:**\n- **Keep around ₹15,000** for emergencies and necessities.\n\nSo, you’d save ₹3,000 and keep ₹15,000 in cash. How does that plan sound to you? Want to adjust those numbers a bit?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:31:37.705Z"
+  },
+  {
+    "id": "chat_1791887412864_095",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "if i dont have other expenses and i am just spending on normal nessesities then hoe do i manage that",
     "coachReply": "That’s completely understandable! If your expenses are mostly necessities, it’s still important to keep an eye on them. Here’s how you can manage:\n\n1. **List Necessities**: Write down all your necessities and estimate how much you spend on each every month. \n2. **Set Limits**: Try to set a budget for each category, like groceries, utilities, etc. \n3. **Look for Savings**: See if there are areas you can cut back a little. For example, can you buy in bulk or find sales?\n\nThis way, you can ensure you’re not overspending on even the essentials. Does that help? Want to start making that list together?",
@@ -1345,7 +2661,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:30:12.864Z"
   },
   {
-    "id": "turn_orig_096_rcu4w",
+    "id": "turn_log_095_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "if i dont have other expenses and i am just spending on normal nessesities then hoe do i manage that",
+    "coachReply": "That’s completely understandable! If your expenses are mostly necessities, it’s still important to keep an eye on them. Here’s how you can manage:\n\n1. **List Necessities**: Write down all your necessities and estimate how much you spend on each every month. \n2. **Set Limits**: Try to set a budget for each category, like groceries, utilities, etc. \n3. **Look for Savings**: See if there are areas you can cut back a little. For example, can you buy in bulk or find sales?\n\nThis way, you can ensure you’re not overspending on even the essentials. Does that help? Want to start making that list together?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:30:12.865Z"
+  },
+  {
+    "id": "chat_1791887375705_096",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1359,7 +2689,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:29:35.705Z"
   },
   {
-    "id": "turn_orig_097_rcu4w",
+    "id": "turn_log_096_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T10:29:35.706Z"
+  },
+  {
+    "id": "chat_1791887330698_097",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "how do i know where m other expenses are going",
     "coachReply": "Great question! Tracking your expenses can really shine a light on where your money is going. Here are a few simple ways to do it: \n\n1. **Write It Down**: Keep a little notebook or use your phone to jot down every purchase for a week. \n2. **Use Apps**: There are plenty of budgeting apps that can help you track expenses easily. \n3. **Bank Statements**: Regularly check your bank statements to see where you’re spending the most.\n\nAfter a week or so, look for patterns: Are there any areas where you might be overspending? \n\nHow does that sound? Want to try one of these methods?",
@@ -1373,7 +2717,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:28:50.698Z"
   },
   {
-    "id": "turn_orig_098_rcu4w",
+    "id": "turn_log_097_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "how do i know where m other expenses are going",
+    "coachReply": "Great question! Tracking your expenses can really shine a light on where your money is going. Here are a few simple ways to do it: \n\n1. **Write It Down**: Keep a little notebook or use your phone to jot down every purchase for a week. \n2. **Use Apps**: There are plenty of budgeting apps that can help you track expenses easily. \n3. **Bank Statements**: Regularly check your bank statements to see where you’re spending the most.\n\nAfter a week or so, look for patterns: Are there any areas where you might be overspending? \n\nHow does that sound? Want to try one of these methods?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:28:50.699Z"
+  },
+  {
+    "id": "chat_1791887274825_098",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "okay",
     "coachReply": "Awesome! You’re taking a great step! 🎉 Just remember, it’s all about progress, not perfection. \n\nOnce you decide on that amount to save, try to set it aside first before spending on anything else. \n\nDo you want to set a reminder to check in on your budget in a week or two? It can help keep you on track!",
@@ -1387,7 +2745,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:27:54.825Z"
   },
   {
-    "id": "turn_orig_099_rcu4w",
+    "id": "turn_log_098_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "okay",
+    "coachReply": "Awesome! You’re taking a great step! 🎉 Just remember, it’s all about progress, not perfection. \n\nOnce you decide on that amount to save, try to set it aside first before spending on anything else. \n\nDo you want to set a reminder to check in on your budget in a week or two? It can help keep you on track!",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:27:54.826Z"
+  },
+  {
+    "id": "chat_1791887260439_099",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "yes",
     "coachReply": "That’s the spirit! 🌟 How about we start small? Maybe aim to save just 10% of your income this month? \n\nFor example, if you make $500, that would be $50 to save. If you’re not sure where that fits in, we can look at your other expenses together. \n\nWhat do you think? Does that sound doable?",
@@ -1401,7 +2773,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:27:40.439Z"
   },
   {
-    "id": "turn_orig_100_rcu4w",
+    "id": "turn_log_099_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "yes",
+    "coachReply": "That’s the spirit! 🌟 How about we start small? Maybe aim to save just 10% of your income this month? \n\nFor example, if you make $500, that would be $50 to save. If you’re not sure where that fits in, we can look at your other expenses together. \n\nWhat do you think? Does that sound doable?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:27:40.440Z"
+  },
+  {
+    "id": "chat_1791887201149_100",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "yes but sometimes other expenses also join in and i dont get the idea of how to save",
     "coachReply": "I totally get that! Unexpected expenses can pop up, and it can feel overwhelming. 😅 \n\nLet’s take a step back. First, it’s okay to have unexpected costs; they happen to everyone! Here’s a simple plan to help you save:\n\n1. **Emergency Fund**: Aim to set aside a small amount each month, even if it’s just a little. This will help cushion those surprise expenses.\n2. **Prioritize Spending**: When those unexpected costs come up, see if there's anything non-essential you can cut back on for the month.\n3. **Monthly Check-In**: Review your budget regularly—this way, you can adjust for those extra expenses.\n\nHow does that sound? Do you want to try setting a specific amount to save this month?",
@@ -1415,7 +2801,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:26:41.149Z"
   },
   {
-    "id": "turn_orig_101_rcu4w",
+    "id": "turn_log_100_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "yes but sometimes other expenses also join in and i dont get the idea of how to save",
+    "coachReply": "I totally get that! Unexpected expenses can pop up, and it can feel overwhelming. 😅 \n\nLet’s take a step back. First, it’s okay to have unexpected costs; they happen to everyone! Here’s a simple plan to help you save:\n\n1. **Emergency Fund**: Aim to set aside a small amount each month, even if it’s just a little. This will help cushion those surprise expenses.\n2. **Prioritize Spending**: When those unexpected costs come up, see if there's anything non-essential you can cut back on for the month.\n3. **Monthly Check-In**: Review your budget regularly—this way, you can adjust for those extra expenses.\n\nHow does that sound? Do you want to try setting a specific amount to save this month?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:26:41.150Z"
+  },
+  {
+    "id": "chat_1791887141681_101",
     "sessionId": "sess_1791887116284_rcu4w",
     "studentMessage": "How do I start a budget?",
     "coachReply": "First off, you’re doing great by wanting to start a budget! 🎉 Let’s break it down together. \n\n1. **Track Your Income**: What money is coming in each month? \n2. **List Your Expenses**: Write down what you spend—essentials like rent, food, and then fun stuff like coffee or snacks.\n3. **Set Limits**: Decide how much you want to spend in each category. \n4. **Review and Adjust**: Check in monthly to see how you did and tweak as needed.\n\nWhat do you think? Do you have a rough idea of your income and expenses?",
@@ -1429,7 +2829,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:25:41.681Z"
   },
   {
-    "id": "turn_orig_102_saatp",
+    "id": "turn_log_101_rcu4w",
+    "sessionId": "sess_1791887116284_rcu4w",
+    "studentMessage": "How do I start a budget?",
+    "coachReply": "First off, you’re doing great by wanting to start a budget! 🎉 Let’s break it down together. \n\n1. **Track Your Income**: What money is coming in each month? \n2. **List Your Expenses**: Write down what you spend—essentials like rent, food, and then fun stuff like coffee or snacks.\n3. **Set Limits**: Decide how much you want to spend in each category. \n4. **Review and Adjust**: Check in monthly to see how you did and tweak as needed.\n\nWhat do you think? Do you have a rough idea of your income and expenses?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 3,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:25:41.682Z"
+  },
+  {
+    "id": "chat_1791886949560_102",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1443,7 +2857,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:22:29.560Z"
   },
   {
-    "id": "turn_orig_103_saatp",
+    "id": "turn_log_102_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T10:22:29.561Z"
+  },
+  {
+    "id": "chat_1791886904552_103",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "ok. Thank you for your gudance",
     "coachReply": "You're welcome! I'm glad to help. Just remember to take care of yourself while you’re practicing. A little break here and there goes a long way! \n\nWhat’s the first sketch you’re excited to tackle? Let’s make a plan for it!",
@@ -1457,7 +2885,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:21:44.552Z"
   },
   {
-    "id": "turn_orig_104_saatp",
+    "id": "turn_log_103_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "ok. Thank you for your gudance",
+    "coachReply": "You're welcome! I'm glad to help. Just remember to take care of yourself while you’re practicing. A little break here and there goes a long way! \n\nWhat’s the first sketch you’re excited to tackle? Let’s make a plan for it!",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:21:44.553Z"
+  },
+  {
+    "id": "chat_1791886871813_104",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "i want to practice 1 sketch per hour for 15 hours in a day.",
     "coachReply": "I see you're really set on that goal! Just remember, it can be a bit much to sketch for 15 straight hours. How about starting with 8-10 hours instead? That way, you can still get a lot done without burning out.\n\nYou can always build up to those longer sessions! What kind of sketches do you want to focus on during your practice?",
@@ -1471,7 +2913,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:21:11.813Z"
   },
   {
-    "id": "turn_orig_105_saatp",
+    "id": "turn_log_104_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "i want to practice 1 sketch per hour for 15 hours in a day.",
+    "coachReply": "I see you're really set on that goal! Just remember, it can be a bit much to sketch for 15 straight hours. How about starting with 8-10 hours instead? That way, you can still get a lot done without burning out.\n\nYou can always build up to those longer sessions! What kind of sketches do you want to focus on during your practice?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:21:11.814Z"
+  },
+  {
+    "id": "chat_1791886863271_105",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1485,7 +2941,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:21:03.271Z"
   },
   {
-    "id": "turn_orig_106_saatp",
+    "id": "turn_log_105_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T10:21:03.272Z"
+  },
+  {
+    "id": "chat_1791886818265_106",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "tell me about finance and investing. Do not tell me about improving my sketching skills",
     "coachReply": "Sure thing! When it comes to finance, the basics start with budgeting—knowing how much you earn and how much you spend. It’s all about tracking your money!\n\nInvesting is about putting your money to work. Think of it like planting seeds that can grow over time. You can invest in stocks, bonds, or mutual funds, but it’s important to do your research and understand the risks involved.\n\nWhat area of finance or investing are you most curious about?",
@@ -1499,7 +2969,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:20:18.265Z"
   },
   {
-    "id": "turn_orig_107_saatp",
+    "id": "turn_log_106_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "tell me about finance and investing. Do not tell me about improving my sketching skills",
+    "coachReply": "Sure thing! When it comes to finance, the basics start with budgeting—knowing how much you earn and how much you spend. It’s all about tracking your money!\n\nInvesting is about putting your money to work. Think of it like planting seeds that can grow over time. You can invest in stocks, bonds, or mutual funds, but it’s important to do your research and understand the risks involved.\n\nWhat area of finance or investing are you most curious about?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:20:18.266Z"
+  },
+  {
+    "id": "chat_1791886756994_107",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "the usual one",
     "coachReply": "Got it! So, you want to stick with your plan to do 1 sketch per hour for 15 hours. Just make sure to take a few short breaks in between to keep your energy up and your creativity flowing, okay? \n\nYou could use those breaks to stretch or grab a snack! It’ll help you stay focused. \n\nHow do you feel about starting this plan tomorrow? What’s the first sketch you want to work on?",
@@ -1513,7 +2997,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:19:16.994Z"
   },
   {
-    "id": "turn_orig_108_saatp",
+    "id": "turn_log_107_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "the usual one",
+    "coachReply": "Got it! So, you want to stick with your plan to do 1 sketch per hour for 15 hours. Just make sure to take a few short breaks in between to keep your energy up and your creativity flowing, okay? \n\nYou could use those breaks to stretch or grab a snack! It’ll help you stay focused. \n\nHow do you feel about starting this plan tomorrow? What’s the first sketch you want to work on?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:19:16.995Z"
+  },
+  {
+    "id": "chat_1791886708182_108",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "i want to practice 1 sketch per hour for 15 hours in a day.",
     "coachReply": "That’s ambitious! I admire your enthusiasm! But remember, taking breaks is important too. Practicing 1 sketch an hour for 15 hours can be exhausting. How about starting with a more manageable goal—like 1 sketch every hour for 4-5 hours a day? \n\nYou’ll stay fresh and creative that way! What do you think?",
@@ -1527,7 +3025,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:18:28.182Z"
   },
   {
-    "id": "turn_orig_109_saatp",
+    "id": "turn_log_108_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "i want to practice 1 sketch per hour for 15 hours in a day.",
+    "coachReply": "That’s ambitious! I admire your enthusiasm! But remember, taking breaks is important too. Practicing 1 sketch an hour for 15 hours can be exhausting. How about starting with a more manageable goal—like 1 sketch every hour for 4-5 hours a day? \n\nYou’ll stay fresh and creative that way! What do you think?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:18:28.183Z"
+  },
+  {
+    "id": "chat_1791886665158_109",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "that sounds like. help in building consistency and improving design  sketching skills",
     "coachReply": "Absolutely, I’m here for you! Building consistency is key. Try setting aside a specific time each day or week for sketching—maybe 15 minutes to start. Just like any skill, practice makes perfect!\n\nAlso, don’t hesitate to explore tutorials or join a design community for feedback. What do you think about making a little sketching schedule? How often do you want to practice?",
@@ -1541,7 +3053,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:17:45.158Z"
   },
   {
-    "id": "turn_orig_110_saatp",
+    "id": "turn_log_109_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "that sounds like. help in building consistency and improving design  sketching skills",
+    "coachReply": "Absolutely, I’m here for you! Building consistency is key. Try setting aside a specific time each day or week for sketching—maybe 15 minutes to start. Just like any skill, practice makes perfect!\n\nAlso, don’t hesitate to explore tutorials or join a design community for feedback. What do you think about making a little sketching schedule? How often do you want to practice?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:17:45.159Z"
+  },
+  {
+    "id": "chat_1791886615557_110",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1555,7 +3081,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:16:55.557Z"
   },
   {
-    "id": "turn_orig_111_saatp",
+    "id": "turn_log_110_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T10:16:55.558Z"
+  },
+  {
+    "id": "chat_1791886570548_111",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "design stationary, watches, sneakers and clothes",
     "coachReply": "Wow, that sounds super creative! 🎨 So, it seems you're interested in designing products like stationery, watches, sneakers, and clothes. That’s an awesome field to get into! \n\nTo start, maybe you can focus on one area first—like stationery. Research what styles are popular and think about materials you’d like to use. \n\nHow about setting a small goal, like sketching one design this week? What does that sound like to you?",
@@ -1569,7 +3109,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:16:10.548Z"
   },
   {
-    "id": "turn_orig_112_saatp",
+    "id": "turn_log_111_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "design stationary, watches, sneakers and clothes",
+    "coachReply": "Wow, that sounds super creative! 🎨 So, it seems you're interested in designing products like stationery, watches, sneakers, and clothes. That’s an awesome field to get into! \n\nTo start, maybe you can focus on one area first—like stationery. Research what styles are popular and think about materials you’d like to use. \n\nHow about setting a small goal, like sketching one design this week? What does that sound like to you?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:16:10.549Z"
+  },
+  {
+    "id": "chat_1791886499361_112",
     "sessionId": "sess_1791885958871_saatp",
     "studentMessage": "How does investing actually work?",
     "coachReply": "Hey there! No worries, let’s break it down together. Investing is like planting a seed. You put your money into something—like stocks or bonds—and hope it grows over time. \n\nFirst, it’s important to understand what you want to achieve. Are you saving for something special? Once you know that, we can look at different options. \n\nHow about we start with a little research on what interests you most? What do you think?",
@@ -1583,7 +3137,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:14:59.361Z"
   },
   {
-    "id": "turn_orig_113_sfrli",
+    "id": "turn_log_112_saatp",
+    "sessionId": "sess_1791885958871_saatp",
+    "studentMessage": "How does investing actually work?",
+    "coachReply": "Hey there! No worries, let’s break it down together. Investing is like planting a seed. You put your money into something—like stocks or bonds—and hope it grows over time. \n\nFirst, it’s important to understand what you want to achieve. Are you saving for something special? Once you know that, we can look at different options. \n\nHow about we start with a little research on what interests you most? What do you think?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:14:59.362Z"
+  },
+  {
+    "id": "chat_1791885923419_113",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "vhalo bye kuch kaam ka nhi nikli",
     "coachReply": "Arrey, don't feel disheartened! Sometimes things don’t go as planned, but that’s okay. Let’s take a moment to breathe. If you have something specific on your mind or a goal you want to work towards, I’m here to help. What’s bothering you? We can tackle it together!",
@@ -1597,7 +3165,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:05:23.419Z"
   },
   {
-    "id": "turn_orig_114_sfrli",
+    "id": "turn_log_113_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "vhalo bye kuch kaam ka nhi nikli",
+    "coachReply": "Arrey, don't feel disheartened! Sometimes things don’t go as planned, but that’s okay. Let’s take a moment to breathe. If you have something specific on your mind or a goal you want to work towards, I’m here to help. What’s bothering you? We can tackle it together!",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:05:23.420Z"
+  },
+  {
+    "id": "chat_1791885893704_114",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "how much calories should i eat if i burn 300 calories per day and i workout for 3 hours daily land deadlifting 180 kg",
     "coachReply": "I see you're really focused on your workouts! But I’m here to help you with financial habits. If you’re burning a lot of calories, it’s also important to think about fueling your body properly. \n\nFor finances, let's talk about budgeting for your meals or gym expenses. How about we create a plan to manage your grocery budget while still enjoying your workouts? What do you think?",
@@ -1611,7 +3193,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:04:53.704Z"
   },
   {
-    "id": "turn_orig_115_sfrli",
+    "id": "turn_log_114_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "how much calories should i eat if i burn 300 calories per day and i workout for 3 hours daily land deadlifting 180 kg",
+    "coachReply": "I see you're really focused on your workouts! But I’m here to help you with financial habits. If you’re burning a lot of calories, it’s also important to think about fueling your body properly. \n\nFor finances, let's talk about budgeting for your meals or gym expenses. How about we create a plan to manage your grocery budget while still enjoying your workouts? What do you think?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:04:53.705Z"
+  },
+  {
+    "id": "chat_1791885878995_115",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "but why are you telling me about gym ? you are a finance agent right ????",
     "coachReply": "Oh, my bad! I got a bit carried away there. I'm here to help you with your finances! Let’s focus on your budget and money habits instead. If you want to save up for that movie or something else, we can plan it out together. What are your priorities right now?",
@@ -1625,7 +3221,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:04:38.995Z"
   },
   {
-    "id": "turn_orig_116_sfrli",
+    "id": "turn_log_115_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "but why are you telling me about gym ? you are a finance agent right ????",
+    "coachReply": "Oh, my bad! I got a bit carried away there. I'm here to help you with your finances! Let’s focus on your budget and money habits instead. If you want to save up for that movie or something else, we can plan it out together. What are your priorities right now?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:04:38.996Z"
+  },
+  {
+    "id": "chat_1791885791622_116",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "how much calories should i eat if i burn 300 calories per day and i workout for 3 hours daily land deadlifting 180 kg",
     "coachReply": "Wow, sounds like you’re really putting in the effort with those workouts! 💪 To figure out your calorie needs, we need to know how many calories you burn during your workouts. If you’re burning 300 calories just from daily activities and then working out for 3 hours, you’ll want to add those workout calories too.\n\nLet’s say you burn around 600-900 calories during those 3 hours of intense workouts (just an estimate). So, your total daily burn could be around 900-1200 calories. \n\nTo maintain your energy, you’d want to eat enough to cover that. A good starting point could be around 1500-2000 calories depending on your body size and goals. But it’s always good to check with a nutritionist for personalized advice. \n\nHow does that sound? What are your goals with your workouts?",
@@ -1639,7 +3249,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:03:11.622Z"
   },
   {
-    "id": "turn_orig_117_sfrli",
+    "id": "turn_log_116_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "how much calories should i eat if i burn 300 calories per day and i workout for 3 hours daily land deadlifting 180 kg",
+    "coachReply": "Wow, sounds like you’re really putting in the effort with those workouts! 💪 To figure out your calorie needs, we need to know how many calories you burn during your workouts. If you’re burning 300 calories just from daily activities and then working out for 3 hours, you’ll want to add those workout calories too.\n\nLet’s say you burn around 600-900 calories during those 3 hours of intense workouts (just an estimate). So, your total daily burn could be around 900-1200 calories. \n\nTo maintain your energy, you’d want to eat enough to cover that. A good starting point could be around 1500-2000 calories depending on your body size and goals. But it’s always good to check with a nutritionist for personalized advice. \n\nHow does that sound? What are your goals with your workouts?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:03:11.623Z"
+  },
+  {
+    "id": "chat_1791885719678_117",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "but i have no budget for it and its urgent to watch movie nowwww",
     "coachReply": "I totally understand, it’s tough when you really want to do something fun but money is tight. How about we find a little compromise? You could set aside a small amount from your next week’s budget just for a movie. Or maybe watch a movie at home with friends instead? That way, you can enjoy without spending too much! What do you think would work better for you?",
@@ -1653,7 +3277,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:01:59.678Z"
   },
   {
-    "id": "turn_orig_118_sfrli",
+    "id": "turn_log_117_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "but i have no budget for it and its urgent to watch movie nowwww",
+    "coachReply": "I totally understand, it’s tough when you really want to do something fun but money is tight. How about we find a little compromise? You could set aside a small amount from your next week’s budget just for a movie. Or maybe watch a movie at home with friends instead? That way, you can enjoy without spending too much! What do you think would work better for you?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:01:59.679Z"
+  },
+  {
+    "id": "chat_1791885668298_118",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "which movie is screening today on amanora mall ? hadapsar?",
     "coachReply": "Oh, I’m not sure about the latest movie screenings, but you can check online or on a movie app for that info! 🎬 Are you planning to go see a movie today? Maybe it can be a fun treat after sticking to your budget! What do you think?",
@@ -1667,7 +3305,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T10:01:08.298Z"
   },
   {
-    "id": "turn_orig_119_sfrli",
+    "id": "turn_log_118_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "which movie is screening today on amanora mall ? hadapsar?",
+    "coachReply": "Oh, I’m not sure about the latest movie screenings, but you can check online or on a movie app for that info! 🎬 Are you planning to go see a movie today? Maybe it can be a fun treat after sticking to your budget! What do you think?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T10:01:08.299Z"
+  },
+  {
+    "id": "chat_1791885585037_119",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "but i seriously don like pubic transports and carpoolings",
     "coachReply": "I get it, beta! Public transport and carpooling aren’t for everyone. Let’s think of another way. How about limiting those junk food splurges to once a week? You could save that extra money and use it for petrol instead. Would that work for you? What’s your favorite treat you’d want to keep in the budget?",
@@ -1681,7 +3333,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:59:45.037Z"
   },
   {
-    "id": "turn_orig_120_sfrli",
+    "id": "turn_log_119_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "but i seriously don like pubic transports and carpoolings",
+    "coachReply": "I get it, beta! Public transport and carpooling aren’t for everyone. Let’s think of another way. How about limiting those junk food splurges to once a week? You could save that extra money and use it for petrol instead. Would that work for you? What’s your favorite treat you’d want to keep in the budget?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:59:45.038Z"
+  },
+  {
+    "id": "chat_1791885536530_120",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "i am buying a lot of junk foods , spending a lot of money on petrol",
     "coachReply": "I hear you, sweets. Junk food can be tempting, and petrol costs can really add up! Let’s figure this out. How about setting a small budget for treats each week and maybe carpooling or using public transport? That way, you can save some money while still enjoying those goodies. What do you think? Would you like to try this plan?",
@@ -1695,7 +3361,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:58:56.530Z"
   },
   {
-    "id": "turn_orig_121_sfrli",
+    "id": "turn_log_120_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "i am buying a lot of junk foods , spending a lot of money on petrol",
+    "coachReply": "I hear you, sweets. Junk food can be tempting, and petrol costs can really add up! Let’s figure this out. How about setting a small budget for treats each week and maybe carpooling or using public transport? That way, you can save some money while still enjoying those goodies. What do you think? Would you like to try this plan?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:58:56.531Z"
+  },
+  {
+    "id": "chat_1791885449853_121",
     "sessionId": "sess_1791885412539_sfrli",
     "studentMessage": "didi paisa nhi bachraha hai",
     "coachReply": "Arrey beta, it's tough when money feels like it’s slipping away! 💸 Let's take a breath together. Can you tell me what you’re spending on? Maybe we can find some places to save up a little bit. What do you think?",
@@ -1709,7 +3389,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:57:29.853Z"
   },
   {
-    "id": "turn_orig_122_kylyh",
+    "id": "turn_log_121_sfrli",
+    "sessionId": "sess_1791885412539_sfrli",
+    "studentMessage": "didi paisa nhi bachraha hai",
+    "coachReply": "Arrey beta, it's tough when money feels like it’s slipping away! 💸 Let's take a breath together. Can you tell me what you’re spending on? Maybe we can find some places to save up a little bit. What do you think?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:57:29.854Z"
+  },
+  {
+    "id": "chat_1791885375550_122",
     "sessionId": "sess_1791884953473_kylyh",
     "studentMessage": "bye",
     "coachReply": "Arrey, don’t just run away! Remember, saving money is key, beta! You want to be like Sharma ji’s son, right? Take care, but don’t forget to plan your budget! Come back if you need more tips. Bye for now!",
@@ -1723,7 +3417,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:56:15.550Z"
   },
   {
-    "id": "turn_orig_123_kylyh",
+    "id": "turn_log_122_kylyh",
+    "sessionId": "sess_1791884953473_kylyh",
+    "studentMessage": "bye",
+    "coachReply": "Arrey, don’t just run away! Remember, saving money is key, beta! You want to be like Sharma ji’s son, right? Take care, but don’t forget to plan your budget! Come back if you need more tips. Bye for now!",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:56:15.551Z"
+  },
+  {
+    "id": "chat_1791885361360_123",
     "sessionId": "sess_1791884953473_kylyh",
     "studentMessage": "okay then tell me how do u think sharma ji's beta is saving up?",
     "coachReply": "Oh, you want to know the secret, haan? Sharma ji's beta is not wasting money on fancy coffee or takeout! He packs his own lunch, cooks simple meals, and avoids all this outside nonsense! He’s even got a piggy bank for small savings! \n\nYou should take a leaf out of his book! Track every single rupee, stop those unnecessary expenses, and you’ll see your savings grow! What’s your biggest expense right now? Let’s tackle it together!",
@@ -1737,7 +3445,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:56:01.360Z"
   },
   {
-    "id": "turn_orig_124_kylyh",
+    "id": "turn_log_123_kylyh",
+    "sessionId": "sess_1791884953473_kylyh",
+    "studentMessage": "okay then tell me how do u think sharma ji's beta is saving up?",
+    "coachReply": "Oh, you want to know the secret, haan? Sharma ji's beta is not wasting money on fancy coffee or takeout! He packs his own lunch, cooks simple meals, and avoids all this outside nonsense! He’s even got a piggy bank for small savings! \n\nYou should take a leaf out of his book! Track every single rupee, stop those unnecessary expenses, and you’ll see your savings grow! What’s your biggest expense right now? Let’s tackle it together!",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:56:01.361Z"
+  },
+  {
+    "id": "chat_1791885333868_124",
     "sessionId": "sess_1791884953473_kylyh",
     "studentMessage": "sharmaji ka beta is good i was joking",
     "coachReply": "Arrey beta, you think this is a joke? While you’re busy joking, money is flying away like it’s on a vacation! Sharma ji's son may be good, but what about you? Focus on your savings! Jokes aside, let’s get serious. Are you really managing your expenses well? What’s your plan to save more? No more outside food nonsense, okay?",
@@ -1751,7 +3473,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:55:33.868Z"
   },
   {
-    "id": "turn_orig_125_kylyh",
+    "id": "turn_log_124_kylyh",
+    "sessionId": "sess_1791884953473_kylyh",
+    "studentMessage": "sharmaji ka beta is good i was joking",
+    "coachReply": "Arrey beta, you think this is a joke? While you’re busy joking, money is flying away like it’s on a vacation! Sharma ji's son may be good, but what about you? Focus on your savings! Jokes aside, let’s get serious. Are you really managing your expenses well? What’s your plan to save more? No more outside food nonsense, okay?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:55:33.869Z"
+  },
+  {
+    "id": "chat_1791885284368_125",
     "sessionId": "sess_1791884953473_kylyh",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1765,7 +3501,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:54:44.368Z"
   },
   {
-    "id": "turn_orig_126_kylyh",
+    "id": "turn_log_125_kylyh",
+    "sessionId": "sess_1791884953473_kylyh",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:54:44.369Z"
+  },
+  {
+    "id": "chat_1791885239362_126",
     "sessionId": "sess_1791884953473_kylyh",
     "studentMessage": "what is this sharma ji sharma ji haan? i am also trying i am also saving up from tution fees - i am also eating at home and the dabba s 60rs. one time sharma ji ka beta was eating a pizza day before you know how much it costs? its 350rs. and i cook my dinner at home oly - everyday night and i dont want easy recepies i want money do u have any better advice which is actually real and helpful? or you are going to just deliberately boss around and demotivate me?",
     "coachReply": "Hai Ram! Calm down, beta! I’m not here to demotivate you, just to make sure you don’t throw your money away! You’re doing well cooking dinner, but if you’re still spending on that dabba, why not pack extra for lunch too? It’s all about planning! \n\nAnd yes, Sharma ji's son made a mistake with that pizza! Think smart! If you save just a little more from the dabba, it can add up. Are you tracking all your expenses? Let’s see if we can cut something out!",
@@ -1779,7 +3529,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:53:59.362Z"
   },
   {
-    "id": "turn_orig_127_kylyh",
+    "id": "turn_log_126_kylyh",
+    "sessionId": "sess_1791884953473_kylyh",
+    "studentMessage": "what is this sharma ji sharma ji haan? i am also trying i am also saving up from tution fees - i am also eating at home and the dabba s 60rs. one time sharma ji ka beta was eating a pizza day before you know how much it costs? its 350rs. and i cook my dinner at home oly - everyday night and i dont want easy recepies i want money do u have any better advice which is actually real and helpful? or you are going to just deliberately boss around and demotivate me?",
+    "coachReply": "Hai Ram! Calm down, beta! I’m not here to demotivate you, just to make sure you don’t throw your money away! You’re doing well cooking dinner, but if you’re still spending on that dabba, why not pack extra for lunch too? It’s all about planning! \n\nAnd yes, Sharma ji's son made a mistake with that pizza! Think smart! If you save just a little more from the dabba, it can add up. Are you tracking all your expenses? Let’s see if we can cut something out!",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:53:59.363Z"
+  },
+  {
+    "id": "chat_1791885110855_127",
     "sessionId": "sess_1791884953473_kylyh",
     "studentMessage": "mess is not expensive- its incuded in my college fees'",
     "coachReply": "Arrey beta, included or not, you still have to eat! Why not make use of that mess food and save your money for something better? Sharma ji's son is using his college fees wisely and not wasting a single extra paise! You should learn some sense and plan to cook at home. How about we think of some easy recipes you can make?",
@@ -1793,7 +3557,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:51:50.855Z"
   },
   {
-    "id": "turn_orig_128_kylyh",
+    "id": "turn_log_127_kylyh",
+    "sessionId": "sess_1791884953473_kylyh",
+    "studentMessage": "mess is not expensive- its incuded in my college fees'",
+    "coachReply": "Arrey beta, included or not, you still have to eat! Why not make use of that mess food and save your money for something better? Sharma ji's son is using his college fees wisely and not wasting a single extra paise! You should learn some sense and plan to cook at home. How about we think of some easy recipes you can make?",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:51:50.856Z"
+  },
+  {
+    "id": "chat_1791885082006_128",
     "sessionId": "sess_1791884953473_kylyh",
     "studentMessage": "i toh ate dabba from mess not outside food no fancy nonsense",
     "coachReply": "Haan haan, dabba toh suna hai, but do you know how much you’re spending on that mess? Every day, it adds up! Sharma ji's son packs his own tiffin and saves money like a champion! You too should start cooking at home instead of relying on that mess. Did you even check how much you’re spending in a month? Come on, let’s do the math!",
@@ -1807,7 +3585,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:51:22.006Z"
   },
   {
-    "id": "turn_orig_129_kylyh",
+    "id": "turn_log_128_kylyh",
+    "sessionId": "sess_1791884953473_kylyh",
+    "studentMessage": "i toh ate dabba from mess not outside food no fancy nonsense",
+    "coachReply": "Haan haan, dabba toh suna hai, but do you know how much you’re spending on that mess? Every day, it adds up! Sharma ji's son packs his own tiffin and saves money like a champion! You too should start cooking at home instead of relying on that mess. Did you even check how much you’re spending in a month? Come on, let’s do the math!",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:51:22.007Z"
+  },
+  {
+    "id": "chat_1791885046913_129",
     "sessionId": "sess_1791884953473_kylyh",
     "studentMessage": "I did not waste a penny",
     "coachReply": "Arrey beta, really? Did money start growing on trees? Sharma ji's son is saving so much, and you are here, lying. Tell me, what did you eat outside? Must be some fancy nonsense, haan? You should be cooking at home and saving every single rupee! Now, let’s see where you can cut back!",
@@ -1821,7 +3613,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:50:46.913Z"
   },
   {
-    "id": "turn_orig_130_511hi",
+    "id": "turn_log_129_kylyh",
+    "sessionId": "sess_1791884953473_kylyh",
+    "studentMessage": "I did not waste a penny",
+    "coachReply": "Arrey beta, really? Did money start growing on trees? Sharma ji's son is saving so much, and you are here, lying. Tell me, what did you eat outside? Must be some fancy nonsense, haan? You should be cooking at home and saving every single rupee! Now, let’s see where you can cut back!",
+    "empathyLevel": 7,
+    "empathyStage": 4,
+    "stageTitle": "The Stretched-Budget Student",
+    "goalOrientation": 9,
+    "goal": "Force the student to stop squandering money, cook at home, and save every single rupee.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:50:46.914Z"
+  },
+  {
+    "id": "chat_1791884695988_130",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1835,7 +3641,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:44:55.988Z"
   },
   {
-    "id": "turn_orig_131_511hi",
+    "id": "turn_log_130_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:44:55.989Z"
+  },
+  {
+    "id": "chat_1791884650254_131",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "bye",
     "coachReply": "Take care! If you need any more help or advice, just reach out. You've got this! Bye!",
@@ -1849,7 +3669,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:44:10.254Z"
   },
   {
-    "id": "turn_orig_132_511hi",
+    "id": "turn_log_131_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "bye",
+    "coachReply": "Take care! If you need any more help or advice, just reach out. You've got this! Bye!",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:44:10.255Z"
+  },
+  {
+    "id": "chat_1791884607898_132",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "skip a few outing",
     "coachReply": "Great choice! Skipping a few outings can really help you save. If you plan to stay in more, maybe you can have fun at home with friends or family. \n\nNow, let’s think about how much you can save from those outings. If you usually spend, say, 500 on one outing, skipping two could save you 1,000! How does that sound? What’s your next step to make it happen?",
@@ -1863,7 +3697,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:43:27.898Z"
   },
   {
-    "id": "turn_orig_133_511hi",
+    "id": "turn_log_132_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "skip a few outing",
+    "coachReply": "Great choice! Skipping a few outings can really help you save. If you plan to stay in more, maybe you can have fun at home with friends or family. \n\nNow, let’s think about how much you can save from those outings. If you usually spend, say, 500 on one outing, skipping two could save you 1,000! How does that sound? What’s your next step to make it happen?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:43:27.899Z"
+  },
+  {
+    "id": "chat_1791884578006_133",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "I want to save 10000",
     "coachReply": "Got it! So, you want to save 10,000 by next year. That’s about 833 a month. \n\nNow, let’s think about how you can do that. Can you look at your current expenses and see where you can cut back a little? Maybe skip a few outings or save on snacks? What’s one area you think you can adjust to help you reach that goal?",
@@ -1877,7 +3725,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:42:58.006Z"
   },
   {
-    "id": "turn_orig_134_511hi",
+    "id": "turn_log_133_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "I want to save 10000",
+    "coachReply": "Got it! So, you want to save 10,000 by next year. That’s about 833 a month. \n\nNow, let’s think about how you can do that. Can you look at your current expenses and see where you can cut back a little? Maybe skip a few outings or save on snacks? What’s one area you think you can adjust to help you reach that goal?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:42:58.007Z"
+  },
+  {
+    "id": "chat_1791884543777_134",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1891,7 +3753,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:42:23.777Z"
   },
   {
-    "id": "turn_orig_135_511hi",
+    "id": "turn_log_134_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:42:23.778Z"
+  },
+  {
+    "id": "chat_1791884498772_135",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "I can set 20000 aside",
     "coachReply": "Wow, that’s awesome! Setting aside 20,000 means you can save even more comfortably. In a year, that’s about 1,667 a month. \n\nLet’s make a realistic plan. Can you track your spending to see where you can save? Maybe cut down on treats or find small ways to earn extra? What’s one thing you think you can adjust to help you save that amount?",
@@ -1905,7 +3781,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:41:38.772Z"
   },
   {
-    "id": "turn_orig_136_511hi",
+    "id": "turn_log_135_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "I can set 20000 aside",
+    "coachReply": "Wow, that’s awesome! Setting aside 20,000 means you can save even more comfortably. In a year, that’s about 1,667 a month. \n\nLet’s make a realistic plan. Can you track your spending to see where you can save? Maybe cut down on treats or find small ways to earn extra? What’s one thing you think you can adjust to help you save that amount?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:41:38.773Z"
+  },
+  {
+    "id": "chat_1791884443453_136",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "budget is 10000 , till next year",
     "coachReply": "Perfect! So, you have a budget of 10,000 and a year to save. That’s about 833 a month! \n\nNow, let’s think about how you can set aside that amount. Can you cut back on any expenses or maybe find ways to earn a bit more? What do you think you can do to reach that goal?",
@@ -1919,7 +3809,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:40:43.453Z"
   },
   {
-    "id": "turn_orig_137_511hi",
+    "id": "turn_log_136_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "budget is 10000 , till next year",
+    "coachReply": "Perfect! So, you have a budget of 10,000 and a year to save. That’s about 833 a month! \n\nNow, let’s think about how you can set aside that amount. Can you cut back on any expenses or maybe find ways to earn a bit more? What do you think you can do to reach that goal?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:40:43.454Z"
+  },
+  {
+    "id": "chat_1791884398691_137",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "I am hoping to save",
     "coachReply": "That’s great to hear! Saving is super important. First, let’s figure out how much you want to save and by when. \n\nDo you have a specific goal in mind, like a trip or a new gadget? Once we know that, we can make a simple plan to help you get there! What do you think?",
@@ -1933,7 +3837,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:39:58.691Z"
   },
   {
-    "id": "turn_orig_138_511hi",
+    "id": "turn_log_137_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "I am hoping to save",
+    "coachReply": "That’s great to hear! Saving is super important. First, let’s figure out how much you want to save and by when. \n\nDo you have a specific goal in mind, like a trip or a new gadget? Once we know that, we can make a simple plan to help you get there! What do you think?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:39:58.692Z"
+  },
+  {
+    "id": "chat_1791884351381_138",
     "sessionId": "sess_1791884338659_511hi",
     "studentMessage": "How does investing actually work?",
     "coachReply": "Alright, let’s break it down! Investing is like planting a seed. You put your money into something with the hope that it will grow over time. You can invest in stocks, bonds, or real estate, for example. \n\nBut here’s the key: it involves risk! Sometimes it grows, sometimes it doesn’t. So, what’s your goal with investing? Are you hoping to save for something special, or just curious?",
@@ -1947,7 +3865,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:39:11.381Z"
   },
   {
-    "id": "turn_orig_139_9dybz",
+    "id": "turn_log_138_511hi",
+    "sessionId": "sess_1791884338659_511hi",
+    "studentMessage": "How does investing actually work?",
+    "coachReply": "Alright, let’s break it down! Investing is like planting a seed. You put your money into something with the hope that it will grow over time. You can invest in stocks, bonds, or real estate, for example. \n\nBut here’s the key: it involves risk! Sometimes it grows, sometimes it doesn’t. So, what’s your goal with investing? Are you hoping to save for something special, or just curious?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:39:11.382Z"
+  },
+  {
+    "id": "chat_1791884294132_139",
     "sessionId": "sess_1791883844946_9dybz",
     "studentMessage": "kal ka slot milega kya",
     "coachReply": "Hey! I’m here to help you with your budget. But it sounds like you might be asking about something else for tomorrow. Can you clarify what you mean by \"slot\"? Are you looking to set aside time to work on your budget, or is it something different? Let me know! 😊",
@@ -1961,7 +3893,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:38:14.132Z"
   },
   {
-    "id": "turn_orig_140_9dybz",
+    "id": "turn_log_139_9dybz",
+    "sessionId": "sess_1791883844946_9dybz",
+    "studentMessage": "kal ka slot milega kya",
+    "coachReply": "Hey! I’m here to help you with your budget. But it sounds like you might be asking about something else for tomorrow. Can you clarify what you mean by \"slot\"? Are you looking to set aside time to work on your budget, or is it something different? Let me know! 😊",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:38:14.133Z"
+  },
+  {
+    "id": "chat_1791884206585_140",
     "sessionId": "sess_1791883844946_9dybz",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -1975,7 +3921,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:36:46.585Z"
   },
   {
-    "id": "turn_orig_141_9dybz",
+    "id": "turn_log_140_9dybz",
+    "sessionId": "sess_1791883844946_9dybz",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:36:46.586Z"
+  },
+  {
+    "id": "chat_1791884161576_141",
     "sessionId": "sess_1791883844946_9dybz",
     "studentMessage": "make a plan",
     "coachReply": "Got it! Here’s a simple plan for you:\n\n1. **List Your Income**: How much do you make each month?\n   \n2. **Track Your Expenses**: Write down your essential expenses (rent, groceries, bills) and fun spending (eating out, shopping).\n\n3. **Set Up Categories**: Use the 50/30/20 rule:\n   - 50% for needs (like rent and groceries)\n   - 30% for wants (like dining out)\n   - 20% for savings (for future goals)\n\n4. **Adjust as Needed**: If you notice you’re spending too much in one area, try cutting back a little.\n\nNow, what’s your monthly income and main expenses? Let’s get specific! 😊",
@@ -1989,7 +3949,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:36:01.576Z"
   },
   {
-    "id": "turn_orig_142_9dybz",
+    "id": "turn_log_141_9dybz",
+    "sessionId": "sess_1791883844946_9dybz",
+    "studentMessage": "make a plan",
+    "coachReply": "Got it! Here’s a simple plan for you:\n\n1. **List Your Income**: How much do you make each month?\n   \n2. **Track Your Expenses**: Write down your essential expenses (rent, groceries, bills) and fun spending (eating out, shopping).\n\n3. **Set Up Categories**: Use the 50/30/20 rule:\n   - 50% for needs (like rent and groceries)\n   - 30% for wants (like dining out)\n   - 20% for savings (for future goals)\n\n4. **Adjust as Needed**: If you notice you’re spending too much in one area, try cutting back a little.\n\nNow, what’s your monthly income and main expenses? Let’s get specific! 😊",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:36:01.577Z"
+  },
+  {
+    "id": "chat_1791884143681_142",
     "sessionId": "sess_1791883844946_9dybz",
     "studentMessage": "yes",
     "coachReply": "Awesome! So, let’s get into it. What’s your monthly income, and what are your main expenses? This will help us figure out a good starting point for your budget! 😊",
@@ -2003,7 +3977,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:35:43.681Z"
   },
   {
-    "id": "turn_orig_143_9dybz",
+    "id": "turn_log_142_9dybz",
+    "sessionId": "sess_1791883844946_9dybz",
+    "studentMessage": "yes",
+    "coachReply": "Awesome! So, let’s get into it. What’s your monthly income, and what are your main expenses? This will help us figure out a good starting point for your budget! 😊",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:35:43.682Z"
+  },
+  {
+    "id": "chat_1791884132653_143",
     "sessionId": "sess_1791883844946_9dybz",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2017,7 +4005,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:35:32.653Z"
   },
   {
-    "id": "turn_orig_144_9dybz",
+    "id": "turn_log_143_9dybz",
+    "sessionId": "sess_1791883844946_9dybz",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:35:32.654Z"
+  },
+  {
+    "id": "chat_1791884087647_144",
     "sessionId": "sess_1791883844946_9dybz",
     "studentMessage": "How do I start a budget?",
     "coachReply": "Hey there! First off, it's great that you want to start a budget! 🎉 Let's break it down together. \n\n1. **Reassurance**: You got this! It's all about taking small steps.\n2. **Understand the Situation**: What are your main income sources and expenses? Write them down.\n3. **Make a Plan**: Try the 50/30/20 rule: 50% for needs, 30% for wants, and 20% for savings. \n4. **Let You Decide**: How does that sound? Want to dive into your numbers together?",
@@ -2031,7 +4033,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:34:47.647Z"
   },
   {
-    "id": "turn_orig_145_ecvv8",
+    "id": "turn_log_144_9dybz",
+    "sessionId": "sess_1791883844946_9dybz",
+    "studentMessage": "How do I start a budget?",
+    "coachReply": "Hey there! First off, it's great that you want to start a budget! 🎉 Let's break it down together. \n\n1. **Reassurance**: You got this! It's all about taking small steps.\n2. **Understand the Situation**: What are your main income sources and expenses? Write them down.\n3. **Make a Plan**: Try the 50/30/20 rule: 50% for needs, 30% for wants, and 20% for savings. \n4. **Let You Decide**: How does that sound? Want to dive into your numbers together?",
+    "empathyLevel": 2,
+    "empathyStage": 1,
+    "stageTitle": "The Unaware Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:34:47.648Z"
+  },
+  {
+    "id": "chat_1791883810438_145",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "bye",
     "coachReply": "Take care! If you ever want to chat about budgeting or anything else, I'm here for you. Bye for now! 😊",
@@ -2045,7 +4061,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:30:10.438Z"
   },
   {
-    "id": "turn_orig_146_ecvv8",
+    "id": "turn_log_145_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "bye",
+    "coachReply": "Take care! If you ever want to chat about budgeting or anything else, I'm here for you. Bye for now! 😊",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:30:10.439Z"
+  },
+  {
+    "id": "chat_1791883784176_146",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "tell me good sip to spliit the 1000",
     "coachReply": "Sure thing! A good way to split that 1000 for savings could look like this:\n\n1. **Emergency Fund (50%)**: 500 for unexpected expenses. It's always good to have a safety net!\n   \n2. **Short-term Goal (30%)**: 300 for something you want in the near future, like a trip or a gadget.\n\n3. **Long-term Investment (20%)**: 200 for a more significant goal, like a future purchase or retirement.\n\nThis way, you’re saving for different needs while still having a little fun! How does that sound? Would you like to adjust any of those percentages?",
@@ -2059,7 +4089,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:29:44.176Z"
   },
   {
-    "id": "turn_orig_147_ecvv8",
+    "id": "turn_log_146_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "tell me good sip to spliit the 1000",
+    "coachReply": "Sure thing! A good way to split that 1000 for savings could look like this:\n\n1. **Emergency Fund (50%)**: 500 for unexpected expenses. It's always good to have a safety net!\n   \n2. **Short-term Goal (30%)**: 300 for something you want in the near future, like a trip or a gadget.\n\n3. **Long-term Investment (20%)**: 200 for a more significant goal, like a future purchase or retirement.\n\nThis way, you’re saving for different needs while still having a little fun! How does that sound? Would you like to adjust any of those percentages?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:29:44.177Z"
+  },
+  {
+    "id": "chat_1791883766514_147",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "saving",
     "coachReply": "Great choice! Saving is a smart move. 🌟 With 1000 each month, you could set that aside for emergencies, a future goal, or even a bigger purchase down the line. \n\nHow about aiming to save that full 1000 each month? Or do you want to set aside a portion for something fun while still saving? Let’s find a balance that works for you!",
@@ -2073,7 +4117,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:29:26.514Z"
   },
   {
-    "id": "turn_orig_148_ecvv8",
+    "id": "turn_log_147_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "saving",
+    "coachReply": "Great choice! Saving is a smart move. 🌟 With 1000 each month, you could set that aside for emergencies, a future goal, or even a bigger purchase down the line. \n\nHow about aiming to save that full 1000 each month? Or do you want to set aside a portion for something fun while still saving? Let’s find a balance that works for you!",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:29:26.515Z"
+  },
+  {
+    "id": "chat_1791883757904_148",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "lets go back to budegting",
     "coachReply": "Absolutely, let’s refocus on budgeting! So, you have 1000 left after rent and groceries. How do you want to use that? Are you thinking about saving, spending on something specific, or maybe a mix of both? Let’s create a plan that feels right for you!",
@@ -2087,7 +4145,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:29:17.904Z"
   },
   {
-    "id": "turn_orig_149_ecvv8",
+    "id": "turn_log_148_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "lets go back to budegting",
+    "coachReply": "Absolutely, let’s refocus on budgeting! So, you have 1000 left after rent and groceries. How do you want to use that? Are you thinking about saving, spending on something specific, or maybe a mix of both? Let’s create a plan that feels right for you!",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:29:17.905Z"
+  },
+  {
+    "id": "chat_1791883726295_149",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "tell me a 4 day split for gym",
     "coachReply": "I love that you're looking to stay active! 💪 A 4-day split can be great for balancing strength training while giving your muscles time to recover. Here’s a simple plan you could follow:\n\n**Day 1: Upper Body (Push)**\n- Bench Press\n- Shoulder Press\n- Tricep Dips\n- Lateral Raises\n\n**Day 2: Lower Body**\n- Squats\n- Deadlifts\n- Lunges\n- Calf Raises\n\n**Day 3: Upper Body (Pull)**\n- Pull-Ups or Lat Pulldowns\n- Bent Over Rows\n- Bicep Curls\n- Face Pulls\n\n**Day 4: Full Body/Conditioning**\n- Kettlebell Swings\n- Burpees\n- Plank to Push-Up\n- Mountain Climbers\n\nMake sure to adjust weights and reps based on your comfort level. How does that sound? Are you ready to hit the gym? 💥",
@@ -2101,7 +4173,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:28:46.295Z"
   },
   {
-    "id": "turn_orig_150_ecvv8",
+    "id": "turn_log_149_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "tell me a 4 day split for gym",
+    "coachReply": "I love that you're looking to stay active! 💪 A 4-day split can be great for balancing strength training while giving your muscles time to recover. Here’s a simple plan you could follow:\n\n**Day 1: Upper Body (Push)**\n- Bench Press\n- Shoulder Press\n- Tricep Dips\n- Lateral Raises\n\n**Day 2: Lower Body**\n- Squats\n- Deadlifts\n- Lunges\n- Calf Raises\n\n**Day 3: Upper Body (Pull)**\n- Pull-Ups or Lat Pulldowns\n- Bent Over Rows\n- Bicep Curls\n- Face Pulls\n\n**Day 4: Full Body/Conditioning**\n- Kettlebell Swings\n- Burpees\n- Plank to Push-Up\n- Mountain Climbers\n\nMake sure to adjust weights and reps based on your comfort level. How does that sound? Are you ready to hit the gym? 💥",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:28:46.296Z"
+  },
+  {
+    "id": "chat_1791883695236_150",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "rent is 4000 and grocery 1000",
     "coachReply": "Thanks for sharing! So, with your rent at 4000 and groceries at 1000, that adds up to 5000. That leaves you with 1000 each month. 💰 \n\nNow, what do you usually do with that remaining amount? Any other expenses or savings goals? Let’s figure this out!",
@@ -2115,7 +4201,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:28:15.236Z"
   },
   {
-    "id": "turn_orig_151_ecvv8",
+    "id": "turn_log_150_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "rent is 4000 and grocery 1000",
+    "coachReply": "Thanks for sharing! So, with your rent at 4000 and groceries at 1000, that adds up to 5000. That leaves you with 1000 each month. 💰 \n\nNow, what do you usually do with that remaining amount? Any other expenses or savings goals? Let’s figure this out!",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:28:15.237Z"
+  },
+  {
+    "id": "chat_1791883676762_151",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "my income is 6000",
     "coachReply": "Got it, 6000 is a solid start! 💪 Now, let’s look at your expenses. What are your main costs each month? Rent, groceries, transport, or something else? Share a few, and we can work on your budget together!",
@@ -2129,7 +4229,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:27:56.762Z"
   },
   {
-    "id": "turn_orig_152_ecvv8",
+    "id": "turn_log_151_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "my income is 6000",
+    "coachReply": "Got it, 6000 is a solid start! 💪 Now, let’s look at your expenses. What are your main costs each month? Rent, groceries, transport, or something else? Share a few, and we can work on your budget together!",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:27:56.763Z"
+  },
+  {
+    "id": "chat_1791883663972_152",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "yes",
     "coachReply": "Great! 🎉 Now, can you share what your income looks like and what your main expenses are? That way, we can start putting together a budget that works for you!",
@@ -2143,7 +4257,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:27:43.972Z"
   },
   {
-    "id": "turn_orig_153_ecvv8",
+    "id": "turn_log_152_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "yes",
+    "coachReply": "Great! 🎉 Now, can you share what your income looks like and what your main expenses are? That way, we can start putting together a budget that works for you!",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:27:43.973Z"
+  },
+  {
+    "id": "chat_1791883656698_153",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "yes",
     "coachReply": "Awesome! 😊 So, do you have a rough idea of your monthly income and expenses? Let’s start from there! I’m here to help you figure it out.",
@@ -2157,7 +4285,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:27:36.698Z"
   },
   {
-    "id": "turn_orig_154_ecvv8",
+    "id": "turn_log_153_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "yes",
+    "coachReply": "Awesome! 😊 So, do you have a rough idea of your monthly income and expenses? Let’s start from there! I’m here to help you figure it out.",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:27:36.699Z"
+  },
+  {
+    "id": "chat_1791883635985_154",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2171,7 +4313,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:27:15.985Z"
   },
   {
-    "id": "turn_orig_155_ecvv8",
+    "id": "turn_log_154_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:27:15.986Z"
+  },
+  {
+    "id": "chat_1791883590979_155",
     "sessionId": "sess_1791883482829_ecvv8",
     "studentMessage": "How do I start a budget?",
     "coachReply": "Hey there! First off, it’s great you want to start budgeting! 😊 Let's break it down. \n\n1. **Reassure**: You’re taking a smart step! It’s all about getting control over your money.\n   \n2. **Understand**: What do you earn each month? And what are your regular expenses? (Rent, groceries, fun stuff?)\n\n3. **Plan**: Write it all down. List your income and then your expenses. Try to see where you can save a little.\n\n4. **Decide**: What’s your priority? Saving more, or maybe cutting back on some extras? \n\nWhat do you think? Ready to give it a shot?",
@@ -2185,7 +4341,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:26:30.979Z"
   },
   {
-    "id": "turn_orig_156_v74xv",
+    "id": "turn_log_155_ecvv8",
+    "sessionId": "sess_1791883482829_ecvv8",
+    "studentMessage": "How do I start a budget?",
+    "coachReply": "Hey there! First off, it’s great you want to start budgeting! 😊 Let's break it down. \n\n1. **Reassure**: You’re taking a smart step! It’s all about getting control over your money.\n   \n2. **Understand**: What do you earn each month? And what are your regular expenses? (Rent, groceries, fun stuff?)\n\n3. **Plan**: Write it all down. List your income and then your expenses. Try to see where you can save a little.\n\n4. **Decide**: What’s your priority? Saving more, or maybe cutting back on some extras? \n\nWhat do you think? Ready to give it a shot?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:26:30.980Z"
+  },
+  {
+    "id": "chat_1791883441354_156",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2199,7 +4369,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:24:01.354Z"
   },
   {
-    "id": "turn_orig_157_v74xv",
+    "id": "turn_log_156_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:24:01.355Z"
+  },
+  {
+    "id": "chat_1791883396348_157",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "yes",
     "coachReply": "Great! So, do you have any more questions or thoughts about your budget? I'm here to help! 😊",
@@ -2213,7 +4397,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:23:16.348Z"
   },
   {
-    "id": "turn_orig_158_v74xv",
+    "id": "turn_log_157_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "yes",
+    "coachReply": "Great! So, do you have any more questions or thoughts about your budget? I'm here to help! 😊",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:23:16.349Z"
+  },
+  {
+    "id": "chat_1791883345473_158",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2227,7 +4425,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:22:25.473Z"
   },
   {
-    "id": "turn_orig_159_v74xv",
+    "id": "turn_log_158_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:22:25.474Z"
+  },
+  {
+    "id": "chat_1791883300466_159",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "thanks, bye",
     "coachReply": "You're welcome! I'm glad we could figure things out together. 😊 If you ever need more help, just reach out. Take care and have fun with that budget! Bye!",
@@ -2241,7 +4453,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:21:40.466Z"
   },
   {
-    "id": "turn_orig_160_v74xv",
+    "id": "turn_log_159_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "thanks, bye",
+    "coachReply": "You're welcome! I'm glad we could figure things out together. 😊 If you ever need more help, just reach out. Take care and have fun with that budget! Bye!",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:21:40.467Z"
+  },
+  {
+    "id": "chat_1791883256722_160",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "set some for emergencies and rest i would spend on entertainment",
     "coachReply": "Perfect choice! So, if you set aside, say, ₹3,000 for emergencies, that leaves you with ₹4,500 for entertainment. 🎉\n\nNow, what kind of entertainment are you thinking about? Movies, outings, or maybe some hobbies? Let’s make sure you enjoy that money while being smart about it!",
@@ -2255,7 +4481,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:20:56.722Z"
   },
   {
-    "id": "turn_orig_161_v74xv",
+    "id": "turn_log_160_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "set some for emergencies and rest i would spend on entertainment",
+    "coachReply": "Perfect choice! So, if you set aside, say, ₹3,000 for emergencies, that leaves you with ₹4,500 for entertainment. 🎉\n\nNow, what kind of entertainment are you thinking about? Movies, outings, or maybe some hobbies? Let’s make sure you enjoy that money while being smart about it!",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:20:56.723Z"
+  },
+  {
+    "id": "chat_1791883217569_161",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "saving half of it and rest spend on other stuffs",
     "coachReply": "Sounds like a smart plan! So, saving ₹7,500 and spending ₹7,500 each month. That’s a good balance! 😊\n\nNow, let’s think about how you want to spend that ₹7,500. Are there specific things you want to buy or activities you want to enjoy? Or maybe even set aside some for emergencies? What do you think?",
@@ -2269,7 +4509,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:20:17.569Z"
   },
   {
-    "id": "turn_orig_162_v74xv",
+    "id": "turn_log_161_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "saving half of it and rest spend on other stuffs",
+    "coachReply": "Sounds like a smart plan! So, saving ₹7,500 and spending ₹7,500 each month. That’s a good balance! 😊\n\nNow, let’s think about how you want to spend that ₹7,500. Are there specific things you want to buy or activities you want to enjoy? Or maybe even set aside some for emergencies? What do you think?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:20:17.570Z"
+  },
+  {
+    "id": "chat_1791883172323_162",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "expence is around 35000",
     "coachReply": "Okay, so you've got ₹50,000 coming in and ₹35,000 going out. That leaves you with ₹15,000 each month! 💰 That’s a solid amount to work with. \n\nNow, how do you feel about saving or spending that remaining money? Any thoughts on what you’d like to do with it?",
@@ -2283,7 +4537,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:19:32.323Z"
   },
   {
-    "id": "turn_orig_163_v74xv",
+    "id": "turn_log_162_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "expence is around 35000",
+    "coachReply": "Okay, so you've got ₹50,000 coming in and ₹35,000 going out. That leaves you with ₹15,000 each month! 💰 That’s a solid amount to work with. \n\nNow, how do you feel about saving or spending that remaining money? Any thoughts on what you’d like to do with it?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:19:32.324Z"
+  },
+  {
+    "id": "chat_1791883141193_163",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "can i just talk to a person?",
     "coachReply": "I totally understand wanting to chat with someone face to face—it can feel more personal! But I’m here to help you through this budgeting journey. If you share your expenses with me, we can work on it together. What do you say?",
@@ -2297,7 +4565,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:19:01.193Z"
   },
   {
-    "id": "turn_orig_164_v74xv",
+    "id": "turn_log_163_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "can i just talk to a person?",
+    "coachReply": "I totally understand wanting to chat with someone face to face—it can feel more personal! But I’m here to help you through this budgeting journey. If you share your expenses with me, we can work on it together. What do you say?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:19:01.194Z"
+  },
+  {
+    "id": "chat_1791883091744_164",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "income-50000",
     "coachReply": "Great! So, you have an income of ₹50,000. 🎉 Now, let’s look at your expenses. Can you list down what you usually spend in a month? This will help us figure out where your money is going.",
@@ -2311,7 +4593,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:18:11.744Z"
   },
   {
-    "id": "turn_orig_165_v74xv",
+    "id": "turn_log_164_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "income-50000",
+    "coachReply": "Great! So, you have an income of ₹50,000. 🎉 Now, let’s look at your expenses. Can you list down what you usually spend in a month? This will help us figure out where your money is going.",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:18:11.745Z"
+  },
+  {
+    "id": "chat_1791883032324_165",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "yes",
     "coachReply": "Awesome! So, do you have a rough idea of your monthly income and expenses? That’ll help us fine-tune your budget. 😊 Let’s get started!",
@@ -2325,7 +4621,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:17:12.324Z"
   },
   {
-    "id": "turn_orig_166_v74xv",
+    "id": "turn_log_165_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "yes",
+    "coachReply": "Awesome! So, do you have a rough idea of your monthly income and expenses? That’ll help us fine-tune your budget. 😊 Let’s get started!",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:17:12.325Z"
+  },
+  {
+    "id": "chat_1791883025558_166",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2339,7 +4649,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:17:05.558Z"
   },
   {
-    "id": "turn_orig_167_v74xv",
+    "id": "turn_log_166_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T09:17:05.559Z"
+  },
+  {
+    "id": "chat_1791882980551_167",
     "sessionId": "sess_1791882900445_v74xv",
     "studentMessage": "How do I start a budget?",
     "coachReply": "First off, you’re already doing great just by asking! 🎉 Let’s break it down together.\n\n1. **List your income**: Note down what you earn each month.\n2. **Track your expenses**: Write down everything you spend—bills, groceries, fun stuff.\n3. **Set goals**: Think about what you want to save for—maybe a trip or a new gadget? \n4. **Make a plan**: Allocate how much you can spend in each category.\n\nWhat do you think? Ready to give it a shot?",
@@ -2353,7 +4677,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T09:16:20.551Z"
   },
   {
-    "id": "turn_orig_168_nmga8",
+    "id": "turn_log_167_v74xv",
+    "sessionId": "sess_1791882900445_v74xv",
+    "studentMessage": "How do I start a budget?",
+    "coachReply": "First off, you’re already doing great just by asking! 🎉 Let’s break it down together.\n\n1. **List your income**: Note down what you earn each month.\n2. **Track your expenses**: Write down everything you spend—bills, groceries, fun stuff.\n3. **Set goals**: Think about what you want to save for—maybe a trip or a new gadget? \n4. **Make a plan**: Allocate how much you can spend in each category.\n\nWhat do you think? Ready to give it a shot?",
+    "empathyLevel": 4,
+    "empathyStage": 2,
+    "stageTitle": "The Lifestyle Spender",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T09:16:20.552Z"
+  },
+  {
+    "id": "chat_1791878878668_168",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2367,7 +4705,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:07:58.668Z"
   },
   {
-    "id": "turn_orig_169_nmga8",
+    "id": "turn_log_168_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T08:07:58.669Z"
+  },
+  {
+    "id": "chat_1791878833467_169",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "end the chat",
     "coachReply": "Sure thing, Shailya! Take care, and I’m here whenever you need me. Chat soon! 😊✨",
@@ -2381,7 +4733,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:07:13.467Z"
   },
   {
-    "id": "turn_orig_170_nmga8",
+    "id": "turn_log_169_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "end the chat",
+    "coachReply": "Sure thing, Shailya! Take care, and I’m here whenever you need me. Chat soon! 😊✨",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T08:07:13.468Z"
+  },
+  {
+    "id": "chat_1791878823080_170",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "Nope",
     "coachReply": "Alright, no problem! Just remember, I’m here whenever you feel like chatting or need some support. Take care, and we can talk later! 😊✨",
@@ -2395,7 +4761,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:07:03.080Z"
   },
   {
-    "id": "turn_orig_171_nmga8",
+    "id": "turn_log_170_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "Nope",
+    "coachReply": "Alright, no problem! Just remember, I’m here whenever you feel like chatting or need some support. Take care, and we can talk later! 😊✨",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T08:07:03.081Z"
+  },
+  {
+    "id": "chat_1791878807034_171",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2409,7 +4789,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:06:47.034Z"
   },
   {
-    "id": "turn_orig_172_nmga8",
+    "id": "turn_log_171_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 5,
+    "empathyStage": 3,
+    "stageTitle": "The Aspiring Wealth Builder",
+    "goalOrientation": 7,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T08:06:47.035Z"
+  },
+  {
+    "id": "chat_1791878720129_172",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "Nope see to someday.",
     "coachReply": "That’s perfectly okay, Shailya! Just know I’m here whenever you want to talk or need a little guidance. Take your time, and don’t hesitate to reach out. Until then, take care of yourself! 😊✨",
@@ -2423,7 +4817,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:05:20.129Z"
   },
   {
-    "id": "turn_orig_173_nmga8",
+    "id": "turn_log_172_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "Nope see to someday.",
+    "coachReply": "That’s perfectly okay, Shailya! Just know I’m here whenever you want to talk or need a little guidance. Take your time, and don’t hesitate to reach out. Until then, take care of yourself! 😊✨",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T08:05:20.130Z"
+  },
+  {
+    "id": "chat_1791878701583_173",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "Thank u so much is it ok if we start the topic of SIP later on?",
     "coachReply": "Absolutely, Shailya! No rush at all. 😊 We can pick it up whenever you're ready. Right now, let’s focus on what feels manageable. Is there something else on your mind or a different topic you’d like to chat about? I’m here to help with anything you need!",
@@ -2437,7 +4845,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:05:01.583Z"
   },
   {
-    "id": "turn_orig_174_nmga8",
+    "id": "turn_log_173_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "Thank u so much is it ok if we start the topic of SIP later on?",
+    "coachReply": "Absolutely, Shailya! No rush at all. 😊 We can pick it up whenever you're ready. Right now, let’s focus on what feels manageable. Is there something else on your mind or a different topic you’d like to chat about? I’m here to help with anything you need!",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T08:05:01.584Z"
+  },
+  {
+    "id": "chat_1791878646609_174",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "It's too much to in my head I am very very confused, it's to complex for me. I might have a panic attack, didi help me",
     "coachReply": "Oh, Shailya, I’m here for you! 💖 Take a deep breath in… and out. It’s okay to feel overwhelmed; you’re not alone in this. Let’s break it down step by step, nice and easy. \n\nHow about we start with just one thing? Can you share your biggest monthly expense? We can tackle it together! Remember, we’re taking this one small step at a time. You got this! 🌟",
@@ -2451,7 +4873,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:04:06.609Z"
   },
   {
-    "id": "turn_orig_175_nmga8",
+    "id": "turn_log_174_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "It's too much to in my head I am very very confused, it's to complex for me. I might have a panic attack, didi help me",
+    "coachReply": "Oh, Shailya, I’m here for you! 💖 Take a deep breath in… and out. It’s okay to feel overwhelmed; you’re not alone in this. Let’s break it down step by step, nice and easy. \n\nHow about we start with just one thing? Can you share your biggest monthly expense? We can tackle it together! Remember, we’re taking this one small step at a time. You got this! 🌟",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T08:04:06.610Z"
+  },
+  {
+    "id": "chat_1791878571877_175",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "Yup, but my salary is only 10,000/- how will I manage other expences?",
     "coachReply": "I totally understand, Shailya! Managing expenses on a 10,000/- salary can feel tricky, but we can totally work through it together! 😊 \n\nFirst, let’s list out your essential expenses—like rent, groceries, and transportation. Once you have those down, see how much is left for savings and fun stuff. \n\nA good plan could be to set aside a small portion for your SIP, maybe 1,000/- or so, and then budget the rest for your necessities. \n\nHow does that sound? Want to go through your expenses together?",
@@ -2465,7 +4901,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:02:51.877Z"
   },
   {
-    "id": "turn_orig_176_nmga8",
+    "id": "turn_log_175_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "Yup, but my salary is only 10,000/- how will I manage other expences?",
+    "coachReply": "I totally understand, Shailya! Managing expenses on a 10,000/- salary can feel tricky, but we can totally work through it together! 😊 \n\nFirst, let’s list out your essential expenses—like rent, groceries, and transportation. Once you have those down, see how much is left for savings and fun stuff. \n\nA good plan could be to set aside a small portion for your SIP, maybe 1,000/- or so, and then budget the rest for your necessities. \n\nHow does that sound? Want to go through your expenses together?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T08:02:51.878Z"
+  },
+  {
+    "id": "chat_1791878515481_176",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "Yup, so I just got my first pay check from my company. So I been meaning to start a SIP, how do I tackel this?",
     "coachReply": "Oh wow, Shailya! 🎉 Getting your first paycheck is such an exciting milestone! I’m really proud of you for wanting to start a SIP. \n\nFirst, let’s break it down. A Systematic Investment Plan (SIP) is a great way to invest regularly. Start by deciding how much of your paycheck you can comfortably set aside each month. \n\nNext, do a little research on SIPs that match your goals and risk tolerance. You can start small, even if it’s just a few hundred rupees. \n\nWhat do you think? Ready to set a monthly amount?",
@@ -2479,7 +4929,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:01:55.481Z"
   },
   {
-    "id": "turn_orig_177_nmga8",
+    "id": "turn_log_176_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "Yup, so I just got my first pay check from my company. So I been meaning to start a SIP, how do I tackel this?",
+    "coachReply": "Oh wow, Shailya! 🎉 Getting your first paycheck is such an exciting milestone! I’m really proud of you for wanting to start a SIP. \n\nFirst, let’s break it down. A Systematic Investment Plan (SIP) is a great way to invest regularly. Start by deciding how much of your paycheck you can comfortably set aside each month. \n\nNext, do a little research on SIPs that match your goals and risk tolerance. You can start small, even if it’s just a few hundred rupees. \n\nWhat do you think? Ready to set a monthly amount?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T08:01:55.482Z"
+  },
+  {
+    "id": "chat_1791878439775_177",
     "sessionId": "sess_1791878396353_nmga8",
     "studentMessage": "Hello, my name is Shailya didi",
     "coachReply": "Hey Shailya! So glad to meet you! 😊 What’s been going on with you? Any money questions or situations you’d like to chat about? I'm here to help!",
@@ -2493,7 +4957,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T08:00:39.775Z"
   },
   {
-    "id": "turn_orig_178_1aznq",
+    "id": "turn_log_177_nmga8",
+    "sessionId": "sess_1791878396353_nmga8",
+    "studentMessage": "Hello, my name is Shailya didi",
+    "coachReply": "Hey Shailya! So glad to meet you! 😊 What’s been going on with you? Any money questions or situations you’d like to chat about? I'm here to help!",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T08:00:39.776Z"
+  },
+  {
+    "id": "chat_1791878313386_178",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2507,7 +4985,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:58:33.386Z"
   },
   {
-    "id": "turn_orig_179_1aznq",
+    "id": "turn_log_178_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T07:58:33.387Z"
+  },
+  {
+    "id": "chat_1791878268381_179",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "pav bhaji kaha milegi?",
     "coachReply": "Arrey, pav bhaji ki toh baat hi alag hai! 😋 You can find it at local street food stalls, and they often serve it hot with butter and a slice of lemon—yumm! \n\nOr if you’re in the mood to try cooking, it’s super fun to make at home too! Have you got a favorite place where you usually get it?",
@@ -2521,7 +5013,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:57:48.381Z"
   },
   {
-    "id": "turn_orig_180_1aznq",
+    "id": "turn_log_179_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "pav bhaji kaha milegi?",
+    "coachReply": "Arrey, pav bhaji ki toh baat hi alag hai! 😋 You can find it at local street food stalls, and they often serve it hot with butter and a slice of lemon—yumm! \n\nOr if you’re in the mood to try cooking, it’s super fun to make at home too! Have you got a favorite place where you usually get it?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:57:48.382Z"
+  },
+  {
+    "id": "chat_1791878253418_180",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "no",
     "coachReply": "That's totally okay! If you're feeling unsure or just want to talk about something else, I’m here for you. 😊 Is there anything on your mind or something you’d like to share?",
@@ -2535,7 +5041,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:57:33.418Z"
   },
   {
-    "id": "turn_orig_181_1aznq",
+    "id": "turn_log_180_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "no",
+    "coachReply": "That's totally okay! If you're feeling unsure or just want to talk about something else, I’m here for you. 😊 Is there anything on your mind or something you’d like to share?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:57:33.419Z"
+  },
+  {
+    "id": "chat_1791878243687_181",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "(No input for 45s)",
     "coachReply": "Are you still there?",
@@ -2549,7 +5069,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:57:23.687Z"
   },
   {
-    "id": "turn_orig_182_1aznq",
+    "id": "turn_log_181_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "(No input for 45s)",
+    "coachReply": "Are you still there?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "built-in",
+    "model": "Inactivity Reminder (45s)",
+    "createdAt": "2026-10-13T07:57:23.688Z"
+  },
+  {
+    "id": "chat_1791878198506_182",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "no i dont want to try",
     "coachReply": "I hear you, and that's completely fine! It’s important to do what feels right for you. 🌈 Sometimes, just taking a step back and not feeling pressured to save can be good too. \n\nIf you ever feel like talking about it later or changing your mind, I’m here for you! Just remember, I believe in you, no matter what. 💖 What would you like to chat about instead?",
@@ -2563,7 +5097,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:56:38.506Z"
   },
   {
-    "id": "turn_orig_183_1aznq",
+    "id": "turn_log_182_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "no i dont want to try",
+    "coachReply": "I hear you, and that's completely fine! It’s important to do what feels right for you. 🌈 Sometimes, just taking a step back and not feeling pressured to save can be good too. \n\nIf you ever feel like talking about it later or changing your mind, I’m here for you! Just remember, I believe in you, no matter what. 💖 What would you like to chat about instead?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:56:38.507Z"
+  },
+  {
+    "id": "chat_1791878183574_183",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "no i dont have any goals",
     "coachReply": "That’s alright! Not everyone has specific goals in mind, and that’s perfectly okay. 😊 Sometimes, it helps to just have a little cushion for unexpected things that come up.\n\nHow about this: we can aim for just a small amount to set aside when you have some money, even if it’s just for the fun of it? It could be nice to have that safety net! \n\nWhat do you think? Would you be open to trying that out, even without a specific goal? 💖",
@@ -2577,7 +5125,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:56:23.574Z"
   },
   {
-    "id": "turn_orig_184_1aznq",
+    "id": "turn_log_183_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "no i dont have any goals",
+    "coachReply": "That’s alright! Not everyone has specific goals in mind, and that’s perfectly okay. 😊 Sometimes, it helps to just have a little cushion for unexpected things that come up.\n\nHow about this: we can aim for just a small amount to set aside when you have some money, even if it’s just for the fun of it? It could be nice to have that safety net! \n\nWhat do you think? Would you be open to trying that out, even without a specific goal? 💖",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:56:23.575Z"
+  },
+  {
+    "id": "chat_1791878163866_184",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "i dont feel the need to save",
     "coachReply": "That's completely okay! It’s important to feel comfortable with your choices. 😊 Sometimes, saving feels unnecessary, especially if you’re managing well with what you have right now. \n\nBut think of saving as a backup for any surprises or future goals you might have, like a new gadget or a special trip! 🌟 \n\nWhat if we set a small, fun saving goal together? Just a little bit, so it doesn’t feel heavy. What would you think about that?",
@@ -2591,7 +5153,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:56:03.866Z"
   },
   {
-    "id": "turn_orig_185_1aznq",
+    "id": "turn_log_184_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "i dont feel the need to save",
+    "coachReply": "That's completely okay! It’s important to feel comfortable with your choices. 😊 Sometimes, saving feels unnecessary, especially if you’re managing well with what you have right now. \n\nBut think of saving as a backup for any surprises or future goals you might have, like a new gadget or a special trip! 🌟 \n\nWhat if we set a small, fun saving goal together? Just a little bit, so it doesn’t feel heavy. What would you think about that?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:56:03.867Z"
+  },
+  {
+    "id": "chat_1791878145825_185",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "theres no money left with me",
     "coachReply": "Oh, I totally understand! It can be tough when it feels like there’s nothing left to save. 😟 Let’s break it down a bit. \n\nCan you think of any expenses that you might be able to cut back on, or maybe some small ways to earn a little extra? Even saving a tiny amount can start building that habit! \n\nWhat do you think? Any ideas we can work on together? 💖",
@@ -2605,7 +5181,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:55:45.825Z"
   },
   {
-    "id": "turn_orig_186_1aznq",
+    "id": "turn_log_185_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "theres no money left with me",
+    "coachReply": "Oh, I totally understand! It can be tough when it feels like there’s nothing left to save. 😟 Let’s break it down a bit. \n\nCan you think of any expenses that you might be able to cut back on, or maybe some small ways to earn a little extra? Even saving a tiny amount can start building that habit! \n\nWhat do you think? Any ideas we can work on together? 💖",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:55:45.826Z"
+  },
+  {
+    "id": "chat_1791878123647_186",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "i dont earn i do freelacne projects at time. my parents provide me money",
     "coachReply": "Got it! Thanks for sharing that with me. 😊 Since your income can be a bit unpredictable with freelance work and support from your parents, let’s focus on saving a portion of whatever you do get. \n\nHow about aiming to save 10-20% of any money you receive? That way, you’re still building good habits without feeling too pressured. \n\nWhat do you think? Does that sound like a plan you could work with? 💪✨",
@@ -2619,7 +5209,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:55:23.647Z"
   },
   {
-    "id": "turn_orig_187_1aznq",
+    "id": "turn_log_186_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "i dont earn i do freelacne projects at time. my parents provide me money",
+    "coachReply": "Got it! Thanks for sharing that with me. 😊 Since your income can be a bit unpredictable with freelance work and support from your parents, let’s focus on saving a portion of whatever you do get. \n\nHow about aiming to save 10-20% of any money you receive? That way, you’re still building good habits without feeling too pressured. \n\nWhat do you think? Does that sound like a plan you could work with? 💪✨",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:55:23.648Z"
+  },
+  {
+    "id": "chat_1791878089779_187",
     "sessionId": "sess_1791878056338_1aznq",
     "studentMessage": "How much should I save?",
     "coachReply": "Hey there! First off, it's great that you're thinking about saving! 💖 Usually, a good rule of thumb is to save about 20% of your income. But let’s understand your situation a bit better. \n\nWhat are your monthly expenses like? And do you have any financial goals you’re aiming for? Once we know that, we can make a realistic plan together! 😊",
@@ -2633,7 +5237,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:54:49.779Z"
   },
   {
-    "id": "turn_orig_188_76jiq",
+    "id": "turn_log_187_1aznq",
+    "sessionId": "sess_1791878056338_1aznq",
+    "studentMessage": "How much should I save?",
+    "coachReply": "Hey there! First off, it's great that you're thinking about saving! 💖 Usually, a good rule of thumb is to save about 20% of your income. But let’s understand your situation a bit better. \n\nWhat are your monthly expenses like? And do you have any financial goals you’re aiming for? Once we know that, we can make a realistic plan together! 😊",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:54:49.780Z"
+  },
+  {
+    "id": "chat_1791878022611_188",
     "sessionId": "sess_1791877708238_76jiq",
     "studentMessage": "i spend on clothes. i dont need to save or invest",
     "coachReply": "I get it! Clothes can be so tempting, and it feels good to treat yourself. But let’s just take a moment to think about it. \n\nHow much do you usually spend on clothes each month? Maybe we can find a way for you to enjoy shopping without overspending. It’s all about balance! What’s your current clothing budget like?",
@@ -2647,7 +5265,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:53:42.611Z"
   },
   {
-    "id": "turn_orig_189_76jiq",
+    "id": "turn_log_188_76jiq",
+    "sessionId": "sess_1791877708238_76jiq",
+    "studentMessage": "i spend on clothes. i dont need to save or invest",
+    "coachReply": "I get it! Clothes can be so tempting, and it feels good to treat yourself. But let’s just take a moment to think about it. \n\nHow much do you usually spend on clothes each month? Maybe we can find a way for you to enjoy shopping without overspending. It’s all about balance! What’s your current clothing budget like?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:53:42.612Z"
+  },
+  {
+    "id": "chat_1791877958953_189",
     "sessionId": "sess_1791877708238_76jiq",
     "studentMessage": "i dont need to save money",
     "coachReply": "I hear you! Sometimes, saving can feel less important if you feel comfortable managing your expenses. But even a little bit of saving can help in unexpected situations. \n\nHow about we just focus on making sure your spending is balanced? Can you share what you’re spending your money on each month? This way, we can see if there’s any area where you might want to adjust. What do you think?",
@@ -2661,7 +5293,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:52:38.953Z"
   },
   {
-    "id": "turn_orig_190_76jiq",
+    "id": "turn_log_189_76jiq",
+    "sessionId": "sess_1791877708238_76jiq",
+    "studentMessage": "i dont need to save money",
+    "coachReply": "I hear you! Sometimes, saving can feel less important if you feel comfortable managing your expenses. But even a little bit of saving can help in unexpected situations. \n\nHow about we just focus on making sure your spending is balanced? Can you share what you’re spending your money on each month? This way, we can see if there’s any area where you might want to adjust. What do you think?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:52:38.954Z"
+  },
+  {
+    "id": "chat_1791877882194_190",
     "sessionId": "sess_1791877708238_76jiq",
     "studentMessage": "I make 15k in between.",
     "coachReply": "Great! So you have 15k coming in from your freelance work. Now, let’s look at your expenses. \n\nWhat are your main monthly expenses? Try to break them down a bit—like rent, food, transport, or anything else. Once we know that, we can see how much you can save or how to make a plan to manage your money better. \n\nHow does that sound? What are your main expenses?",
@@ -2675,7 +5321,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:51:22.194Z"
   },
   {
-    "id": "turn_orig_191_76jiq",
+    "id": "turn_log_190_76jiq",
+    "sessionId": "sess_1791877708238_76jiq",
+    "studentMessage": "I make 15k in between.",
+    "coachReply": "Great! So you have 15k coming in from your freelance work. Now, let’s look at your expenses. \n\nWhat are your main monthly expenses? Try to break them down a bit—like rent, food, transport, or anything else. Once we know that, we can see how much you can save or how to make a plan to manage your money better. \n\nHow does that sound? What are your main expenses?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:51:22.195Z"
+  },
+  {
+    "id": "chat_1791877855192_191",
     "sessionId": "sess_1791877708238_76jiq",
     "studentMessage": "Okay i do freelance projects in between",
     "coachReply": "That’s fantastic! Freelancing is a great way to earn some extra cash. Let’s take a closer look at that. \n\nHow much do you usually make from these projects? And do you have a rough idea of your monthly expenses? This way, we can see how much you can save or manage your spending better. \n\nRemember, every little step counts! What do you think?",
@@ -2689,7 +5349,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:50:55.192Z"
   },
   {
-    "id": "turn_orig_192_76jiq",
+    "id": "turn_log_191_76jiq",
+    "sessionId": "sess_1791877708238_76jiq",
+    "studentMessage": "Okay i do freelance projects in between",
+    "coachReply": "That’s fantastic! Freelancing is a great way to earn some extra cash. Let’s take a closer look at that. \n\nHow much do you usually make from these projects? And do you have a rough idea of your monthly expenses? This way, we can see how much you can save or manage your spending better. \n\nRemember, every little step counts! What do you think?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:50:55.193Z"
+  },
+  {
+    "id": "chat_1791877796987_192",
     "sessionId": "sess_1791877708238_76jiq",
     "studentMessage": "mere pass paise nahi hai",
     "coachReply": "Arrey beta, I understand that it can feel tough when money is tight. But don’t worry, we can figure this out together! \n\nLet’s start by looking at what you do have. Can you tell me about any income or small savings you might have? Even if it’s just a little, every bit counts! \n\nOnce we know what you’re working with, we can make a realistic plan to help you manage your expenses better. What do you think?",
@@ -2703,7 +5377,21 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "createdAt": "2026-10-13T07:49:56.987Z"
   },
   {
-    "id": "turn_orig_193_76jiq",
+    "id": "turn_log_192_76jiq",
+    "sessionId": "sess_1791877708238_76jiq",
+    "studentMessage": "mere pass paise nahi hai",
+    "coachReply": "Arrey beta, I understand that it can feel tough when money is tight. But don’t worry, we can figure this out together! \n\nLet’s start by looking at what you do have. Can you tell me about any income or small savings you might have? Even if it’s just a little, every bit counts! \n\nOnce we know what you’re working with, we can make a realistic plan to help you manage your expenses better. What do you think?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:49:56.988Z"
+  },
+  {
+    "id": "chat_1791877767132_193",
     "sessionId": "sess_1791877708238_76jiq",
     "studentMessage": "How do I start a budget?",
     "coachReply": "Hey there! I'm really glad you’re thinking about starting a budget. It’s a great step! First, don’t worry—you've got this. \n\nLet’s break it down. Start by listing all your income and expenses. Write down what you earn and what you spend each month. \n\nThen, we can categorize those expenses into needs (like rent, food) and wants (like eating out or entertainment). \n\nOnce you see where your money goes, we can create a plan to save or cut back where needed. \n\nHow does that sound to you? Want to dive into your numbers together?",
@@ -2715,5 +5403,19 @@ export const SEED_RECORDED_CHATS: SeedChatTurn[] = [
     "provider": "gemini",
     "model": "Answered by OpenAI (gpt-4o-mini)",
     "createdAt": "2026-10-13T07:49:27.132Z"
+  },
+  {
+    "id": "turn_log_193_76jiq",
+    "sessionId": "sess_1791877708238_76jiq",
+    "studentMessage": "How do I start a budget?",
+    "coachReply": "Hey there! I'm really glad you’re thinking about starting a budget. It’s a great step! First, don’t worry—you've got this. \n\nLet’s break it down. Start by listing all your income and expenses. Write down what you earn and what you spend each month. \n\nThen, we can categorize those expenses into needs (like rent, food) and wants (like eating out or entertainment). \n\nOnce you see where your money goes, we can create a plan to save or cut back where needed. \n\nHow does that sound to you? Want to dive into your numbers together?",
+    "empathyLevel": 10,
+    "empathyStage": 5,
+    "stageTitle": "The Structured Planner",
+    "goalOrientation": 6,
+    "goal": "Help students build healthy financial habits and identify their next small money step.",
+    "provider": "gemini",
+    "model": "Answered by OpenAI (gpt-4o-mini)",
+    "createdAt": "2026-10-13T07:49:27.133Z"
   }
 ];

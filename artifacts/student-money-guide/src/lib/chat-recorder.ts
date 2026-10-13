@@ -27,7 +27,7 @@ export interface RecordedChatSession {
 }
 
 const STORAGE_KEY = "pennywise_recorded_chats";
-const SEEDED_KEY = "pennywise_chats_seeded_v_original_193";
+const SEEDED_KEY = "pennywise_chats_seeded_v_original_386";
 const ACTIVE_SESSION_KEY = "pennywise_active_session_id";
 const ACTIVE_MESSAGES_KEY = "pennywise_current_chat_session";
 
@@ -164,9 +164,9 @@ export function getRecordedChatTurns(): RecordedChatTurn[] {
       return [];
     }
 
-    if (seedVersion === "v_original_193" && raw) {
+    if (seedVersion === "v_original_386" && raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
+      if (Array.isArray(parsed) && parsed.length >= SEED_RECORDED_CHATS.length) {
         const clean = parsed.filter((t) => !isSyntheticTurn(t));
         if (clean.length !== parsed.length) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
@@ -175,7 +175,7 @@ export function getRecordedChatTurns(): RecordedChatTurn[] {
       }
     }
 
-    // Reset strictly to the authentic original 193 turns from CSV:
+    // Reset strictly to the authentic original 386 records:
     let extraUserTurns: RecordedChatTurn[] = [];
     if (raw) {
       try {
@@ -183,7 +183,7 @@ export function getRecordedChatTurns(): RecordedChatTurn[] {
         if (Array.isArray(parsed)) {
           const seedIds = new Set(SEED_RECORDED_CHATS.map((s) => s.id));
           extraUserTurns = parsed.filter(
-            (t) => !isSyntheticTurn(t) && !seedIds.has(t.id) && String(t.id).startsWith("chat_")
+            (t) => !isSyntheticTurn(t) && !seedIds.has(t.id) && String(t.id).startsWith("chat_turn_user_")
           );
         }
       } catch {}
@@ -192,7 +192,7 @@ export function getRecordedChatTurns(): RecordedChatTurn[] {
     const cleanList = [...extraUserTurns, ...SEED_RECORDED_CHATS.filter((t) => !isSyntheticTurn(t))];
     cleanList.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanList));
-    localStorage.setItem(SEEDED_KEY, "v_original_193");
+    localStorage.setItem(SEEDED_KEY, "v_original_386");
     return cleanList;
   } catch {}
   return [...SEED_RECORDED_CHATS.filter((t) => !isSyntheticTurn(t))];
