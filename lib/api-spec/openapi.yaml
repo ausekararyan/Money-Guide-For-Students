@@ -71,6 +71,31 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /coach/record:
+    post:
+      operationId: recordChatTurn
+      tags: [money-coach]
+      summary: Record a completed conversation turn with Penny
+      description: Persists student questions, Penny replies, active empathy level, and provider metadata.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecordChatInput"
+      responses:
+        "200":
+          description: Chat turn successfully recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordChatResponse"
+        "400":
+          description: Invalid chat turn payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /admin/login:
     post:
       operationId: loginAdmin
@@ -180,6 +205,39 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /admin/chats:
+    get:
+      operationId: getRecordedChats
+      tags: [admin]
+      summary: Retrieve all recorded chats with Penny
+      description: Returns conversation transcripts with student queries, responses, and empathy levels.
+      responses:
+        "200":
+          description: List of recorded chats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatRecordListResponse"
+        "401":
+          description: Admin sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: clearRecordedChats
+      tags: [admin]
+      summary: Clear all recorded chat transcripts
+      description: Deletes all recorded conversation logs.
+      responses:
+        "204":
+          description: Recorded chats cleared
+        "401":
+          description: Admin sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -277,4 +335,91 @@ components:
               type: string
               format: date-time
           required: [updatedAt]
+    ChatRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        sessionId:
+          type: string
+        studentMessage:
+          type: string
+        coachReply:
+          type: string
+        empathyLevel:
+          type: integer
+          minimum: 0
+          maximum: 10
+        empathyStage:
+          type: integer
+          minimum: 1
+          maximum: 5
+        stageTitle:
+          type: string
+        goalOrientation:
+          type: integer
+          minimum: 0
+          maximum: 10
+        goal:
+          type: string
+        provider:
+          type: string
+        model:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, sessionId, studentMessage, coachReply, empathyLevel, empathyStage, provider, createdAt]
+    ChatRecordListResponse:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatRecord"
+      required: [records]
+    RecordChatInput:
+      type: object
+      properties:
+        sessionId:
+          type: string
+          minLength: 1
+        studentMessage:
+          type: string
+          minLength: 1
+          maxLength: 1500
+        coachReply:
+          type: string
+          minLength: 1
+          maxLength: 2500
+        empathyLevel:
+          type: integer
+          minimum: 0
+          maximum: 10
+        empathyStage:
+          type: integer
+          minimum: 1
+          maximum: 5
+        stageTitle:
+          type: string
+        goalOrientation:
+          type: integer
+          minimum: 0
+          maximum: 10
+        goal:
+          type: string
+        provider:
+          type: string
+        model:
+          type: string
+      required: [sessionId, studentMessage, coachReply, empathyLevel, empathyStage, provider]
+    RecordChatResponse:
+      type: object
+      properties:
+        recorded:
+          type: boolean
+        id:
+          type: string
+      required: [recorded]
+
 

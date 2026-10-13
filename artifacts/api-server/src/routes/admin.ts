@@ -1,5 +1,6 @@
 import {
   GetAgentBehaviorSettingsResponse,
+  GetRecordedChatsResponse,
   LoginAdminBody,
   LoginAdminResponse,
   UpdateAgentBehaviorSettingsBody,
@@ -18,6 +19,10 @@ import {
   getAgentBehaviorSettings,
   saveAgentBehaviorSettings,
 } from "../lib/agent-settings";
+import {
+  clearRecordedChatLogs,
+  getRecordedChatLogs,
+} from "../lib/chat-logger";
 
 const router: IRouter = Router();
 const loginWindowMs = 5 * 60 * 1000;
@@ -129,6 +134,30 @@ router.put("/admin/settings", async (req, res): Promise<void> => {
   } catch (error) {
     req.log.error({ err: error }, "Could not save agent behavior settings");
     res.status(503).json({ error: "Penny’s settings could not be saved. Please try again." });
+  }
+});
+
+router.get("/admin/chats", async (req, res): Promise<void> => {
+  if (!requireAdmin(req, res)) return;
+
+  try {
+    const records = await getRecordedChatLogs();
+    res.json(GetRecordedChatsResponse.parse({ records }));
+  } catch (error) {
+    req.log.error({ err: error }, "Could not retrieve recorded chats");
+    res.status(500).json({ error: "Could not retrieve recorded chats." });
+  }
+});
+
+router.delete("/admin/chats", async (req, res): Promise<void> => {
+  if (!requireAdmin(req, res)) return;
+
+  try {
+    await clearRecordedChatLogs();
+    res.status(204).end();
+  } catch (error) {
+    req.log.error({ err: error }, "Could not clear recorded chats");
+    res.status(500).json({ error: "Could not clear recorded chats." });
   }
 });
 

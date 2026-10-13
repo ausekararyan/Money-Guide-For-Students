@@ -75,7 +75,9 @@ export interface AgentBehaviorSettingsInput {
      */
   empathy: number;
   /**
-     * 5 stage examples of empathy for conversational context
+     * @minItems 5
+     * @maxItems 5
+     * @items.maxLength 500
      */
   empathyStages?: string[];
   /**
@@ -83,13 +85,81 @@ export interface AgentBehaviorSettingsInput {
      * @maximum 10
      */
   goalOrientation: number;
-  /**
-     * @maxLength 500
-     */
+  /** @maxLength 500 */
   goal: string;
 }
 
 export type AgentBehaviorSettings = AgentBehaviorSettingsInput & {
   updatedAt: string;
 };
+
+export interface ChatRecord {
+  id: string;
+  sessionId: string;
+  studentMessage: string;
+  coachReply: string;
+  /**
+     * @minimum 0
+     * @maximum 10
+     */
+  empathyLevel: number;
+  /**
+     * @minimum 1
+     * @maximum 5
+     */
+  empathyStage: number;
+  stageTitle?: string;
+  /**
+     * @minimum 0
+     * @maximum 10
+     */
+  goalOrientation?: number;
+  goal?: string;
+  provider: string;
+  model?: string;
+  createdAt: string;
+}
+
+export interface ChatRecordListResponse {
+  records: ChatRecord[];
+}
+
+export interface RecordChatInput {
+  /** @minLength 1 */
+  sessionId: string;
+  /**
+     * @minLength 1
+     * @maxLength 1500
+     */
+  studentMessage: string;
+  /**
+     * @minLength 1
+     * @maxLength 2500
+     */
+  coachReply: string;
+  /**
+     * @minimum 0
+     * @maximum 10
+     */
+  empathyLevel: number;
+  /**
+     * @minimum 1
+     * @maximum 5
+     */
+  empathyStage: number;
+  stageTitle?: string;
+  /**
+     * @minimum 0
+     * @maximum 10
+     */
+  goalOrientation?: number;
+  goal?: string;
+  provider: string;
+  model?: string;
+}
+
+export interface RecordChatResponse {
+  recorded: boolean;
+  id?: string;
+}
 

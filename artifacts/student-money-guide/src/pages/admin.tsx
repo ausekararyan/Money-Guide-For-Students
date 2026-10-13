@@ -1,13 +1,42 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, CheckCircle2, LockKeyhole, LogOut, RotateCcw, Save, ShieldCheck, SlidersHorizontal, Sparkles, XCircle } from "lucide-react";
+import { useEffect, useState, useMemo, type FormEvent } from "react";
+import {
+  ArrowLeft,
+  Bot,
+  Check,
+  CheckCircle2,
+  Copy,
+  Download,
+  LockKeyhole,
+  LogOut,
+  MessageSquare,
+  RotateCcw,
+  Save,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Trash2,
+  User,
+  XCircle,
+} from "lucide-react";
 import "./admin.css";
 import {
   getAgentBehaviorSettings,
   loginAdmin,
   logoutAdmin,
   updateAgentBehaviorSettings,
+  getRecordedChats,
+  clearRecordedChats,
 } from "@workspace/api-client-react";
 import { testApiKeyConnection } from "../lib/coach-agent";
+import {
+  getRecordedChatSessions,
+  clearAllRecordedChats,
+  exportChatsAsJSON,
+  exportChatsAsCSV,
+  type RecordedChatSession,
+  type RecordedChatTurn,
+} from "../lib/chat-recorder";
 
 type Settings = Awaited<ReturnType<typeof getAgentBehaviorSettings>> & {
   apiKey?: string;
@@ -65,6 +94,21 @@ function normalizeEmpathyStages(raw: unknown): string[] {
   return defaultEmpathyStages;
 }
 
+function formatChatTime(isoString: string): string {
+  try {
+    const d = new Date(isoString);
+    if (isNaN(d.getTime())) return isoString;
+    return d.toLocaleString(undefined, {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+  } catch {
+    return isoString;
+  }
+}
+
 const defaultSettings: Settings = {
   persona: "A supportive student money educator who explains concepts clearly and meets students where they are.",
   tone: "Warm, plain-spoken, and non-judgmental.",
@@ -79,6 +123,7 @@ const defaultSettings: Settings = {
 
 export default function AdminPage() {
   const [pageState, setPageState] = useState<PageState>("checking");
+  const [activeTab, setActiveTab] = useState<"settings" | "chats">("settings");
   const [settings, setSettings] = useState<Settings | null>(null);
   const [password, setPassword] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
@@ -88,9 +133,68 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
+  // Recorded chats state
+  const [sessions, setSessions] = useState<RecordedChatSession[]>([]);
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterStage, setFilterStage] = useState<number | "all">("all");
+  const [filterProvider, setFilterProvider] = useState<string>("all");
+  const [copiedSessionId, setCopiedSessionId] = useState<string | null>(null);
+  const [clearing, setClearing] = useState(false);
+
+  const loadSessions = async () => {
+    let localSessions = getRecordedChatSessions();
+    try {
+      const serverRes = await getRecordedChats();
+      if (serverRes?.records && serverRes.records.length > 0) {
+        const existingTurnIds = new Set(localSessions.flatMap((s) => s.turns.map((t) => t.id)));
+        const missingTurns = serverRes.records.filter((c) => !existingTurnIds.has(c.id));
+        if (missingTurns.length > 0) {
+          const allTurns = [...localSessions.flatMap((s) => s.turns), ...missingTurns];
+          const sessionMap = new Map<string, RecordedChatTurn[]>();
+          for (const turn of allTurns) {
+            const list = sessionMap.get(turn.sessionId) || [];
+            list.push(turn as RecordedChatTurn);
+            sessionMap.set(turn.sessionId, list);
+          }
+          const mergedSessions: RecordedChatSession[] = [];
+          for (const [sessId, sessTurns] of sessionMap.entries()) {
+            sessTurns.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+            mergedSessions.push({
+              sessionId: sessId,
+              startedAt: sessTurns[0].createdAt,
+              lastMessageAt: sessTurns[sessTurns.length - 1].createdAt,
+              turns: sessTurns,
+              primaryEmpathyStage: sessTurns[sessTurns.length - 1].empathyStage,
+              provider: sessTurns[sessTurns.length - 1].provider,
+              firstQuestion: sessTurns[0].studentMessage,
+            });
+          }
+          mergedSessions.sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime());
+          localSessions = mergedSessions;
+        }
+      }
+    } catch {
+      // Offline / standalone client mode
+    }
+
+    setSessions(localSessions);
+    setSelectedSessionId((prev) => {
+      if (prev && localSessions.some((s) => s.sessionId === prev)) return prev;
+      return localSessions[0]?.sessionId ?? null;
+    });
+  };
+
   useEffect(() => {
     document.title = "Pennywise · Agent admin";
     let active = true;
+
+    loadSessions();
+
+    const handleRecordedTurn = () => {
+      loadSessions();
+    };
+    window.addEventListener("pennywise:chat-recorded", handleRecordedTurn);
 
     getAgentBehaviorSettings()
       .then((current) => {
@@ -159,6 +263,7 @@ export default function AdminPage() {
 
     return () => {
       active = false;
+      window.removeEventListener("pennywise:chat-recorded", handleRecordedTurn);
     };
   }, []);
 
@@ -178,6 +283,7 @@ export default function AdminPage() {
       });
       setPassword("");
       setPageState("ready");
+      loadSessions();
     } catch (reason) {
       setError(
         statusCode(reason) === 401
@@ -279,6 +385,97 @@ export default function AdminPage() {
     }
   }
 
+  function downloadFile(content: string, filename: string, type: string) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  function handleExportJSON() {
+    const json = exportChatsAsJSON();
+    const dateStr = new Date().toISOString().slice(0, 10);
+    downloadFile(json, `pennywise-chat-transcripts-${dateStr}.json`, "application/json");
+  }
+
+  function handleExportCSV() {
+    const csv = exportChatsAsCSV();
+    const dateStr = new Date().toISOString().slice(0, 10);
+    downloadFile(csv, `pennywise-chat-transcripts-${dateStr}.csv`, "text/csv;charset=utf-8;");
+  }
+
+  async function handleClearChats() {
+    if (!window.confirm("Are you sure you want to permanently clear all recorded chat transcripts? This action cannot be undone.")) {
+      return;
+    }
+    setClearing(true);
+    try {
+      clearAllRecordedChats();
+      try {
+        await clearRecordedChats();
+      } catch {}
+      setSessions([]);
+      setSelectedSessionId(null);
+      setNotice("All recorded chat logs have been cleared.");
+    } catch {
+      setError("Failed to clear chat logs. Please try again.");
+    } finally {
+      setClearing(false);
+    }
+  }
+
+  function handleCopyTranscript(session: RecordedChatSession) {
+    const text = session.turns
+      .map(
+        (t, idx) =>
+          `[Turn ${idx + 1}] ${new Date(t.createdAt).toLocaleString()}\nStudent: ${t.studentMessage}\nPenny (Stage ${t.empathyStage} · Level ${t.empathyLevel} · ${t.provider}): ${t.coachReply}\n`
+      )
+      .join("\n---\n\n");
+    navigator.clipboard.writeText(text);
+    setCopiedSessionId(session.sessionId);
+    setTimeout(() => setCopiedSessionId(null), 2200);
+  }
+
+  const filteredSessions = useMemo(() => {
+    return sessions.filter((session) => {
+      if (filterStage !== "all" && session.primaryEmpathyStage !== filterStage) {
+        return false;
+      }
+      if (filterProvider !== "all" && session.provider !== filterProvider) {
+        return false;
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        const matchesQuery =
+          session.firstQuestion.toLowerCase().includes(q) ||
+          session.turns.some(
+            (t) =>
+              t.studentMessage.toLowerCase().includes(q) ||
+              t.coachReply.toLowerCase().includes(q) ||
+              (t.goal && t.goal.toLowerCase().includes(q))
+          );
+        if (!matchesQuery) return false;
+      }
+      return true;
+    });
+  }, [sessions, filterStage, filterProvider, searchQuery]);
+
+  const activeSelectedSession = useMemo(() => {
+    if (!selectedSessionId) {
+      return filteredSessions[0] ?? null;
+    }
+    return filteredSessions.find((s) => s.sessionId === selectedSessionId) ?? filteredSessions[0] ?? null;
+  }, [filteredSessions, selectedSessionId]);
+
+  const totalTurnsCount = useMemo(() => {
+    return sessions.reduce((acc, s) => acc + s.turns.length, 0);
+  }, [sessions]);
+
   return (
     <main className="admin-page">
       <header className="admin-topbar">
@@ -292,7 +489,7 @@ export default function AdminPage() {
         </a>
       </header>
 
-      <div className="admin-content">
+      <div className={`admin-content ${activeTab === "chats" ? "admin-content-wide" : ""}`}>
         {pageState === "checking" && (
           <section className="admin-state-card" aria-live="polite">
             <span className="admin-loader" aria-hidden="true" />
@@ -316,7 +513,7 @@ export default function AdminPage() {
             <div className="admin-state-icon"><LockKeyhole size={22} /></div>
             <p className="admin-eyebrow">PRIVATE WORKSPACE</p>
             <h1>Sign in to Pennywise</h1>
-            <p className="admin-intro">Enter the shared admin password to adjust Penny’s behavior.</p>
+            <p className="admin-intro">Enter the shared admin password to adjust Penny’s behavior and view transcripts.</p>
             <form className="admin-login-form" onSubmit={handleLogin}>
               <label htmlFor="admin-password">Admin password</label>
               <input
@@ -339,10 +536,12 @@ export default function AdminPage() {
           <>
             <div className="admin-heading-row">
               <div>
-                <p className="admin-eyebrow">AGENT SETTINGS</p>
-                <h1>Shape Penny’s voice.</h1>
+                <p className="admin-eyebrow">ADMIN DASHBOARD</p>
+                <h1>{activeTab === "settings" ? "Shape Penny’s voice." : "Recorded student chats."}</h1>
                 <p className="admin-intro">
-                  Choose how Penny speaks and how strongly it guides students toward a next step.
+                  {activeTab === "settings"
+                    ? "Choose how Penny speaks and how strongly it guides students toward a next step."
+                    : "Review transcripts of student questions, Penny’s answers, empathy stages, and guidance history."}
                 </p>
               </div>
               <button className="admin-logout-button" onClick={handleLogout} type="button">
@@ -351,218 +550,213 @@ export default function AdminPage() {
               </button>
             </div>
 
-            <form className="admin-settings-form" onSubmit={handleSave}>
-              <section className="admin-section">
-                <div className="admin-section-heading">
-                  <span className="admin-section-icon"><ShieldCheck size={19} /></span>
-                  <div>
-                    <h2>Persona</h2>
-                    <p>Who Penny is when helping a student with money questions.</p>
-                  </div>
-                </div>
-                <label htmlFor="agent-persona">Describe Penny’s role</label>
-                <textarea
-                  id="agent-persona"
-                  maxLength={500}
-                  onChange={(event) => setSettings({ ...settings, persona: event.target.value })}
-                  required
-                  rows={3}
-                  value={settings.persona ?? ""}
-                />
-                <span className="admin-character-count">{(settings.persona ?? "").length}/500</span>
-              </section>
+            {/* Admin Tabs */}
+            <nav className="admin-tabs-nav" aria-label="Admin Navigation Tabs">
+              <button
+                type="button"
+                className={`admin-tab-button ${activeTab === "settings" ? "admin-tab-button-active" : ""}`}
+                onClick={() => setActiveTab("settings")}
+              >
+                <SlidersHorizontal size={16} />
+                <span>Agent settings</span>
+              </button>
+              <button
+                type="button"
+                className={`admin-tab-button ${activeTab === "chats" ? "admin-tab-button-active" : ""}`}
+                onClick={() => {
+                  setActiveTab("chats");
+                  loadSessions();
+                }}
+              >
+                <MessageSquare size={16} />
+                <span>Recorded chats</span>
+                <span className="admin-tab-badge">{totalTurnsCount}</span>
+              </button>
+            </nav>
 
-              <section className="admin-section">
-                <div className="admin-section-heading">
-                  <span className="admin-section-icon"><SlidersHorizontal size={19} /></span>
-                  <div>
-                    <h2>Tone</h2>
-                    <p>Set the language and overall feel of Penny’s replies.</p>
-                  </div>
-                </div>
-                <label htmlFor="agent-tone">Describe the tone</label>
-                <textarea
-                  id="agent-tone"
-                  maxLength={300}
-                  onChange={(event) => setSettings({ ...settings, tone: event.target.value })}
-                  required
-                  rows={2}
-                  value={settings.tone ?? ""}
-                />
-                <span className="admin-character-count">{(settings.tone ?? "").length}/300</span>
-              </section>
-
-              <section className="admin-section admin-scale-section">
-                <div className="admin-section-heading">
-                  <span className="admin-section-icon"><span className="admin-scale-glyph">0–10</span></span>
-                  <div>
-                    <h2>Empathy scale</h2>
-                    <p>Set how much emotional acknowledgment and support Penny uses.</p>
-                  </div>
-                </div>
-                <div className="admin-slider-value">
-                  <label htmlFor="agent-empathy">Empathy</label>
-                  <output htmlFor="agent-empathy">{settings.empathy}<span>/10</span></output>
-                </div>
-                <input
-                  className="admin-range"
-                  id="agent-empathy"
-                  max={10}
-                  min={0}
-                  onChange={(event) => setSettings({ ...settings, empathy: Number(event.target.value) })}
-                  type="range"
-                  value={settings.empathy}
-                />
-                <div className="admin-range-ends"><span>Brief and neutral</span><span>Warm and validating</span></div>
-
-                <div className="admin-empathy-stages-container">
-                  <div className="admin-empathy-stages-header">
+            {activeTab === "settings" && (
+              <form className="admin-settings-form" onSubmit={handleSave}>
+                <section className="admin-section">
+                  <div className="admin-section-heading">
+                    <span className="admin-section-icon"><ShieldCheck size={19} /></span>
                     <div>
-                      <h3>5 Empathy stage examples</h3>
-                      <p>
-                        Penny references these 5 examples to tailor emotional depth according to the active empathy level.
-                      </p>
+                      <h2>Persona</h2>
+                      <p>Who Penny is when helping a student with money questions.</p>
                     </div>
-                    <button
-                      type="button"
-                      className="admin-secondary-button admin-reset-stages-button"
-                      onClick={handleResetEmpathyStages}
-                      title="Reset stage examples to default wording"
-                    >
-                      <RotateCcw size={13} aria-hidden="true" />
-                      Reset to defaults
-                    </button>
                   </div>
-
-                  <div className="admin-empathy-stages-list">
-                    {empathyStageMeta.map((meta, index) => {
-                      const isActive = getEmpathyStageIndex(settings.empathy) === index;
-                      const stageText = (settings.empathyStages && settings.empathyStages[index]) ?? defaultEmpathyStages[index] ?? "";
-                      return (
-                        <div
-                          key={meta.stage}
-                          className={`admin-stage-card ${isActive ? "admin-stage-card-active" : ""}`}
-                        >
-                          <div className="admin-stage-card-header">
-                            <div className="admin-stage-pill-row">
-                              <span className="admin-stage-pill">Stage {meta.stage}</span>
-                              <span className="admin-stage-range-tag">{meta.range}</span>
-                              <span className="admin-stage-title">{meta.title}</span>
-                            </div>
-                            {isActive && (
-                              <span className="admin-stage-active-badge">Active level</span>
-                            )}
-                          </div>
-                          <p className="admin-stage-hint">{meta.hint}</p>
-                          <div className="admin-stage-input-row">
-                            <label htmlFor={`agent-empathy-stage-${index}`} className="admin-visually-hidden">
-                              Stage {meta.stage} example
-                            </label>
-                            <textarea
-                              id={`agent-empathy-stage-${index}`}
-                              maxLength={500}
-                              rows={2}
-                              value={stageText}
-                              onChange={(event) => updateEmpathyStage(index, event.target.value)}
-                              placeholder={`Enter reference example for stage ${meta.stage}...`}
-                            />
-                            <span className="admin-character-count">{stageText.length}/500</span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </section>
-
-              <section className="admin-section admin-scale-section">
-                <div className="admin-section-heading">
-                  <span className="admin-section-icon"><span className="admin-scale-glyph">0–10</span></span>
-                  <div>
-                    <h2>Response direction</h2>
-                    <p>Choose between a more passive response and actively guiding toward a goal.</p>
-                  </div>
-                </div>
-                <div className="admin-slider-value">
-                  <label htmlFor="agent-goal-orientation">Passive ↔ Goal-oriented</label>
-                  <output htmlFor="agent-goal-orientation">{settings.goalOrientation}<span>/10</span></output>
-                </div>
-                <input
-                  className="admin-range"
-                  id="agent-goal-orientation"
-                  max={10}
-                  min={0}
-                  onChange={(event) => setSettings({ ...settings, goalOrientation: Number(event.target.value) })}
-                  type="range"
-                  value={settings.goalOrientation}
-                />
-                <div className="admin-range-ends"><span>Passive: explain and explore</span><span>Goal-oriented: suggest a next step</span></div>
-                <p className="admin-scale-note">At every level, suggestions remain optional and Penny will not pressure students.</p>
-
-                <div className="admin-goal-setting" style={{ marginTop: "18px" }}>
-                  <label htmlFor="agent-goal">Conversation goal</label>
+                  <label htmlFor="agent-persona">Describe Penny’s role</label>
                   <textarea
-                    id="agent-goal"
+                    id="agent-persona"
                     maxLength={500}
-                    onChange={(event) => setSettings({ ...settings, goal: event.target.value })}
-                    placeholder="Define the primary goal or milestone for Penny to guide students toward during conversation (e.g., Guide students to create an emergency fund or make a monthly budget)."
+                    onChange={(event) => setSettings({ ...settings, persona: event.target.value })}
+                    required
                     rows={3}
-                    value={settings.goal ?? ""}
+                    value={settings.persona ?? ""}
                   />
-                  <span className="admin-character-count">{(settings.goal ?? "").length}/500</span>
-                </div>
-              </section>
+                  <span className="admin-character-count">{(settings.persona ?? "").length}/500</span>
+                </section>
 
-              <section className="admin-section">
-                <div className="admin-section-heading">
-                  <span className="admin-section-icon"><Sparkles size={19} /></span>
-                  <div>
-                    <h2>AI Intelligence (Optional)</h2>
-                    <p>Connect a live AI model or use Penny’s built-in multi-stage reasoning engine.</p>
+                <section className="admin-section">
+                  <div className="admin-section-heading">
+                    <span className="admin-section-icon"><SlidersHorizontal size={19} /></span>
+                    <div>
+                      <h2>Tone</h2>
+                      <p>Set the language and overall feel of Penny’s replies.</p>
+                    </div>
                   </div>
-                </div>
-                <div style={{ display: 'grid', gap: '14px' }}>
-                  <div>
-                    <label htmlFor="ai-provider">AI Provider</label>
-                    <select
-                      id="ai-provider"
-                      value={settings.apiProvider ?? "gemini"}
-                      onChange={(e) => {
-                        setSettings({ ...settings, apiProvider: e.target.value as 'gemini' | 'openai' });
-                        setTestResult(null);
-                      }}
-                      style={{
-                        width: '100%',
-                        padding: '10px 12px',
-                        borderRadius: '11px',
-                        border: '1px solid #dce5dd',
-                        background: '#fcfdfb',
-                        fontSize: '13px',
-                        color: '#29483d',
-                      }}
-                    >
-                      <option value="gemini">Google Gemini 2.0 Flash (Recommended · Free from Google AI Studio)</option>
-                      <option value="openai">OpenAI (GPT-4o-mini)</option>
-                    </select>
+                  <label htmlFor="agent-tone">Describe the tone</label>
+                  <textarea
+                    id="agent-tone"
+                    maxLength={300}
+                    onChange={(event) => setSettings({ ...settings, tone: event.target.value })}
+                    required
+                    rows={2}
+                    value={settings.tone ?? ""}
+                  />
+                  <span className="admin-character-count">{(settings.tone ?? "").length}/300</span>
+                </section>
+
+                <section className="admin-section admin-scale-section">
+                  <div className="admin-section-heading">
+                    <span className="admin-section-icon"><span className="admin-scale-glyph">0–10</span></span>
+                    <div>
+                      <h2>Empathy scale</h2>
+                      <p>Set how much emotional acknowledgment and support Penny uses.</p>
+                    </div>
                   </div>
-                  <div>
-                    <label htmlFor="ai-api-key">API Key (Optional)</label>
-                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                      <input
-                        id="ai-api-key"
-                        type="password"
-                        placeholder="Paste your Gemini or OpenAI API key..."
-                        value={settings.apiKey ?? ""}
+                  <div className="admin-slider-value">
+                    <label htmlFor="agent-empathy">Empathy</label>
+                    <output htmlFor="agent-empathy">{settings.empathy}<span>/10</span></output>
+                  </div>
+                  <input
+                    className="admin-range"
+                    id="agent-empathy"
+                    max={10}
+                    min={0}
+                    onChange={(event) => setSettings({ ...settings, empathy: Number(event.target.value) })}
+                    type="range"
+                    value={settings.empathy}
+                  />
+                  <div className="admin-range-ends"><span>Brief and neutral</span><span>Warm and validating</span></div>
+
+                  <div className="admin-empathy-stages-container">
+                    <div className="admin-empathy-stages-header">
+                      <div>
+                        <h3>5 Empathy stage examples</h3>
+                        <p>
+                          Penny references these 5 examples to tailor emotional depth according to the active empathy level.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="admin-secondary-button admin-reset-stages-button"
+                        onClick={handleResetEmpathyStages}
+                        title="Reset stage examples to default wording"
+                      >
+                        <RotateCcw size={13} aria-hidden="true" />
+                        Reset to defaults
+                      </button>
+                    </div>
+
+                    <div className="admin-empathy-stages-list">
+                      {empathyStageMeta.map((meta, index) => {
+                        const isActive = getEmpathyStageIndex(settings.empathy) === index;
+                        const stageText = (settings.empathyStages && settings.empathyStages[index]) ?? defaultEmpathyStages[index] ?? "";
+                        return (
+                          <div
+                            key={meta.stage}
+                            className={`admin-stage-card ${isActive ? "admin-stage-card-active" : ""}`}
+                          >
+                            <div className="admin-stage-card-header">
+                              <div className="admin-stage-pill-row">
+                                <span className="admin-stage-pill">Stage {meta.stage}</span>
+                                <span className="admin-stage-range-tag">{meta.range}</span>
+                                <span className="admin-stage-title">{meta.title}</span>
+                              </div>
+                              {isActive && (
+                                <span className="admin-stage-active-badge">Active level</span>
+                              )}
+                            </div>
+                            <p className="admin-stage-hint">{meta.hint}</p>
+                            <div className="admin-stage-input-row">
+                              <label htmlFor={`agent-empathy-stage-${index}`} className="admin-visually-hidden">
+                                Stage {meta.stage} example
+                              </label>
+                              <textarea
+                                id={`agent-empathy-stage-${index}`}
+                                maxLength={500}
+                                rows={2}
+                                value={stageText}
+                                onChange={(event) => updateEmpathyStage(index, event.target.value)}
+                                placeholder={`Enter reference example for stage ${meta.stage}...`}
+                              />
+                              <span className="admin-character-count">{stageText.length}/500</span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+
+                <section className="admin-section admin-scale-section">
+                  <div className="admin-section-heading">
+                    <span className="admin-section-icon"><span className="admin-scale-glyph">0–10</span></span>
+                    <div>
+                      <h2>Response direction</h2>
+                      <p>Choose between a more passive response and actively guiding toward a goal.</p>
+                    </div>
+                  </div>
+                  <div className="admin-slider-value">
+                    <label htmlFor="agent-goal-orientation">Passive ↔ Goal-oriented</label>
+                    <output htmlFor="agent-goal-orientation">{settings.goalOrientation}<span>/10</span></output>
+                  </div>
+                  <input
+                    className="admin-range"
+                    id="agent-goal-orientation"
+                    max={10}
+                    min={0}
+                    onChange={(event) => setSettings({ ...settings, goalOrientation: Number(event.target.value) })}
+                    type="range"
+                    value={settings.goalOrientation}
+                  />
+                  <div className="admin-range-ends"><span>Passive: explain and explore</span><span>Goal-oriented: suggest a next step</span></div>
+                  <p className="admin-scale-note">At every level, suggestions remain optional and Penny will not pressure students.</p>
+
+                  <div className="admin-goal-setting" style={{ marginTop: "18px" }}>
+                    <label htmlFor="agent-goal">Conversation goal</label>
+                    <textarea
+                      id="agent-goal"
+                      maxLength={500}
+                      onChange={(event) => setSettings({ ...settings, goal: event.target.value })}
+                      placeholder="Define the primary goal or milestone for Penny to guide students toward during conversation (e.g., Guide students to create an emergency fund or make a monthly budget)."
+                      rows={3}
+                      value={settings.goal ?? ""}
+                    />
+                    <span className="admin-character-count">{(settings.goal ?? "").length}/500</span>
+                  </div>
+                </section>
+
+                <section className="admin-section">
+                  <div className="admin-section-heading">
+                    <span className="admin-section-icon"><Sparkles size={19} /></span>
+                    <div>
+                      <h2>AI Intelligence (Optional)</h2>
+                      <p>Connect a live AI model or use Penny’s built-in multi-stage reasoning engine.</p>
+                    </div>
+                  </div>
+                  <div style={{ display: 'grid', gap: '14px' }}>
+                    <div>
+                      <label htmlFor="ai-provider">AI Provider</label>
+                      <select
+                        id="ai-provider"
+                        value={settings.apiProvider ?? "gemini"}
                         onChange={(e) => {
-                          const val = e.target.value;
-                          let prov = settings.apiProvider ?? "gemini";
-                          if (val.startsWith("AIza")) prov = "gemini";
-                          else if (val.startsWith("sk-")) prov = "openai";
-                          setSettings({ ...settings, apiKey: val, apiProvider: prov });
+                          setSettings({ ...settings, apiProvider: e.target.value as 'gemini' | 'openai' });
                           setTestResult(null);
                         }}
                         style={{
-                          flex: 1,
+                          width: '100%',
                           padding: '10px 12px',
                           borderRadius: '11px',
                           border: '1px solid #dce5dd',
@@ -570,71 +764,362 @@ export default function AdminPage() {
                           fontSize: '13px',
                           color: '#29483d',
                         }}
-                      />
-                      <button
-                        type="button"
-                        onClick={handleTestApiKey}
-                        disabled={testingKey || !settings.apiKey?.trim()}
-                        className="admin-secondary-button"
-                        style={{
-                          whiteSpace: 'nowrap',
-                          padding: '10px 14px',
-                          borderRadius: '11px',
-                          fontSize: '13px',
-                          fontWeight: 500,
-                          cursor: (testingKey || !settings.apiKey?.trim()) ? 'not-allowed' : 'pointer',
-                          opacity: (testingKey || !settings.apiKey?.trim()) ? 0.6 : 1,
-                        }}
                       >
-                        {testingKey ? "Testing…" : "Test connection"}
-                      </button>
+                        <option value="gemini">Google Gemini 2.0 Flash (Recommended · Free from Google AI Studio)</option>
+                        <option value="openai">OpenAI (GPT-4o-mini)</option>
+                      </select>
                     </div>
-
-                    {testResult && (
-                      <div
-                        style={{
-                          marginTop: '10px',
-                          padding: '10px 12px',
-                          borderRadius: '10px',
-                          fontSize: '12px',
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          gap: '8px',
-                          background: testResult.success ? '#ecfdf5' : '#fef2f2',
-                          border: `1px solid ${testResult.success ? '#a7f3d0' : '#fecaca'}`,
-                          color: testResult.success ? '#065f46' : '#991b1b',
-                        }}
-                      >
-                        {testResult.success ? (
-                          <CheckCircle2 size={16} style={{ marginTop: '1px', flexShrink: 0 }} />
-                        ) : (
-                          <XCircle size={16} style={{ marginTop: '1px', flexShrink: 0 }} />
-                        )}
-                        <span>{testResult.message}</span>
+                    <div>
+                      <label htmlFor="ai-api-key">API Key (Optional)</label>
+                      <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                        <input
+                          id="ai-api-key"
+                          type="password"
+                          placeholder="Paste your Gemini or OpenAI API key..."
+                          value={settings.apiKey ?? ""}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            let prov = settings.apiProvider ?? "gemini";
+                            if (val.startsWith("AIza")) prov = "gemini";
+                            else if (val.startsWith("sk-")) prov = "openai";
+                            setSettings({ ...settings, apiKey: val, apiProvider: prov });
+                            setTestResult(null);
+                          }}
+                          style={{
+                            flex: 1,
+                            padding: '10px 12px',
+                            borderRadius: '11px',
+                            border: '1px solid #dce5dd',
+                            background: '#fcfdfb',
+                            fontSize: '13px',
+                            color: '#29483d',
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={handleTestApiKey}
+                          disabled={testingKey || !settings.apiKey?.trim()}
+                          className="admin-secondary-button"
+                          style={{
+                            whiteSpace: 'nowrap',
+                            padding: '10px 14px',
+                            borderRadius: '11px',
+                            fontSize: '13px',
+                            fontWeight: 500,
+                            cursor: (testingKey || !settings.apiKey?.trim()) ? 'not-allowed' : 'pointer',
+                            opacity: (testingKey || !settings.apiKey?.trim()) ? 0.6 : 1,
+                          }}
+                        >
+                          {testingKey ? "Testing…" : "Test connection"}
+                        </button>
                       </div>
-                    )}
 
-                    <span className="admin-character-count" style={{ textAlign: 'left', marginTop: '6px' }}>
-                      Get a free Gemini key at <strong>aistudio.google.com</strong>. If left blank or if connection fails, Penny automatically uses the built-in multi-stage financial reasoning engine.
+                      {testResult && (
+                        <div
+                          style={{
+                            marginTop: '10px',
+                            padding: '10px 12px',
+                            borderRadius: '10px',
+                            fontSize: '12px',
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: '8px',
+                            background: testResult.success ? '#ecfdf5' : '#fef2f2',
+                            border: `1px solid ${testResult.success ? '#a7f3d0' : '#fecaca'}`,
+                            color: testResult.success ? '#065f46' : '#991b1b',
+                          }}
+                        >
+                          {testResult.success ? (
+                            <CheckCircle2 size={16} style={{ marginTop: '1px', flexShrink: 0 }} />
+                          ) : (
+                            <XCircle size={16} style={{ marginTop: '1px', flexShrink: 0 }} />
+                          )}
+                          <span>{testResult.message}</span>
+                        </div>
+                      )}
+
+                      <span className="admin-character-count" style={{ textAlign: 'left', marginTop: '6px' }}>
+                        Get a free Gemini key at <strong>aistudio.google.com</strong>. If left blank or if connection fails, Penny automatically uses the built-in multi-stage financial reasoning engine.
+                      </span>
+                    </div>
+                  </div>
+                </section>
+
+                <div className="admin-save-row">
+                  <div aria-live="polite">
+                    {error && <p className="admin-feedback admin-feedback-error" role="alert">{error}</p>}
+                    {notice && <p className="admin-feedback admin-feedback-success">{notice}</p>}
+                  </div>
+                  <button className="admin-primary-button admin-save-button" disabled={saving} type="submit">
+                    <Save size={16} aria-hidden="true" />
+                    {saving ? "Saving…" : "Save settings"}
+                  </button>
+                </div>
+                <p className="admin-updated-at">
+                  Last saved {new Date(settings.updatedAt || Date.now()).toLocaleString()}
+                </p>
+              </form>
+            )}
+
+            {activeTab === "chats" && (
+              <section className="admin-recorded-chats-view">
+                {/* 4 Stats Cards */}
+                <div className="admin-chats-stats-grid">
+                  <div className="admin-stat-card">
+                    <span className="admin-stat-label">Total Conversations</span>
+                    <strong className="admin-stat-value">{sessions.length}</strong>
+                    <span className="admin-stat-sub">Unique chat sessions</span>
+                  </div>
+                  <div className="admin-stat-card">
+                    <span className="admin-stat-label">Recorded Questions</span>
+                    <strong className="admin-stat-value">{totalTurnsCount}</strong>
+                    <span className="admin-stat-sub">Student turns logged</span>
+                  </div>
+                  <div className="admin-stat-card">
+                    <span className="admin-stat-label">Active Empathy</span>
+                    <strong className="admin-stat-value">Stage {getEmpathyStageIndex(settings.empathy) + 1}</strong>
+                    <span className="admin-stat-sub">
+                      {empathyStageMeta[getEmpathyStageIndex(settings.empathy)].title} ({settings.empathy}/10)
+                    </span>
+                  </div>
+                  <div className="admin-stat-card">
+                    <span className="admin-stat-label">AI Engine</span>
+                    <strong className="admin-stat-value">
+                      {settings.apiKey ? (settings.apiProvider === "openai" ? "OpenAI" : "Gemini 2.0") : "Built-in"}
+                    </strong>
+                    <span className="admin-stat-sub">
+                      {settings.apiKey ? "Cloud API enabled" : "Multi-stage engine"}
                     </span>
                   </div>
                 </div>
-              </section>
 
-              <div className="admin-save-row">
-                <div aria-live="polite">
-                  {error && <p className="admin-feedback admin-feedback-error" role="alert">{error}</p>}
-                  {notice && <p className="admin-feedback admin-feedback-success">{notice}</p>}
+                {/* Toolbar */}
+                <div className="admin-chats-toolbar">
+                  <div className="admin-chats-filters">
+                    <div className="admin-search-box">
+                      <Search size={15} aria-hidden="true" />
+                      <input
+                        type="search"
+                        placeholder="Search questions or replies…"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                      />
+                    </div>
+
+                    <select
+                      aria-label="Filter by Empathy Stage"
+                      className="admin-chats-select"
+                      value={filterStage}
+                      onChange={(e) => setFilterStage(e.target.value === "all" ? "all" : Number(e.target.value))}
+                    >
+                      <option value="all">All empathy stages</option>
+                      <option value={1}>Stage 1: Objective & Neutral</option>
+                      <option value={2}>Stage 2: Polite Acknowledgment</option>
+                      <option value={3}>Stage 3: Emotional Validation</option>
+                      <option value={4}>Stage 4: Warm Reassurance</option>
+                      <option value={5}>Stage 5: Deep Compassion</option>
+                    </select>
+
+                    <select
+                      aria-label="Filter by AI Provider"
+                      className="admin-chats-select"
+                      value={filterProvider}
+                      onChange={(e) => setFilterProvider(e.target.value)}
+                    >
+                      <option value="all">All providers</option>
+                      <option value="gemini">Gemini</option>
+                      <option value="openai">OpenAI</option>
+                      <option value="built-in">Built-in</option>
+                    </select>
+                  </div>
+
+                  <div className="admin-chats-actions">
+                    <button
+                      type="button"
+                      onClick={handleExportJSON}
+                      className="admin-secondary-button admin-action-btn"
+                      disabled={sessions.length === 0}
+                      title="Download chat transcripts as JSON"
+                    >
+                      <Download size={14} aria-hidden="true" />
+                      Export JSON
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleExportCSV}
+                      className="admin-secondary-button admin-action-btn"
+                      disabled={sessions.length === 0}
+                      title="Download chat transcripts as CSV spreadsheet"
+                    >
+                      <Download size={14} aria-hidden="true" />
+                      Export CSV
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleClearChats}
+                      className="admin-secondary-button admin-danger-btn"
+                      disabled={clearing || sessions.length === 0}
+                      title="Permanently erase recorded logs"
+                    >
+                      <Trash2 size={14} aria-hidden="true" />
+                      Clear logs
+                    </button>
+                  </div>
                 </div>
-                <button className="admin-primary-button admin-save-button" disabled={saving} type="submit">
-                  <Save size={16} aria-hidden="true" />
-                  {saving ? "Saving…" : "Save settings"}
-                </button>
-              </div>
-              <p className="admin-updated-at">
-                Last saved {new Date(settings.updatedAt || Date.now()).toLocaleString()}
-              </p>
-            </form>
+
+                {/* Session list & viewer */}
+                {sessions.length === 0 ? (
+                  <div className="admin-empty-chats-card">
+                    <div className="admin-state-icon">
+                      <MessageSquare size={24} />
+                    </div>
+                    <h2>No student chats recorded yet</h2>
+                    <p>
+                      Whenever students ask Penny questions on the guide, their questions, Penny’s answers,
+                      empathy levels, and guidance context are automatically recorded here in real-time.
+                    </p>
+                    <a href="/" className="admin-primary-button" style={{ display: "inline-flex", margin: "16px auto 0" }}>
+                      Go to Guide & Chat with Penny
+                    </a>
+                  </div>
+                ) : filteredSessions.length === 0 ? (
+                  <div className="admin-empty-chats-card">
+                    <div className="admin-state-icon">
+                      <Search size={24} />
+                    </div>
+                    <h2>No conversations match filters</h2>
+                    <p>Try searching for a different keyword or resetting the stage/provider filters.</p>
+                    <button
+                      type="button"
+                      className="admin-secondary-button"
+                      style={{ marginTop: "14px" }}
+                      onClick={() => {
+                        setSearchQuery("");
+                        setFilterStage("all");
+                        setFilterProvider("all");
+                      }}
+                    >
+                      Reset filters
+                    </button>
+                  </div>
+                ) : (
+                  <div className="admin-chats-split">
+                    {/* Left Column: Sessions List */}
+                    <div className="admin-sessions-sidebar">
+                      <div className="admin-sessions-sidebar-header">
+                        <span>Conversations ({filteredSessions.length})</span>
+                      </div>
+                      <div className="admin-sessions-list">
+                        {filteredSessions.map((session) => {
+                          const isSelected = activeSelectedSession?.sessionId === session.sessionId;
+                          return (
+                            <button
+                              key={session.sessionId}
+                              type="button"
+                              className={`admin-session-item ${isSelected ? "admin-session-item-selected" : ""}`}
+                              onClick={() => setSelectedSessionId(session.sessionId)}
+                            >
+                              <div className="admin-session-item-top">
+                                <span className="admin-session-time">
+                                  {formatChatTime(session.lastMessageAt)}
+                                </span>
+                                <span className="admin-session-stage-badge">
+                                  Stage {session.primaryEmpathyStage}
+                                </span>
+                              </div>
+                              <p className="admin-session-item-preview">
+                                {session.firstQuestion}
+                              </p>
+                              <div className="admin-session-item-meta">
+                                <span className="admin-meta-turns">
+                                  {session.turns.length} {session.turns.length === 1 ? "question" : "questions"}
+                                </span>
+                                <span className="admin-meta-provider">
+                                  {session.provider}
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Right Column: Full Transcript */}
+                    {activeSelectedSession && (
+                      <div className="admin-transcript-panel">
+                        <div className="admin-transcript-header">
+                          <div>
+                            <h3>Conversation Transcript</h3>
+                            <p className="admin-transcript-meta-text">
+                              Session <code>{activeSelectedSession.sessionId.slice(-10)}</code> · {activeSelectedSession.turns.length} {activeSelectedSession.turns.length === 1 ? "turn" : "turns"} · Started {formatChatTime(activeSelectedSession.startedAt)}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            className="admin-secondary-button admin-copy-btn"
+                            onClick={() => handleCopyTranscript(activeSelectedSession)}
+                          >
+                            {copiedSessionId === activeSelectedSession.sessionId ? (
+                              <>
+                                <Check size={14} aria-hidden="true" />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy size={14} aria-hidden="true" />
+                                Copy transcript
+                              </>
+                            )}
+                          </button>
+                        </div>
+
+                        <div className="admin-transcript-turns">
+                          {activeSelectedSession.turns.map((turn, idx) => (
+                            <div key={turn.id || idx} className="admin-turn-block">
+                              <div className="admin-turn-header">
+                                <span className="admin-turn-number">Turn {idx + 1}</span>
+                                <span className="admin-turn-timestamp">{formatChatTime(turn.createdAt)}</span>
+                              </div>
+
+                              {/* Student Message */}
+                              <div className="admin-turn-bubble admin-turn-student">
+                                <div className="admin-bubble-sender">
+                                  <User size={13} aria-hidden="true" />
+                                  <span>Student</span>
+                                </div>
+                                <p className="admin-bubble-text">{turn.studentMessage}</p>
+                              </div>
+
+                              {/* Penny Message */}
+                              <div className="admin-turn-bubble admin-turn-coach">
+                                <div className="admin-bubble-sender">
+                                  <Bot size={13} aria-hidden="true" />
+                                  <span>Penny</span>
+                                  <span className="admin-badge-pill admin-badge-stage">
+                                    Stage {turn.empathyStage} · Level {turn.empathyLevel}
+                                  </span>
+                                  <span className="admin-badge-pill admin-badge-provider">
+                                    {turn.provider}
+                                  </span>
+                                </div>
+                                <div className="admin-bubble-text" style={{ whiteSpace: "pre-wrap" }}>
+                                  {turn.coachReply}
+                                </div>
+                                {turn.goal && (
+                                  <div className="admin-bubble-footer">
+                                    <span className="admin-goal-note">Guidance goal: {turn.goal}</span>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </section>
+            )}
           </>
         )}
       </div>

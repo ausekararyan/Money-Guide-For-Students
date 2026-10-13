@@ -44,6 +44,44 @@ export const AskMoneyCoachResponse = zod.object({
 
 
 /**
+ * Persists student questions, Penny replies, active empathy level, and provider metadata.
+ * @summary Record a completed conversation turn with Penny
+ */
+
+export const recordChatTurnBodyStudentMessageMax = 1500;
+
+export const recordChatTurnBodyCoachReplyMax = 2500;
+
+export const recordChatTurnBodyEmpathyLevelMin = 0;
+export const recordChatTurnBodyEmpathyLevelMax = 10;
+
+export const recordChatTurnBodyEmpathyStageMax = 5;
+
+export const recordChatTurnBodyGoalOrientationMin = 0;
+export const recordChatTurnBodyGoalOrientationMax = 10;
+
+
+
+export const RecordChatTurnBody = zod.object({
+  "sessionId": zod.string().min(1),
+  "studentMessage": zod.string().min(1).max(recordChatTurnBodyStudentMessageMax),
+  "coachReply": zod.string().min(1).max(recordChatTurnBodyCoachReplyMax),
+  "empathyLevel": zod.number().int().min(recordChatTurnBodyEmpathyLevelMin).max(recordChatTurnBodyEmpathyLevelMax),
+  "empathyStage": zod.number().int().min(1).max(recordChatTurnBodyEmpathyStageMax),
+  "stageTitle": zod.string().optional(),
+  "goalOrientation": zod.number().int().min(recordChatTurnBodyGoalOrientationMin).max(recordChatTurnBodyGoalOrientationMax).optional(),
+  "goal": zod.string().optional(),
+  "provider": zod.string(),
+  "model": zod.string().optional()
+})
+
+export const RecordChatTurnResponse = zod.object({
+  "recorded": zod.boolean(),
+  "id": zod.string().optional()
+})
+
+
+/**
  * @summary Sign in to agent administration
  */
 export const loginAdminBodyPasswordMax = 256;
@@ -75,16 +113,23 @@ export const getAgentBehaviorSettingsResponseOneToneMax = 300;
 export const getAgentBehaviorSettingsResponseOneEmpathyMin = 0;
 export const getAgentBehaviorSettingsResponseOneEmpathyMax = 10;
 
+export const getAgentBehaviorSettingsResponseOneEmpathyStagesItemMax = 500;
+
+export const getAgentBehaviorSettingsResponseOneEmpathyStagesMin = 5;
+export const getAgentBehaviorSettingsResponseOneEmpathyStagesMax = 5;
+
 export const getAgentBehaviorSettingsResponseOneGoalOrientationMin = 0;
 export const getAgentBehaviorSettingsResponseOneGoalOrientationMax = 10;
 
 export const getAgentBehaviorSettingsResponseOneGoalMax = 500;
 
+
+
 export const GetAgentBehaviorSettingsResponse = zod.object({
   "persona": zod.string().min(1).max(getAgentBehaviorSettingsResponseOnePersonaMax),
   "tone": zod.string().min(1).max(getAgentBehaviorSettingsResponseOneToneMax),
   "empathy": zod.number().int().min(getAgentBehaviorSettingsResponseOneEmpathyMin).max(getAgentBehaviorSettingsResponseOneEmpathyMax),
-  "empathyStages": zod.array(zod.string().max(500)).optional(),
+  "empathyStages": zod.array(zod.string().max(getAgentBehaviorSettingsResponseOneEmpathyStagesItemMax)).min(getAgentBehaviorSettingsResponseOneEmpathyStagesMin).max(getAgentBehaviorSettingsResponseOneEmpathyStagesMax).optional(),
   "goalOrientation": zod.number().int().min(getAgentBehaviorSettingsResponseOneGoalOrientationMin).max(getAgentBehaviorSettingsResponseOneGoalOrientationMax),
   "goal": zod.string().max(getAgentBehaviorSettingsResponseOneGoalMax)
 }).and(zod.object({
@@ -102,16 +147,23 @@ export const updateAgentBehaviorSettingsBodyToneMax = 300;
 export const updateAgentBehaviorSettingsBodyEmpathyMin = 0;
 export const updateAgentBehaviorSettingsBodyEmpathyMax = 10;
 
+export const updateAgentBehaviorSettingsBodyEmpathyStagesItemMax = 500;
+
+export const updateAgentBehaviorSettingsBodyEmpathyStagesMin = 5;
+export const updateAgentBehaviorSettingsBodyEmpathyStagesMax = 5;
+
 export const updateAgentBehaviorSettingsBodyGoalOrientationMin = 0;
 export const updateAgentBehaviorSettingsBodyGoalOrientationMax = 10;
 
 export const updateAgentBehaviorSettingsBodyGoalMax = 500;
 
+
+
 export const UpdateAgentBehaviorSettingsBody = zod.object({
   "persona": zod.string().min(1).max(updateAgentBehaviorSettingsBodyPersonaMax),
   "tone": zod.string().min(1).max(updateAgentBehaviorSettingsBodyToneMax),
   "empathy": zod.number().int().min(updateAgentBehaviorSettingsBodyEmpathyMin).max(updateAgentBehaviorSettingsBodyEmpathyMax),
-  "empathyStages": zod.array(zod.string().max(500)).optional(),
+  "empathyStages": zod.array(zod.string().max(updateAgentBehaviorSettingsBodyEmpathyStagesItemMax)).min(updateAgentBehaviorSettingsBodyEmpathyStagesMin).max(updateAgentBehaviorSettingsBodyEmpathyStagesMax).optional(),
   "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsBodyGoalOrientationMin).max(updateAgentBehaviorSettingsBodyGoalOrientationMax),
   "goal": zod.string().max(updateAgentBehaviorSettingsBodyGoalMax)
 })
@@ -123,20 +175,66 @@ export const updateAgentBehaviorSettingsResponseOneToneMax = 300;
 export const updateAgentBehaviorSettingsResponseOneEmpathyMin = 0;
 export const updateAgentBehaviorSettingsResponseOneEmpathyMax = 10;
 
+export const updateAgentBehaviorSettingsResponseOneEmpathyStagesItemMax = 500;
+
+export const updateAgentBehaviorSettingsResponseOneEmpathyStagesMin = 5;
+export const updateAgentBehaviorSettingsResponseOneEmpathyStagesMax = 5;
+
 export const updateAgentBehaviorSettingsResponseOneGoalOrientationMin = 0;
 export const updateAgentBehaviorSettingsResponseOneGoalOrientationMax = 10;
 
 export const updateAgentBehaviorSettingsResponseOneGoalMax = 500;
 
+
+
 export const UpdateAgentBehaviorSettingsResponse = zod.object({
   "persona": zod.string().min(1).max(updateAgentBehaviorSettingsResponseOnePersonaMax),
   "tone": zod.string().min(1).max(updateAgentBehaviorSettingsResponseOneToneMax),
   "empathy": zod.number().int().min(updateAgentBehaviorSettingsResponseOneEmpathyMin).max(updateAgentBehaviorSettingsResponseOneEmpathyMax),
-  "empathyStages": zod.array(zod.string().max(500)).optional(),
+  "empathyStages": zod.array(zod.string().max(updateAgentBehaviorSettingsResponseOneEmpathyStagesItemMax)).min(updateAgentBehaviorSettingsResponseOneEmpathyStagesMin).max(updateAgentBehaviorSettingsResponseOneEmpathyStagesMax).optional(),
   "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsResponseOneGoalOrientationMin).max(updateAgentBehaviorSettingsResponseOneGoalOrientationMax),
   "goal": zod.string().max(updateAgentBehaviorSettingsResponseOneGoalMax)
 }).and(zod.object({
   "updatedAt": zod.coerce.date()
 }))
+
+
+/**
+ * Returns conversation transcripts with student queries, responses, and empathy levels.
+ * @summary Retrieve all recorded chats with Penny
+ */
+export const getRecordedChatsResponseRecordsItemEmpathyLevelMin = 0;
+export const getRecordedChatsResponseRecordsItemEmpathyLevelMax = 10;
+
+export const getRecordedChatsResponseRecordsItemEmpathyStageMax = 5;
+
+export const getRecordedChatsResponseRecordsItemGoalOrientationMin = 0;
+export const getRecordedChatsResponseRecordsItemGoalOrientationMax = 10;
+
+
+
+export const GetRecordedChatsResponse = zod.object({
+  "records": zod.array(zod.object({
+  "id": zod.string(),
+  "sessionId": zod.string(),
+  "studentMessage": zod.string(),
+  "coachReply": zod.string(),
+  "empathyLevel": zod.number().int().min(getRecordedChatsResponseRecordsItemEmpathyLevelMin).max(getRecordedChatsResponseRecordsItemEmpathyLevelMax),
+  "empathyStage": zod.number().int().min(1).max(getRecordedChatsResponseRecordsItemEmpathyStageMax),
+  "stageTitle": zod.string().optional(),
+  "goalOrientation": zod.number().int().min(getRecordedChatsResponseRecordsItemGoalOrientationMin).max(getRecordedChatsResponseRecordsItemGoalOrientationMax).optional(),
+  "goal": zod.string().optional(),
+  "provider": zod.string(),
+  "model": zod.string().optional(),
+  "createdAt": zod.coerce.date()
+}))
+})
+
+
+/**
+ * Deletes all recorded conversation logs.
+ * @summary Clear all recorded chat transcripts
+ */
+export const ClearRecordedChatsResponse = zod.void()
 
 

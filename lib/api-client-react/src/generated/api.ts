@@ -25,9 +25,12 @@ import type {
   AgentBehaviorSettings,
   AgentBehaviorSettingsInput,
   ApiError,
+  ChatRecordListResponse,
   HealthStatus,
   MoneyCoachChatInput,
-  MoneyCoachChatResponse
+  MoneyCoachChatResponse,
+  RecordChatInput,
+  RecordChatResponse
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -222,6 +225,95 @@ export const useAskMoneyCoach = <TError = ErrorType<ApiError>,
         TContext
       > => {
       return useMutation(getAskMoneyCoachMutationOptions(options));
+    }
+
+export const getRecordChatTurnUrl = () => {
+
+
+
+
+  return `/api/coach/record`
+}
+
+/**
+ * Persists student questions, Penny replies, active empathy level, and provider metadata.
+ * @summary Record a completed conversation turn with Penny
+ */
+export const recordChatTurn = async (recordChatInput: RecordChatInput, options?: Parameters<typeof customFetch>[1]): Promise<RecordChatResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<RecordChatResponse>(getRecordChatTurnUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(recordChatInput)
+  }
+);}
+
+
+
+
+
+export const getRecordChatTurnMutationKey = () => ['recordChatTurn'] as const;
+
+export const getRecordChatTurnMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordChatTurn>>, TError,RecordChatTurnMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordChatTurn>>, TError,RecordChatTurnMutationVariables, TContext> => {
+
+const mutationKey = getRecordChatTurnMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordChatTurn>>, RecordChatTurnMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  recordChatTurn(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordChatTurnMutationResult = NonNullable<Awaited<ReturnType<typeof recordChatTurn>>>
+    export type RecordChatTurnMutationBody = BodyType<RecordChatInput>
+    export type RecordChatTurnMutationError = ErrorType<ApiError>
+    export type RecordChatTurnMutationVariables = {data: BodyType<RecordChatInput>}
+
+    /**
+ * @summary Record a completed conversation turn with Penny
+ */
+export const useRecordChatTurn = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordChatTurn>>, TError,RecordChatTurnMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof recordChatTurn>>,
+        TError,
+        RecordChatTurnMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecordChatTurnMutationOptions(options));
     }
 
 export const getLoginAdminUrl = () => {
@@ -549,5 +641,158 @@ export const useUpdateAgentBehaviorSettings = <TError = ErrorType<ApiError>,
         TContext
       > => {
       return useMutation(getUpdateAgentBehaviorSettingsMutationOptions(options));
+    }
+
+export const getGetRecordedChatsUrl = () => {
+
+
+
+
+  return `/api/admin/chats`
+}
+
+/**
+ * Returns conversation transcripts with student queries, responses, and empathy levels.
+ * @summary Retrieve all recorded chats with Penny
+ */
+export const getRecordedChats = async ( options?: Parameters<typeof customFetch>[1]): Promise<ChatRecordListResponse> => {
+
+  return customFetch<ChatRecordListResponse>(getGetRecordedChatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetRecordedChatsQueryKey = () => {
+    return [
+    `/api/admin/chats`
+    ] as const;
+    }
+
+
+export const getGetRecordedChatsQueryOptions = <TData = Awaited<ReturnType<typeof getRecordedChats>>, TError = ErrorType<ApiError>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRecordedChats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetRecordedChatsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getRecordedChats>>> = ({ signal }) => getRecordedChats({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRecordedChats>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetRecordedChatsQueryResult = NonNullable<Awaited<ReturnType<typeof getRecordedChats>>>
+export type GetRecordedChatsQueryError = ErrorType<ApiError>
+
+
+/**
+ * @summary Retrieve all recorded chats with Penny
+ */
+
+export function useGetRecordedChats<TData = Awaited<ReturnType<typeof getRecordedChats>>, TError = ErrorType<ApiError>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRecordedChats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetRecordedChatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getClearRecordedChatsUrl = () => {
+
+
+
+
+  return `/api/admin/chats`
+}
+
+/**
+ * Deletes all recorded conversation logs.
+ * @summary Clear all recorded chat transcripts
+ */
+export const clearRecordedChats = async ( options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getClearRecordedChatsUrl(),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getClearRecordedChatsMutationKey = () => ['clearRecordedChats'] as const;
+
+export const getClearRecordedChatsMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clearRecordedChats>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof clearRecordedChats>>, TError,void, TContext> => {
+
+const mutationKey = getClearRecordedChatsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof clearRecordedChats>>, void> = () => {
+
+
+          return  clearRecordedChats(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ClearRecordedChatsMutationResult = NonNullable<Awaited<ReturnType<typeof clearRecordedChats>>>
+
+    export type ClearRecordedChatsMutationError = ErrorType<ApiError>
+
+
+    /**
+ * @summary Clear all recorded chat transcripts
+ */
+export const useClearRecordedChats = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clearRecordedChats>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof clearRecordedChats>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getClearRecordedChatsMutationOptions(options));
     }
 

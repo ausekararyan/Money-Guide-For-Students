@@ -1,8 +1,14 @@
-import { AskMoneyCoachBody, AskMoneyCoachResponse } from "@workspace/api-zod";
+import {
+  AskMoneyCoachBody,
+  AskMoneyCoachResponse,
+  RecordChatTurnBody,
+  RecordChatTurnResponse,
+} from "@workspace/api-zod";
 import { Router, type IRouter } from "express";
 import { buildAgentSystemPrompt } from "../lib/agent-prompt";
 import { getAgentBehaviorSettings } from "../lib/agent-settings";
-import { generateCoachResponse } from "../lib/coach-engine";
+import { generateCoachResponse, getEmpathyStageIndex } from "../lib/coach-engine";
+import { logChatTurn } from "../lib/chat-logger";
 
 const router: IRouter = Router();
 
@@ -124,6 +130,22 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
     res.json(AskMoneyCoachResponse.parse({ reply }));
   } finally {
     clearTimeout(timeout);
+  }
+});
+
+router.post("/coach/record", async (req, res): Promise<void> => {
+  const parsed = RecordChatTurnBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid chat record payload." });
+    return;
+  }
+
+  try {
+    const record = await logChatTurn(parsed.data);
+    res.json(RecordChatTurnResponse.parse({ recorded: true, id: record.id }));
+  } catch (error) {
+    req.log.error({ err: error }, "Failed to record chat turn");
+    res.status(500).json({ error: "Could not record chat turn." });
   }
 });
 

@@ -6,7 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import AdminPage from '@/pages/admin';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Coins, Compass, GraduationCap, Heart, Leaf, Menu, MessageCircle, Send, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Coins, Compass, GraduationCap, Heart, Leaf, Menu, MessageCircle, RotateCcw, Send, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
 import { askMoneyCoach } from '@workspace/api-client-react';
 import {
   generateCoachResponseAsync,
@@ -15,6 +15,13 @@ import {
   getLastApiNotice,
   type AgentBehaviorSettings,
 } from './lib/coach-agent';
+import {
+  getCurrentSessionId,
+  startNewChatSession,
+  getSavedActiveMessages,
+  saveActiveMessages,
+  recordChatTurn,
+} from './lib/chat-recorder';
 
 const queryClient = new QueryClient();
 
@@ -22,7 +29,7 @@ type Message = { role: 'student' | 'coach'; text: string };
 const prompts = ['How do I start a budget?', 'How much should I save?', 'I have student loan debt. Now what?', 'How does investing actually work?'];
 
 function Coach({ embedded = false }: { embedded?: boolean }) {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(() => getSavedActiveMessages());
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,6 +50,11 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
     } catch {}
     return initial;
   });
+
+  // Keep ongoing active conversation saved across page refreshes
+  useEffect(() => {
+    saveActiveMessages(messages);
+  }, [messages]);
 
   // Sync settings when storage updates or window regains focus
   useEffect(() => {
@@ -83,6 +95,14 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
     setCoachSettings(fresh);
   };
 
+  const handleNewChat = () => {
+    startNewChatSession();
+    setMessages([]);
+    setDraft('');
+    setError(null);
+    setApiNotice(null);
+  };
+
   const sendMessage = async (text: string) => {
     const clean = text.trim();
     if (!clean || busy) return;
@@ -108,21 +128,33 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
       })),
       { role: 'user' as const, content: clean },
     ];
+
+    let reply = '';
+    let usedProvider: 'gemini' | 'openai' | 'built-in' = 'built-in';
+    let usedModel = 'Penny Multi-Stage Engine';
+
     try {
-      const response = await askMoneyCoach({ messages: history });
-      const reply = typeof response === 'object' && response && 'reply' in response ? response.reply : null;
-      if (reply) {
-        setMessages((current) => [...current, { role: 'coach', text: reply }]);
-      } else {
-        throw new Error('No reply');
+      try {
+        const response = await askMoneyCoach({ messages: history });
+        const serverReply = typeof response === 'object' && response && 'reply' in response ? response.reply : null;
+        if (serverReply) {
+          reply = serverReply;
+          usedProvider = 'built-in';
+        } else {
+          throw new Error('No reply');
+        }
+      } catch {
+        // Intelligently generate response tailored to any question, active empathy stage, and goal
+        reply = await generateCoachResponseAsync(clean, history, freshSettings);
+        const notice = getLastApiNotice();
+        if (notice && notice.type === 'warning') {
+          setApiNotice(notice.message);
+        } else if (notice && notice.type === 'success') {
+          usedProvider = freshSettings.apiProvider || (freshSettings.apiKey?.startsWith('sk-') ? 'openai' : 'gemini');
+          usedModel = notice.message;
+        }
       }
-    } catch {
-      // Intelligently generate response tailored to any question, active empathy stage, and goal
-      const reply = await generateCoachResponseAsync(clean, history, freshSettings);
-      const notice = getLastApiNotice();
-      if (notice && notice.type === 'warning') {
-        setApiNotice(notice.message);
-      }
+
       setMessages((current) => [
         ...current,
         {
@@ -130,6 +162,22 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
           text: reply,
         },
       ]);
+
+      // Record the conversation turn for admin inspection, audit & persistence
+      const stageIdx = getEmpathyStageIndex(freshSettings.empathy);
+      const stageMeta = empathyStageMeta[stageIdx];
+      void recordChatTurn({
+        sessionId: getCurrentSessionId(),
+        studentMessage: clean,
+        coachReply: reply,
+        empathyLevel: freshSettings.empathy,
+        empathyStage: stageMeta.stage,
+        stageTitle: stageMeta.title,
+        goalOrientation: freshSettings.goalOrientation,
+        goal: freshSettings.goal,
+        provider: usedProvider,
+        model: usedModel,
+      });
     } finally {
       setBusy(false);
     }
@@ -146,10 +194,21 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
         <div className="eyebrow light-eyebrow">A little clarity, right here</div>
         <h2 id="coach-title">Money questions?<br/><em>Start anywhere.</em></h2>
       </div>
-      <span className="coach-online">
-        <span/>
-        {hasApiKey ? `✨ ${providerLabel} AI · S${currentStage.stage} (${coachSettings.empathy}/10)` : `Stage ${currentStage.stage} (${coachSettings.empathy}/10) · Online`}
-      </span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          onClick={handleNewChat}
+          className="coach-new-chat-btn"
+          title="Start a new chat thread (past chats stay saved in records)"
+        >
+          <RotateCcw size={12} aria-hidden="true" />
+          New chat
+        </button>
+        <span className="coach-online">
+          <span/>
+          {hasApiKey ? `✨ ${providerLabel} AI · S${currentStage.stage} (${coachSettings.empathy}/10)` : `Stage ${currentStage.stage} (${coachSettings.empathy}/10) · Online`}
+        </span>
+      </div>
     </div>
 
     {/* Interactive Empathy Stage Selector */}

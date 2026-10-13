@@ -23,7 +23,9 @@ export interface AgentBehaviorSettingsInput {
      */
   empathy: number;
   /**
-     * 5 stage examples of empathy for conversational context
+     * @minItems 5
+     * @maxItems 5
+     * @items.maxLength 500
      */
   empathyStages?: string[];
   /**
@@ -31,8 +33,6 @@ export interface AgentBehaviorSettingsInput {
      * @maximum 10
      */
   goalOrientation: number;
-  /**
-     * @maxLength 500
-     */
+  /** @maxLength 500 */
   goal: string;
 }

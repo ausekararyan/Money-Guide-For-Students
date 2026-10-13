@@ -70,3 +70,5 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 .coach-stage-btn-active {background:#275b49;color:#ffffff;border-color:#1c4536}
 .coach-stage-btn-active span {color:#b7dfcf}
 .coach-stage-btn-active:hover {background:#1f4c3c;color:#ffffff}
+.coach-new-chat-btn {display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;border:1px solid #d4ded3;background:#f4f8f3;color:#275b49;font-size:8.5px;font-weight:700;cursor:pointer;transition:all 120ms ease}
+.coach-new-chat-btn:hover {background:#e3ede1;border-color:#b5c7b3;color:#1a4435}
