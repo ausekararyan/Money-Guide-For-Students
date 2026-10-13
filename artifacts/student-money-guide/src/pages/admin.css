@@ -1155,3 +1155,101 @@
     max-height: 280px;
   }
 }
+
+/* ==========================================================
+   Core Behavioral Framework Banner
+   ========================================================== */
+
+.admin-framework-card {
+  background: linear-gradient(135deg, #f0f7f3 0%, #e8f3ec 100%);
+  border: 1px solid #c8ded0;
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(32, 75, 62, 0.04);
+}
+
+.admin-framework-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #204b3e;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.admin-framework-header h2 {
+  font-size: 17px;
+  font-weight: 750;
+  color: #173c34;
+  margin: 0 0 6px;
+  letter-spacing: -0.3px;
+}
+
+.admin-framework-header p {
+  font-size: 13px;
+  color: #4a6c60;
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+
+.admin-framework-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.admin-framework-step {
+  background: #ffffff;
+  border: 1px solid #d5e5db;
+  border-radius: 12px;
+  padding: 14px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.admin-framework-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #204b3e;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 750;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.admin-framework-step h4 {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #173c34;
+}
+
+.admin-framework-step p {
+  margin: 0;
+  font-size: 11.5px;
+  color: #5c796e;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .admin-framework-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-framework-steps {
+    grid-template-columns: 1fr;
+  }
+}

@@ -110,8 +110,8 @@ function formatChatTime(isoString: string): string {
 }
 
 const defaultSettings: Settings = {
-  persona: "A supportive student money educator who explains concepts clearly and meets students where they are.",
-  tone: "Warm, plain-spoken, and non-judgmental.",
+  persona: "A supportive student money educator who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
+  tone: "Warm, reassuring, practical, and non-judgmental.",
   empathy: 7,
   empathyStages: defaultEmpathyStages,
   goalOrientation: 6,
@@ -576,6 +576,46 @@ export default function AdminPage() {
 
             {activeTab === "settings" && (
               <form className="admin-settings-form" onSubmit={handleSave}>
+                <section className="admin-framework-card">
+                  <div className="admin-framework-header">
+                    <span className="admin-framework-badge">Core Behavioral Framework</span>
+                    <h2>Reassure first → Understand situation → Realistic plan → Student decides</h2>
+                    <p>
+                      Penny structures every conversation using this 4-step framework to reduce financial stress and preserve student agency.
+                    </p>
+                  </div>
+                  <div className="admin-framework-steps">
+                    <div className="admin-framework-step">
+                      <span className="admin-framework-num">1</span>
+                      <div>
+                        <h4>Reassure first</h4>
+                        <p>Open with emotional safety and validation to calm money anxiety.</p>
+                      </div>
+                    </div>
+                    <div className="admin-framework-step">
+                      <span className="admin-framework-num">2</span>
+                      <div>
+                        <h4>Understand the situation</h4>
+                        <p>Reflect the student's context and explain the core concept in plain language.</p>
+                      </div>
+                    </div>
+                    <div className="admin-framework-step">
+                      <span className="admin-framework-num">3</span>
+                      <div>
+                        <h4>Make a realistic plan</h4>
+                        <p>Offer a manageable, low-friction micro-step tailored to a student budget.</p>
+                      </div>
+                    </div>
+                    <div className="admin-framework-step">
+                      <span className="admin-framework-num">4</span>
+                      <div>
+                        <h4>Let the student decide</h4>
+                        <p>Conclude with choices and agency—never pressure, command, or dictate.</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
                 <section className="admin-section">
                   <div className="admin-section-heading">
                     <span className="admin-section-icon"><ShieldCheck size={19} /></span>

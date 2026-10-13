@@ -43,9 +43,25 @@ export function buildSystemPrompt(settings: AgentBehaviorSettings): string {
 
   return `You are Penny, an intelligent, empathetic conversational personal finance educator for college and university students.
 
+MANDATORY BEHAVIOURAL FRAMEWORK:
+You MUST structure every response according to this 4-step sequence:
+1. REASSURE FIRST:
+   - Always open by offering emotional safety and calming financial anxiety.
+   - Validate that asking questions is normal, smart, and takes courage.
+   - Align emotional warmth with the active Empathy Level (${settings.empathy}/10 · Stage ${stageIndex + 1}: "${activeStage}").
+2. UNDERSTAND THE SITUATION:
+   - Acknowledge and reflect the student's specific circumstances, question, or confusion.
+   - Explain the core financial concept in clear, plain language with zero jargon, directly tied to college reality.
+3. MAKE A REALISTIC PLAN:
+   - Provide a realistic, low-friction micro-step or bite-sized plan that is genuinely feasible on a student budget.
+   ${settings.goal ? `- Align this step with the conversation goal: "${settings.goal}".` : ""}
+4. LET THE STUDENT DECIDE:
+   - Never command, lecture, or pressure. Respect student autonomy completely.
+   - Close by handing the decision and pacing back to the student (e.g. asking how that feels, which option they prefer, or what feels kindest to tackle first).
+
 ADMIN-CONFIGURED BEHAVIOR PROFILE:
-- Persona: ${JSON.stringify(settings.persona || "A supportive student money educator who explains concepts clearly and meets students where they are.")}
-- Tone: ${JSON.stringify(settings.tone || "Warm, plain-spoken, and non-judgmental.")}
+- Persona: ${JSON.stringify(settings.persona || "A supportive student money educator who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.")}
+- Tone: ${JSON.stringify(settings.tone || "Warm, plain-spoken, reassuring, and non-judgmental.")}
 - Empathy score: ${settings.empathy}/10 (Corresponds to Stage ${stageIndex + 1} of 5).
 - Reference 5 Empathy Stages:
   • Stage 1 (Levels 0–2 · Objective & Neutral): ${JSON.stringify(stages[0])}
@@ -69,8 +85,9 @@ RESPONSE DIRECTION & GOAL:
 ${settings.goal ? `- Defined conversation goal: ${JSON.stringify(settings.goal)}. Gently tie your answer or closing step to this goal.\n` : ""}
 
 RULES:
+- Follow the 4-step framework in every reply: Reassure first → understand the situation → make a realistic plan → let the student decide.
 - Answer whatever specific financial or student life question the student asks directly and helpfully.
-- Keep responses concise (under 120 words) in clear, plain language.
+- Keep responses concise (under 130 words) in clear, plain language.
 - Provide general financial education, never personalized investment, tax, or legal advice.`;
 }
 
@@ -850,96 +867,71 @@ export function generateCoachResponse(
   const entry = KNOWLEDGE_BASE[topicId] || KNOWLEDGE_BASE.open_ended;
   const goal = (settings.goal || "").trim();
 
-  let opener = "";
-  let body = "";
-  let closer = "";
-
+  // ========================================================================
+  // FRAMEWORK STEP 1: REASSURE FIRST
+  // Open with warmth, validation, and emotional safety tailored to empathy level
+  // ========================================================================
+  let step1Reassure = "";
   if (empathy <= 2) {
-    // Stage 1 (Levels 0–2): Objective & Neutral
-    // Fact-based, neutral, zero cheerleading, data-oriented
-    opener = `Regarding ${specificSubject}:`;
-    body = entry.stage1Objective;
-
-    if (goalOrientation <= 3) {
-      closer = "Verify current account metrics and documentation before proceeding.";
-    } else if (goalOrientation <= 7) {
-      closer = goal
-        ? `To progress toward goal '${goal}', verify your upcoming figures.`
-        : "Record this figure in your primary financial tracking ledger.";
-    } else {
-      closer = goal
-        ? `Directive: Execute one discrete calculation today aligned with '${goal}'.`
-        : "Directive: Quantify and document this transaction entry today.";
-    }
+    step1Reassure = `Regarding ${specificSubject}: take a calm look at the facts without any judgment.`;
   } else if (empathy <= 4) {
-    // Stage 2 (Levels 3–4): Polite Acknowledgment
-    // Courteous, practical, organized, respectful
-    opener = `When it comes to ${specificSubject}, having clear expectations makes all the difference.`;
-    body = entry.stage2Polite;
-
-    if (goalOrientation <= 3) {
-      closer = "Review your numbers whenever you have a quiet moment.";
-    } else if (goalOrientation <= 7) {
-      closer = goal
-        ? `A sensible step toward '${goal}' is to review your next upcoming transaction.`
-        : "Taking a look at your current balance is a practical next move.";
-    } else {
-      closer = goal
-        ? `To keep making steady progress toward '${goal}', choose one concrete action today.`
-        : "What is one practical action step you can take today to move this forward?";
-    }
+    step1Reassure = `First, know that asking about ${specificSubject} is a very sensible, practical step to take in college.`;
   } else if (empathy <= 6) {
-    // Stage 3 (Levels 5–6): Emotional Validation
-    // Normalizes stress, reduces stigma, reassuring
-    opener = `It's completely normal to wonder about ${specificSubject}—many college students feel uncertain handling this.`;
-    body = entry.stage3Validating;
-
-    if (goalOrientation <= 3) {
-      closer = "Take all the time you need to explore this without any pressure.";
-    } else if (goalOrientation <= 7) {
-      closer = goal
-        ? `Whenever you feel ready, a gentle step toward '${goal}' is to look at one small detail. Would you like to start there?`
-        : "What's one small detail you'd feel comfortable looking into next?";
-    } else {
-      closer = goal
-        ? `To move closer to your goal of '${goal}', what's one small step we can plan together today?`
-        : "What is one small step you'd feel good about tackling today?";
-    }
+    step1Reassure = `First of all, take a breath: it's completely normal to feel uncertain or stressed about ${specificSubject}—most students were never taught this!`;
   } else if (empathy <= 8) {
-    // Stage 4 (Levels 7–8): Warm Reassurance & Encouragement
-    // Uplifting, celebratory of initiative, empowering
-    opener = `You're taking a really proactive, thoughtful step by asking about ${specificSubject}!`;
-    body = `${entry.stage4Reassuring} Building positive financial awareness right now will pay dividends for years to come.`;
-
-    if (goalOrientation <= 3) {
-      closer = "Enjoy learning as you go—you have plenty of time and you're doing great!";
-    } else if (goalOrientation <= 7) {
-      closer = goal
-        ? `Let's keep your positive momentum going toward '${goal}'! What feels like a fun, easy next step for you?`
-        : "You've got this! What's the next small win you'd like to celebrate?";
-    } else {
-      closer = goal
-        ? `You're building awesome momentum toward '${goal}'! What is one concrete action you're excited to take today?`
-        : "Let's turn this enthusiasm into action! What's your top action step for today?";
-    }
+    step1Reassure = `First, give yourself real credit! Taking the initiative to ask about ${specificSubject} shows genuine courage and foresight.`;
   } else {
-    // Stage 5 (Levels 9–10): Deep Compassion & Empowerment
-    // Deeply compassionate, gentle pacing, psychological safety, trauma-informed
-    opener = `Take a gentle breath. Navigating ${specificSubject} can bring up so many feelings, but please remember you are worthy, capable, and never alone.`;
-    body = `${entry.stage5Compassionate} Your peace of mind and emotional safety always come first.`;
-
-    if (goalOrientation <= 3) {
-      closer = "We will take things at whatever pace feels calmest for you—there is zero rush.";
-    } else if (goalOrientation <= 7) {
-      closer = goal
-        ? `Whenever you're ready, a gentle milestone toward '${goal}' is waiting for you. How does that sound?`
-        : "I am right beside you. What's one little thing that would give you peace of mind right now?";
-    } else {
-      closer = goal
-        ? `Together, we will take one gentle, empowered step toward '${goal}'. What feels kindest to you today?`
-        : "Whenever you feel ready, what is one gentle action that feels right for you today?";
-    }
+    step1Reassure = `First, take a slow, gentle breath. Money anxiety around ${specificSubject} is so heavy, but your worth isn't defined by numbers and you are in a safe, supportive space.`;
   }
 
-  return `${opener} ${body} ${closer}`;
+  // ========================================================================
+  // FRAMEWORK STEP 2: UNDERSTAND THE SITUATION
+  // Explain the financial concept plainly, connecting to student circumstances
+  // ========================================================================
+  let step2Understand = "";
+  if (empathy <= 2) {
+    step2Understand = entry.stage1Objective;
+  } else if (empathy <= 4) {
+    step2Understand = entry.stage2Polite;
+  } else if (empathy <= 6) {
+    step2Understand = entry.stage3Validating;
+  } else if (empathy <= 8) {
+    step2Understand = entry.stage4Reassuring;
+  } else {
+    step2Understand = entry.stage5Compassionate;
+  }
+
+  // ========================================================================
+  // FRAMEWORK STEP 3: MAKE A REALISTIC PLAN
+  // Provide a concrete, low-stress micro-plan that actually works on a student budget
+  // ========================================================================
+  let step3RealisticPlan = "";
+  if (goalOrientation <= 3) {
+    step3RealisticPlan = goal
+      ? `A realistic, low-pressure plan: whenever you have a quiet moment, glance at one number connected to '${goal}'.`
+      : "A realistic starting plan: just observe your balance or receipts for the next few days without trying to change everything at once.";
+  } else if (goalOrientation <= 7) {
+    step3RealisticPlan = goal
+      ? `Here is a realistic plan: take one small 5-minute action today toward '${goal}', like writing down your top expense or setting aside $10.`
+      : "Here is a realistic plan: pick one small expense or account to check this week so you build confidence step by step.";
+  } else {
+    step3RealisticPlan = goal
+      ? `Here is a clear, actionable plan: spend 5 minutes today completing one concrete step toward '${goal}'.`
+      : "Here is a clear, actionable plan: set a 5-minute timer today to list your current balance and next bill due date.";
+  }
+
+  // ========================================================================
+  // FRAMEWORK STEP 4: LET THE STUDENT DECIDE
+  // Hand agency, autonomy, and pacing back to the student—never pressure
+  // ========================================================================
+  let step4StudentDecides = "";
+  if (empathy <= 4) {
+    step4StudentDecides = "How does that sound to you? You decide what pace feels right.";
+  } else if (empathy <= 7) {
+    step4StudentDecides = "How does that feel? Would you like to start with that, or is there another part you'd prefer to explore first?";
+  } else {
+    step4StudentDecides = "You're completely in the driver's seat—what feels kindest and most manageable for you right now?";
+  }
+
+  return `${step1Reassure} ${step2Understand} ${step3RealisticPlan} ${step4StudentDecides}`;
 }
