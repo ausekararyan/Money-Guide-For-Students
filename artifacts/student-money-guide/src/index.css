@@ -354,6 +354,12 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   text-transform: uppercase;
 }
 
+.penny-intro-chips-container {
+  margin: 6px 0 10px 0;
+  padding: 0 2px;
+}
+
+
 .penny-welcome-chips {
   display: flex;
   flex-direction: column;

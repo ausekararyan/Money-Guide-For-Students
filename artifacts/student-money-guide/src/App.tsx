@@ -115,17 +115,75 @@ export function getPersonaProfile(persona?: string, tone?: string): PersonaProfi
   }
 }
 
+export function getIntroMessageForProfile(profile: PersonaProfile): Message {
+  if (profile.archetype === 'rude_aunty') {
+    return {
+      role: 'coach',
+      text: 'Hanji? I am your Aunty. What nonsense did you spend money on now? 🤨 Don’t sit there crying, tell me how much you wasted!',
+    };
+  }
+  if (profile.archetype === 'child') {
+    return {
+      role: 'coach',
+      text: 'Hi hi, I’m Penny! 👶 Look at my shiny piggy bank! Did you spend all your allowance on candies? Tell me what happened, let’s count our shiny coins!',
+    };
+  }
+  if (profile.archetype === 'drill_sergeant') {
+    return {
+      role: 'coach',
+      text: 'ATTENTION RECRUIT! 🪖 Drill Sergeant Penny reporting for duty. Drop your excuses and report your budget status immediately!',
+    };
+  }
+  if (profile.archetype === 'sarcastic') {
+    return {
+      role: 'coach',
+      text: 'Oh great, what did we buy this time? 🙄 Another 3 AM iced matcha latte? Spill the details and let’s fix your bank account before it cries.',
+    };
+  }
+  if (profile.archetype === 'gen_z') {
+    return {
+      role: 'coach',
+      text: 'Hey bestie! 💅 Penny here. We need to talk about your spending no cap. What’s going on with your money today?',
+    };
+  }
+  if (profile.archetype === 'custom') {
+    return {
+      role: 'coach',
+      text: `Hello! I’m ${profile.name} 👋 Ready to help with your money questions. What’s on your mind today?`,
+    };
+  }
+  return {
+    role: 'coach',
+    text: "Hi, I'm Penny Didi! 👋 Your street-smart older sister for all money questions. No stress, no panic, no judgment. What’s on your mind today?",
+  };
+}
+
 type Message = { role: 'student' | 'coach'; text: string };
 const prompts = ['How do I start a budget?', 'How much should I save?', 'I have student loan debt. Now what?', 'How does investing actually work?'];
 
-
 function Coach() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>(() => getSavedActiveMessages());
+  const [messages, setMessages] = useState<Message[]>(() => {
+    const saved = getSavedActiveMessages();
+    if (saved && saved.length > 0) return saved;
+    let initialPersona: string | undefined;
+    let initialTone: string | undefined;
+    try {
+      const stored = localStorage.getItem('pennywise_agent_settings');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        initialPersona = parsed.persona;
+        initialTone = parsed.tone;
+      }
+    } catch {}
+    const profile = getPersonaProfile(initialPersona, initialTone);
+    return [getIntroMessageForProfile(profile)];
+  });
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [apiNotice, setApiNotice] = useState<string | null>(null);
+
 
   // Auto-open chatbot after 2.5s delay when user lands on webpage
   useEffect(() => {
@@ -213,6 +271,22 @@ function Coach() {
     return getPersonaProfile(coachSettings.persona, coachSettings.tone);
   }, [coachSettings.persona, coachSettings.tone]);
 
+  // Ensure the chatbot always introduces itself when popping up if chat is empty
+  useEffect(() => {
+    if (isOpen && messages.length === 0) {
+      setMessages([getIntroMessageForProfile(personaProfile)]);
+    }
+  }, [isOpen, messages.length, personaProfile]);
+
+  // Keep single intro greeting synced if persona changes in admin
+  useEffect(() => {
+    if (messages.length === 1 && messages[0].role === 'coach') {
+      const intro = getIntroMessageForProfile(personaProfile);
+      if (messages[0].text !== intro.text) {
+        setMessages([intro]);
+      }
+    }
+  }, [personaProfile]);
 
   const handleStageSelect = (level: number) => {
     let fresh: AgentBehaviorSettings = { ...coachSettings, empathy: level };
@@ -229,7 +303,7 @@ function Coach() {
 
   const handleNewChat = () => {
     startNewChatSession();
-    setMessages([]);
+    setMessages([getIntroMessageForProfile(personaProfile)]);
     setDraft('');
     setError(null);
     setApiNotice(null);
@@ -270,11 +344,15 @@ function Coach() {
   // 2. If there is no input from the user, send one more message asking "Are you still there?" after 45 secs
   useEffect(() => {
     if (busy || messages.length === 0) return;
+    // Only check after student has entered at least one message
+    const hasStudentMessage = messages.some((m) => m.role === 'student');
+    if (!hasStudentMessage) return;
     const lastMessage = messages[messages.length - 1];
     // Only check when waiting for student response after a coach reply
     if (lastMessage.role !== 'coach') return;
     // Only send ONE inactivity message ("Are you still there?")
     if (lastMessage.text.toLowerCase().includes('are you still there')) return;
+
 
     const timer = setTimeout(() => {
       setMessages((current) => [
@@ -446,7 +524,7 @@ function Coach() {
             <div>
               <div className="penny-header-title">{personaProfile.name}</div>
               <div className="penny-header-status">
-                {hasApiKey ? `✨ ${providerLabel} AI · Online` : `${personaProfile.statusRole} · Stage ${currentStage.stage}`}
+                {hasApiKey ? `✨ ${providerLabel} AI · Online` : `${personaProfile.statusRole} · Online`}
               </div>
             </div>
           </div>
@@ -473,28 +551,6 @@ function Coach() {
           </div>
         </div>
 
-        {/* Empathy Stages Strip */}
-        <div className="penny-stages-strip" role="radiogroup" aria-label="Select empathy stage">
-          <span className="penny-stages-title">STAGE:</span>
-          {empathyStageMeta.map((meta, index) => {
-            const isActive = currentStageIndex === index;
-            const stageLevel = [1, 4, 6, 8, 10][index];
-            return (
-              <button
-                key={meta.stage}
-                type="button"
-                className={`penny-stage-pill ${isActive ? 'penny-stage-pill-active' : ''}`}
-                onClick={() => handleStageSelect(stageLevel)}
-                title={`${meta.title} (${meta.range})`}
-                role="radio"
-                aria-checked={isActive}
-              >
-                S{meta.stage} {meta.title}
-              </button>
-            );
-          })}
-        </div>
-
         {apiNotice && (
           <div className="penny-notice-bar">
             ℹ️ {apiNotice}
@@ -508,14 +564,24 @@ function Coach() {
           aria-live="polite"
           data-testid="chat-transcript"
         >
-          {messages.length === 0 ? (
-            <div className="penny-welcome-card">
-              <div className="penny-welcome-avatar">
-                {personaProfile.avatarText}
-                <Sparkles size={14} className="penny-welcome-spark" />
+          {messages.map((message, index) => (
+            <div
+              className={`penny-msg-row ${message.role === 'student' ? 'penny-msg-student' : 'penny-msg-coach'}`}
+              key={`${message.role}-${index}`}
+              data-testid={`chat-message-${index}`}
+            >
+              <div className="penny-msg-avatar">
+                {message.role === 'student' ? 'You' : personaProfile.avatarText}
               </div>
-              <h3>{personaProfile.welcomeTitle}</h3>
-              <p>{personaProfile.welcomeSubtitle}</p>
+              <div className="penny-msg-bubble">
+                <p>{message.text}</p>
+              </div>
+            </div>
+          ))}
+
+          {/* Quick starter questions under the introductory message */}
+          {messages.length <= 1 && (
+            <div className="penny-intro-chips-container">
               <div className="penny-welcome-chips-label">POPULAR QUESTIONS</div>
               <div className="penny-welcome-chips">
                 {prompts.map((prompt, index) => (
@@ -532,22 +598,8 @@ function Coach() {
                 ))}
               </div>
             </div>
-          ) : (
-            messages.map((message, index) => (
-              <div
-                className={`penny-msg-row ${message.role === 'student' ? 'penny-msg-student' : 'penny-msg-coach'}`}
-                key={`${message.role}-${index}`}
-                data-testid={`chat-message-${index}`}
-              >
-                <div className="penny-msg-avatar">
-                  {message.role === 'student' ? 'You' : personaProfile.avatarText}
-                </div>
-                <div className="penny-msg-bubble">
-                  <p>{message.text}</p>
-                </div>
-              </div>
-            ))
           )}
+
 
           {busy && (
             <div className="penny-msg-row penny-msg-coach">
