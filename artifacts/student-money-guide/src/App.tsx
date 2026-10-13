@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent, type ReactNode } from 'react';
+import { useState, useEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -102,6 +102,84 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
     setError(null);
     setApiNotice(null);
   };
+
+  const chatWindowRef = useRef<HTMLDivElement>(null);
+  const chatBottomRef = useRef<HTMLDivElement>(null);
+  const isInitialMount = useRef(true);
+
+  const scrollToBottom = (behavior: ScrollBehavior = 'smooth') => {
+    if (chatWindowRef.current) {
+      chatWindowRef.current.scrollTo({
+        top: chatWindowRef.current.scrollHeight,
+        behavior,
+      });
+    }
+    if (chatBottomRef.current) {
+      chatBottomRef.current.scrollIntoView({
+        behavior,
+        block: 'nearest',
+      });
+    }
+  };
+
+  // 1. Once user writes a prompt, during thinking, or when Penny answers, scroll down to latest message
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      scrollToBottom('auto');
+      return;
+    }
+    scrollToBottom('smooth');
+    const timer = setTimeout(() => scrollToBottom('smooth'), 60);
+    return () => clearTimeout(timer);
+  }, [messages, busy]);
+
+  // 2. If there is no input from the user, send one more message asking "Are you still there?" after 45 secs
+  useEffect(() => {
+    if (busy || messages.length === 0) return;
+    const lastMessage = messages[messages.length - 1];
+    // Only check when waiting for student response after a coach reply
+    if (lastMessage.role !== 'coach') return;
+    // Only send ONE inactivity message ("Are you still there?")
+    if (lastMessage.text.toLowerCase().includes('are you still there')) return;
+
+    const timer = setTimeout(() => {
+      setMessages((current) => [
+        ...current,
+        {
+          role: 'coach',
+          text: 'Are you still there?',
+        },
+      ]);
+
+      // Record this turn in the chat recorder for complete transcripts
+      const stageIdx = getEmpathyStageIndex(coachSettings.empathy);
+      const stageMeta = empathyStageMeta[stageIdx];
+      void recordChatTurn({
+        sessionId: getCurrentSessionId(),
+        studentMessage: '(No input for 45s)',
+        coachReply: 'Are you still there?',
+        empathyLevel: coachSettings.empathy,
+        empathyStage: stageMeta.stage,
+        stageTitle: stageMeta.title,
+        goalOrientation: coachSettings.goalOrientation,
+        goal: coachSettings.goal,
+        provider: 'built-in',
+        model: 'Inactivity Reminder (45s)',
+      });
+    }, 45000);
+
+    return () => clearTimeout(timer);
+  }, [
+    messages,
+    busy,
+    draft,
+    coachSettings.empathy,
+    coachSettings.goalOrientation,
+    coachSettings.goal,
+    currentStage.stage,
+    currentStage.title,
+  ]);
 
   const sendMessage = async (text: string) => {
     const clean = text.trim();
@@ -239,9 +317,10 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
         ℹ️ {apiNotice}
       </div>
     )}
-    <div className="chat-window" aria-live="polite" data-testid="chat-transcript">
+    <div className="chat-window" ref={chatWindowRef} aria-live="polite" data-testid="chat-transcript">
       {messages.length === 0 ? <div className="coach-welcome"><div className="coach-orbit"><Sparkles size={21}/></div><div><strong>Hey, you’re in the right place.</strong><p>Money is a learnable thing. What’s on your mind?</p></div></div> : messages.map((message, index) => <div className={`chat-line ${message.role}`} key={`${message.role}-${index}`} data-testid={`chat-message-${index}`}><span className="chat-avatar">{message.role === 'student' ? 'You' : 'P'}</span><p>{message.text}</p></div>)}
       {busy && <div className="chat-line coach-line"><span className="chat-avatar">P</span><p className="typing-dots" aria-label="Penny is thinking"><i/><i/><i/></p></div>}
+      <div ref={chatBottomRef} style={{ height: 1, width: '100%' }} aria-hidden="true" />
     </div>
     {error && <p className="chat-error" role="alert">{error}</p>}
     <div className="prompt-label">TRY ASKING</div><div className="prompt-list">{prompts.map((prompt, index) => <button type="button" className="prompt-chip" key={prompt} onClick={() => sendMessage(prompt)} data-testid={`button-prompt-${index}`}>{prompt}<ArrowUpRight size={13}/></button>)}</div>
