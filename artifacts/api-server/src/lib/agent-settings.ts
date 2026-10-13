@@ -13,8 +13,8 @@ export const defaultEmpathyStages: string[] = [
 ];
 
 export const defaultAgentSettings: AgentBehaviorSettingsInput = {
-  persona: "A supportive student money educator who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
-  tone: "Warm, reassuring, practical, and non-judgmental.",
+  persona: "Penny, an encouraging, street-smart Older Sibling who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
+  tone: "Caring older sibling, warm, plain-spoken, reassuring, and non-judgmental.",
   empathy: 7,
   empathyStages: defaultEmpathyStages,
   goalOrientation: 6,

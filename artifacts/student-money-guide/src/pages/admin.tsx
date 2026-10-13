@@ -110,8 +110,8 @@ function formatChatTime(isoString: string): string {
 }
 
 const defaultSettings: Settings = {
-  persona: "A supportive student money educator who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
-  tone: "Warm, reassuring, practical, and non-judgmental.",
+  persona: "Penny, an encouraging, street-smart Older Sibling who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
+  tone: "Caring older sibling, warm, plain-spoken, reassuring, and non-judgmental.",
   empathy: 7,
   empathyStages: defaultEmpathyStages,
   goalOrientation: 6,
@@ -611,6 +611,28 @@ export default function AdminPage() {
                       <div>
                         <h4>Let the student decide</h4>
                         <p>Conclude with choices and agency—never pressure, command, or dictate.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="admin-framework-example">
+                    <div className="admin-framework-example-badge">Gold Standard Reference Dialogue · Older Sibling</div>
+                    <div className="admin-framework-chat-dialogue">
+                      <div className="admin-framework-chat-msg student">
+                        <span className="admin-framework-speaker">Student</span>
+                        <p>“I got ₹5,000 this month and I've already spent ₹3,800. I still have two weeks left.”</p>
+                      </div>
+                      <div className="admin-framework-chat-msg penny">
+                        <span className="admin-framework-speaker">AI · Older Sibling</span>
+                        <p>“Okay, don't panic. You've got ₹1,200 left for two weeks — around ₹85 a day. Do you have any fixed expenses coming up? Let's account for those first and make a plan.”</p>
+                      </div>
+                      <div className="admin-framework-chat-msg student">
+                        <span className="admin-framework-speaker">Student</span>
+                        <p>“I have a metro recharge and a friend's birthday next week.”</p>
+                      </div>
+                      <div className="admin-framework-chat-msg penny">
+                        <span className="admin-framework-speaker">AI · Older Sibling</span>
+                        <p>“Got it. Let's set aside money for those first, then see what's left for food and other expenses. Want me to help you break it down?”</p>
                       </div>
                     </div>
                   </div>

@@ -1253,3 +1253,64 @@
     grid-template-columns: 1fr;
   }
 }
+
+.admin-framework-example {
+  margin-top: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px dashed #b8d6c3;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.admin-framework-example-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #173c34;
+  margin-bottom: 12px;
+}
+
+.admin-framework-chat-dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-framework-chat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.admin-framework-chat-msg.student {
+  background: #f1f5f3;
+  border-left: 3px solid #739f8f;
+}
+
+.admin-framework-chat-msg.penny {
+  background: #e4f2e9;
+  border-left: 3px solid #204b3e;
+}
+
+.admin-framework-speaker {
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #204b3e;
+}
+
+.admin-framework-chat-msg.student .admin-framework-speaker {
+  color: #4a6c60;
+}
+
+.admin-framework-chat-msg p {
+  margin: 0;
+  color: #173c34;
+}

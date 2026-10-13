@@ -509,10 +509,86 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
   return { topicId: 'open_ended', specificSubject: cleanSubject };
 }
 
+/**
+ * Detects real-life conversational budget scenarios (like the Older Sibling gold standard)
+ * where the student shares received amounts, spent amounts, and remaining time.
+ */
+function detectDirectBudgetScenario(question: string): string | null {
+  const q = question.toLowerCase();
+
+  // Pattern 1: User mentions upcoming fixed commitments (e.g., "metro recharge and a friend's birthday next week")
+  if (
+    (q.includes('metro') || q.includes('recharge') || q.includes('birthday') || q.includes('party') || q.includes('bus pass') || q.includes('train pass')) &&
+    (q.includes('have') || q.includes('next week') || q.includes('coming up') || q.includes('need to') || q.includes('and'))
+  ) {
+    return "Got it. Let's set aside money for those first, then see what's left for food and other expenses. Want me to help you break it down?";
+  }
+
+  // Pattern 2: User shares budget numbers (e.g., "I got 5,000 this month and I've already spent 3,800. I still have two weeks left.")
+  const numbers = question.match(/[\d,]+(?:\.\d+)?/g);
+  const hasIncomeWords = q.includes('got') || q.includes('received') || q.includes('allowance') || q.includes('have') || q.includes('earned') || q.includes('budget');
+  const hasSpentWords = q.includes('spent') || q.includes('used') || q.includes('paid') || q.includes('bought');
+  const hasTimeWords = q.includes('week') || q.includes('day') || q.includes('month') || q.includes('left') || q.includes('remaining');
+
+  if (numbers && numbers.length >= 2 && (hasSpentWords || hasIncomeWords) && hasTimeWords) {
+    const rawNums = numbers.map(n => parseFloat(n.replace(/,/g, ''))).filter(n => !isNaN(n) && n > 0);
+    if (rawNums.length >= 2) {
+      const total = Math.max(...rawNums);
+      const spentCandidates = rawNums.filter(n => n < total);
+      if (spentCandidates.length > 0) {
+        const spent = spentCandidates[0];
+        const remaining = total - spent;
+        if (remaining > 0) {
+          // Detect currency symbol
+          let sym = "";
+          if (question.includes("₹") || q.includes("rs") || q.includes("inr")) sym = "₹";
+          else if (question.includes("■")) sym = "₹";
+          else if (question.includes("$")) sym = "$";
+          else if (question.includes("£")) sym = "£";
+          else if (question.includes("€")) sym = "€";
+
+          // Detect duration
+          let days = 14;
+          let timeLabel = "two weeks";
+          if (q.includes("1 week") || q.includes("one week") || q.includes("a week")) {
+            days = 7;
+            timeLabel = "one week";
+          } else if (q.includes("2 week") || q.includes("two week")) {
+            days = 14;
+            timeLabel = "two weeks";
+          } else if (q.includes("3 week") || q.includes("three week")) {
+            days = 21;
+            timeLabel = "three weeks";
+          } else if (q.includes("month")) {
+            days = 30;
+            timeLabel = "the month";
+          } else if (q.includes("day")) {
+            const dayMatch = q.match(/(\d+)\s*days?/);
+            if (dayMatch) {
+              days = parseInt(dayMatch[1], 10);
+              timeLabel = `${days} days`;
+            }
+          }
+          const perDay = Math.floor(remaining / days);
+          return `Okay, don't panic. You've got ${sym}${remaining.toLocaleString()} left for ${timeLabel} — around ${sym}${perDay.toLocaleString()} a day. Do you have any fixed expenses coming up? Let's account for those first and make a plan.`;
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
 export function generateCoachResponse(
   question: string,
   settings: AgentBehaviorSettings,
 ): string {
+  // Check for direct interactive budget scenario (Older Sibling gold standard)
+  const scenarioMatch = detectDirectBudgetScenario(question);
+  if (scenarioMatch) {
+    return scenarioMatch;
+  }
+
   const empathy = Math.max(0, Math.min(10, settings.empathy ?? 7));
   const goalOrientation = Math.max(0, Math.min(10, settings.goalOrientation ?? 6));
   const stages = settings.empathyStages && settings.empathyStages.length === 5
@@ -525,25 +601,24 @@ export function generateCoachResponse(
   const goal = (settings.goal || "").trim();
 
   // ========================================================================
-  // FRAMEWORK STEP 1: REASSURE FIRST
-  // Open with warmth, validation, and emotional safety tailored to empathy level
+  // FRAMEWORK STEP 1: REASSURE FIRST (Older Sibling Calming)
+  // Open with warmth, validation, and emotional safety
   // ========================================================================
   let step1Reassure = "";
   if (empathy <= 2) {
-    step1Reassure = `Regarding ${specificSubject}: take a calm look at the facts without any judgment.`;
+    step1Reassure = `Okay, regarding ${specificSubject}: let's look at the numbers cleanly without any stress.`;
   } else if (empathy <= 4) {
-    step1Reassure = `First, know that asking about ${specificSubject} is a very sensible, practical step to take in college.`;
+    step1Reassure = `Got it. First of all, looking into ${specificSubject} is a really smart, practical move.`;
   } else if (empathy <= 6) {
-    step1Reassure = `First of all, take a breath: it's completely normal to feel uncertain or stressed about ${specificSubject}—most students were never taught this!`;
+    step1Reassure = `Okay, don't panic! It's completely normal to feel uncertain or stressed about ${specificSubject}—most students were never taught this.`;
   } else if (empathy <= 8) {
-    step1Reassure = `First, give yourself real credit! Taking the initiative to ask about ${specificSubject} shows genuine courage and foresight.`;
+    step1Reassure = `Hey, give yourself credit! Facing ${specificSubject} head-on takes real courage, and you're already doing great just by asking.`;
   } else {
-    step1Reassure = `First, take a slow, gentle breath. Money anxiety around ${specificSubject} is so heavy, but your worth isn't defined by numbers and you are in a safe, supportive space.`;
+    step1Reassure = `Take a deep breath and let your shoulders drop. Navigating ${specificSubject} can feel heavy, but you are not alone and we will figure it out together step by step.`;
   }
 
   // ========================================================================
-  // FRAMEWORK STEP 2: UNDERSTAND THE SITUATION
-  // Explain the financial concept plainly, connecting to student circumstances
+  // FRAMEWORK STEP 2: UNDERSTAND THE SITUATION (Plain, student-friendly clarity)
   // ========================================================================
   let step2Understand = "";
   if (empathy <= 2) {
@@ -559,35 +634,33 @@ export function generateCoachResponse(
   }
 
   // ========================================================================
-  // FRAMEWORK STEP 3: MAKE A REALISTIC PLAN
-  // Provide a concrete, low-stress micro-plan that actually works on a student budget
+  // FRAMEWORK STEP 3: MAKE A REALISTIC PLAN (Older Sibling actionable micro-step)
   // ========================================================================
   let step3RealisticPlan = "";
   if (goalOrientation <= 3) {
     step3RealisticPlan = goal
-      ? `A realistic, low-pressure plan: whenever you have a quiet moment, glance at one number connected to '${goal}'.`
-      : "A realistic starting plan: just observe your balance or receipts for the next few days without trying to change everything at once.";
+      ? `A realistic, low-pressure plan: whenever you have a quiet moment, just glance at one number connected to '${goal}'.`
+      : "A realistic starting plan: let's account for your fixed commitments first, then observe what's left without putting pressure on yourself.";
   } else if (goalOrientation <= 7) {
     step3RealisticPlan = goal
-      ? `Here is a realistic plan: take one small 5-minute action today toward '${goal}', like writing down your top expense or setting aside $10.`
-      : "Here is a realistic plan: pick one small expense or account to check this week so you build confidence step by step.";
+      ? `Here's a realistic plan: let's set aside 5 minutes today to take one small step toward '${goal}'.`
+      : "Here's a realistic plan: let's identify your fixed essentials first, then see what's left for daily expenses.";
   } else {
     step3RealisticPlan = goal
-      ? `Here is a clear, actionable plan: spend 5 minutes today completing one concrete step toward '${goal}'.`
-      : "Here is a clear, actionable plan: set a 5-minute timer today to list your current balance and next bill due date.";
+      ? `Here's a concrete plan: let's take one decisive 5-minute action today toward '${goal}'.`
+      : "Here's a concrete plan: let's lock in your fixed costs today, then break the rest into a daily spending limit.";
   }
 
   // ========================================================================
-  // FRAMEWORK STEP 4: LET THE STUDENT DECIDE
-  // Hand agency, autonomy, and pacing back to the student—never pressure
+  // FRAMEWORK STEP 4: LET THE STUDENT DECIDE (Older Sibling Agency & Partnership)
   // ========================================================================
   let step4StudentDecides = "";
   if (empathy <= 4) {
-    step4StudentDecides = "How does that sound to you? You decide what pace feels right.";
+    step4StudentDecides = "Want me to help you break it down?";
   } else if (empathy <= 7) {
-    step4StudentDecides = "How does that feel? Would you like to start with that, or is there another part you'd prefer to explore first?";
+    step4StudentDecides = "Want to walk through that together, or explore something else first?";
   } else {
-    step4StudentDecides = "You're completely in the driver's seat—what feels kindest and most manageable for you right now?";
+    step4StudentDecides = "You're completely in the driver's seat—what feels kindest and easiest to start with?";
   }
 
   return `${step1Reassure} ${step2Understand} ${step3RealisticPlan} ${step4StudentDecides}`;
