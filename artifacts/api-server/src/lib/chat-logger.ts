@@ -1,6 +1,6 @@
 import type { RecordChatInput } from "@workspace/api-zod";
 import { db, chatLogsTable, type ChatLog } from "@workspace/db";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 
 export interface StoredChatRecord {
   id: string;
@@ -114,6 +114,18 @@ export async function clearRecordedChatLogs(): Promise<void> {
   memoryLogs.length = 0;
   try {
     await db.delete(chatLogsTable);
+  } catch (err) {
+    // Ignore error if table not provisioned
+  }
+}
+
+export async function deleteRecordedChatSession(sessionId: string): Promise<void> {
+  const filtered = memoryLogs.filter((m) => m.sessionId !== sessionId);
+  memoryLogs.length = 0;
+  memoryLogs.push(...filtered);
+
+  try {
+    await db.delete(chatLogsTable).where(eq(chatLogsTable.sessionId, sessionId));
   } catch (err) {
     // Ignore error if table not provisioned
   }

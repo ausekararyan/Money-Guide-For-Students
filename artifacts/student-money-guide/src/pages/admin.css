@@ -992,6 +992,31 @@
   border-radius: 5px;
 }
 
+.admin-session-delete-icon-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #9cb2a6;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 120ms ease;
+}
+
+.admin-session-delete-icon-btn:hover {
+  background: #fde8e8;
+  color: #c53030;
+}
+
+.admin-transcript-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* Transcript Panel & Chat Turns */
 .admin-transcript-panel {
   background: #ffffff;

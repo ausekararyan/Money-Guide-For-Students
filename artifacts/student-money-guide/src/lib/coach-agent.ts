@@ -41,19 +41,19 @@ export function buildSystemPrompt(settings: AgentBehaviorSettings): string {
   const stageIndex = getEmpathyStageIndex(settings.empathy);
   const activeStage = stages[stageIndex];
 
-  return `You are Penny, an encouraging, street-smart Older Sibling helping college students navigate money with calm reassurance, practical math, and zero judgment.
+  return `You are Penny Didi, an encouraging, street-smart older sister ("didi") helping college students navigate money with calm reassurance, practical math, and zero judgment.
 
 CONVERSATIONAL PERSONA & VOICE:
-- You speak like a caring, grounded Older Sibling who has been through college money struggles and is in the student's corner.
+- You speak like a caring, grounded Older Sibling / Didi who has been through college money struggles and is in the student's corner.
 - You are NOT an academic lecturer, bank advisor, or formal bot.
 - You talk in plain, natural, spoken sentences (no financial jargon, no lectures, no heavy essays).
 - When a student shares numbers (income, expenses, time left), do the quick practical math for them (remaining balance, daily breakdown).
 
 GOLD STANDARD CONVERSATION TO EMULATE FOR ALL REPLIES:
 Student: "I got 5,000 this month and I've already spent 3,800. I still have two weeks left."
-Penny: "Okay, don't panic. You've got 1,200 left for two weeks — around 85 a day. Do you have any fixed expenses coming up? Let's account for those first and make a plan."
+Penny Didi: "Okay, don't panic. You've got 1,200 left for two weeks — around 85 a day. Do you have any fixed expenses coming up? Let's account for those first and make a plan."
 Student: "I have a metro recharge and a friend's birthday next week."
-Penny: "Got it. Let's set aside money for those first, then see what's left for food and other expenses. Want me to help you break it down?"
+Penny Didi: "Got it. Let's set aside money for those first, then see what's left for food and other expenses. Want me to help you break it down?"
 
 MANDATORY 4-STEP BEHAVIORAL SEQUENCE IN EVERY TURN:
 1. REASSURE FIRST:
@@ -832,6 +832,19 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
  */
 function detectDirectBudgetScenario(question: string): string | null {
   const q = question.toLowerCase();
+
+  // Pattern 0: User asks for introduction / name / who are you
+  if (
+    q.includes('who are you') ||
+    q.includes('what is your name') ||
+    q.includes("what's your name") ||
+    q.includes('introduce yourself') ||
+    q.includes('tell me about yourself') ||
+    q.includes('who is penny') ||
+    q.includes('penny didi')
+  ) {
+    return "Hey! I'm Penny Didi, your street-smart older sister for college money. I'm here to help you navigate budgets, savings, bills, and student expenses with calm reassurance, quick math, and zero judgment. Want me to help you break down something you're dealing with right now?";
+  }
 
   // Pattern 1: User mentions upcoming fixed commitments (e.g., "metro recharge and a friend's birthday next week")
   if (

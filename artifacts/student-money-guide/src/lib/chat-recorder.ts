@@ -193,6 +193,27 @@ export function clearAllRecordedChats(): void {
 }
 
 /**
+ * Delete a specific individual conversation session
+ */
+export function deleteRecordedChatSession(sessionId: string): void {
+  try {
+    const existing = getRecordedChatTurns();
+    const remaining = existing.filter((t) => t.sessionId !== sessionId);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining));
+
+    const activeId = localStorage.getItem(ACTIVE_SESSION_KEY);
+    if (activeId === sessionId) {
+      localStorage.removeItem(ACTIVE_MESSAGES_KEY);
+      startNewChatSession();
+    }
+
+    window.dispatchEvent(new CustomEvent("pennywise:chat-recorded", { detail: null }));
+  } catch (err) {
+    console.warn("[Penny Recorder] Could not delete session:", err);
+  }
+}
+
+/**
  * Export transcripts as downloadable JSON
  */
 export function exportChatsAsJSON(): string {

@@ -21,6 +21,7 @@ import {
 } from "../lib/agent-settings";
 import {
   clearRecordedChatLogs,
+  deleteRecordedChatSession,
   getRecordedChatLogs,
 } from "../lib/chat-logger";
 
@@ -158,6 +159,24 @@ router.delete("/admin/chats", async (req, res): Promise<void> => {
   } catch (error) {
     req.log.error({ err: error }, "Could not clear recorded chats");
     res.status(500).json({ error: "Could not clear recorded chats." });
+  }
+});
+
+router.delete("/admin/chats/:sessionId", async (req, res): Promise<void> => {
+  if (!requireAdmin(req, res)) return;
+
+  const { sessionId } = req.params;
+  if (!sessionId) {
+    res.status(400).json({ error: "Session ID required" });
+    return;
+  }
+
+  try {
+    await deleteRecordedChatSession(sessionId);
+    res.status(204).end();
+  } catch (error) {
+    req.log.error({ err: error, sessionId }, "Could not delete recorded chat session");
+    res.status(500).json({ error: "Could not delete conversation." });
   }
 });
 

@@ -32,6 +32,7 @@ import { testApiKeyConnection } from "../lib/coach-agent";
 import {
   getRecordedChatSessions,
   clearAllRecordedChats,
+  deleteRecordedChatSession,
   exportChatsAsJSON,
   exportChatsAsCSV,
   type RecordedChatSession,
@@ -110,8 +111,8 @@ function formatChatTime(isoString: string): string {
 }
 
 const defaultSettings: Settings = {
-  persona: "Penny, an encouraging, street-smart Older Sibling who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
-  tone: "Caring older sibling, warm, plain-spoken, reassuring, and non-judgmental.",
+  persona: "Penny Didi, an encouraging, street-smart Older Sibling who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
+  tone: "Caring older sister (didi), warm, plain-spoken, reassuring, and non-judgmental.",
   empathy: 7,
   empathyStages: defaultEmpathyStages,
   goalOrientation: 6,
@@ -439,6 +440,33 @@ export default function AdminPage() {
     navigator.clipboard.writeText(text);
     setCopiedSessionId(session.sessionId);
     setTimeout(() => setCopiedSessionId(null), 2200);
+  }
+
+  async function handleDeleteSession(session: RecordedChatSession) {
+    const preview = session.firstQuestion
+      ? `"${session.firstQuestion.slice(0, 36)}..."`
+      : `Session ${session.sessionId.slice(-6)}`;
+    const confirmed = window.confirm(
+      `Delete conversation ${preview} (${session.turns.length} turns)? This action cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    try {
+      deleteRecordedChatSession(session.sessionId);
+      try {
+        await fetch(`/api/admin/chats/${encodeURIComponent(session.sessionId)}`, {
+          method: "DELETE",
+          credentials: "include",
+        });
+      } catch {}
+
+      setSessions((prev) => prev.filter((s) => s.sessionId !== session.sessionId));
+      setSelectedSessionId((prev) => (prev === session.sessionId ? null : prev));
+      setNotice("Conversation deleted successfully.");
+      setTimeout(() => setNotice(""), 3000);
+    } catch {
+      setError("Failed to delete conversation.");
+    }
   }
 
   const filteredSessions = useMemo(() => {
@@ -1099,6 +1127,17 @@ export default function AdminPage() {
                                 <span className="admin-meta-provider">
                                   {session.provider}
                                 </span>
+                                <button
+                                  type="button"
+                                  className="admin-session-delete-icon-btn"
+                                  title="Delete this conversation"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    void handleDeleteSession(session);
+                                  }}
+                                >
+                                  <Trash2 size={12} aria-hidden="true" />
+                                </button>
                               </div>
                             </button>
                           );
@@ -1116,23 +1155,34 @@ export default function AdminPage() {
                               Session <code>{activeSelectedSession.sessionId.slice(-10)}</code> · {activeSelectedSession.turns.length} {activeSelectedSession.turns.length === 1 ? "turn" : "turns"} · Started {formatChatTime(activeSelectedSession.startedAt)}
                             </p>
                           </div>
-                          <button
-                            type="button"
-                            className="admin-secondary-button admin-copy-btn"
-                            onClick={() => handleCopyTranscript(activeSelectedSession)}
-                          >
-                            {copiedSessionId === activeSelectedSession.sessionId ? (
-                              <>
-                                <Check size={14} aria-hidden="true" />
-                                Copied
-                              </>
-                            ) : (
-                              <>
-                                <Copy size={14} aria-hidden="true" />
-                                Copy transcript
-                              </>
-                            )}
-                          </button>
+                          <div className="admin-transcript-actions">
+                            <button
+                              type="button"
+                              className="admin-secondary-button admin-copy-btn"
+                              onClick={() => handleCopyTranscript(activeSelectedSession)}
+                            >
+                              {copiedSessionId === activeSelectedSession.sessionId ? (
+                                <>
+                                  <Check size={14} aria-hidden="true" />
+                                  Copied
+                                </>
+                              ) : (
+                                <>
+                                  <Copy size={14} aria-hidden="true" />
+                                  Copy transcript
+                                </>
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              className="admin-secondary-button admin-danger-btn admin-delete-session-btn"
+                              onClick={() => void handleDeleteSession(activeSelectedSession)}
+                              title="Delete this conversation"
+                            >
+                              <Trash2 size={14} aria-hidden="true" />
+                              Delete conversation
+                            </button>
+                          </div>
                         </div>
 
                         <div className="admin-transcript-turns">
@@ -1156,7 +1206,7 @@ export default function AdminPage() {
                               <div className="admin-turn-bubble admin-turn-coach">
                                 <div className="admin-bubble-sender">
                                   <Bot size={13} aria-hidden="true" />
-                                  <span>Penny</span>
+                                  <span>Penny Didi</span>
                                   <span className="admin-badge-pill admin-badge-stage">
                                     Stage {turn.empathyStage} · Level {turn.empathyLevel}
                                   </span>

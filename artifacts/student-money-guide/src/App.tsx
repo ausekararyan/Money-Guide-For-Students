@@ -28,12 +28,49 @@ const queryClient = new QueryClient();
 type Message = { role: 'student' | 'coach'; text: string };
 const prompts = ['How do I start a budget?', 'How much should I save?', 'I have student loan debt. Now what?', 'How does investing actually work?'];
 
-function Coach({ embedded = false }: { embedded?: boolean }) {
+function Coach() {
+  const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(() => getSavedActiveMessages());
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [apiNotice, setApiNotice] = useState<string | null>(null);
+
+  // Auto-open chatbot after 2.5s delay when user lands on webpage
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsOpen(true);
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Listen for hash change or click on any link pointing to #coach
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === '#coach') {
+        setIsOpen(true);
+      }
+    };
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+
+    const handleCustomOpen = () => setIsOpen(true);
+    window.addEventListener('penny:open-chat', handleCustomOpen);
+
+    const handleDocClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement).closest('a[href="#coach"]');
+      if (target) {
+        setIsOpen(true);
+      }
+    };
+    document.addEventListener('click', handleDocClick);
+
+    return () => {
+      window.removeEventListener('hashchange', checkHash);
+      window.removeEventListener('penny:open-chat', handleCustomOpen);
+      document.removeEventListener('click', handleDocClick);
+    };
+  }, []);
 
   // Read current settings from storage into state so stage switching is immediately interactive
   const [coachSettings, setCoachSettings] = useState<AgentBehaviorSettings>(() => {
@@ -124,6 +161,7 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
 
   // 1. Once user writes a prompt, during thinking, or when Penny answers, scroll down to latest message
   useEffect(() => {
+    if (!isOpen) return;
     if (isInitialMount.current) {
       isInitialMount.current = false;
       scrollToBottom('auto');
@@ -132,7 +170,7 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
     scrollToBottom('smooth');
     const timer = setTimeout(() => scrollToBottom('smooth'), 60);
     return () => clearTimeout(timer);
-  }, [messages, busy]);
+  }, [messages, busy, isOpen]);
 
   // 2. If there is no input from the user, send one more message asking "Are you still there?" after 45 secs
   useEffect(() => {
@@ -265,68 +303,194 @@ function Coach({ embedded = false }: { embedded?: boolean }) {
   const hasApiKey = Boolean(coachSettings.apiKey && coachSettings.apiKey.trim().length > 0);
   const providerLabel = coachSettings.apiKey?.startsWith('sk-') ? 'OpenAI' : 'Gemini';
 
-  return <section className={`coach ${embedded ? 'coach-embedded' : ''}`} id="coach" aria-labelledby="coach-title" data-testid="section-money-coach">
-    <div className="coach-top">
-      <div className="coach-badge"><MessageCircle size={19} strokeWidth={1.8}/></div>
-      <div>
-        <div className="eyebrow light-eyebrow">A little clarity, right here</div>
-        <h2 id="coach-title">Money questions?<br/><em>Start anywhere.</em></h2>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+  // Floating launcher when closed at bottom right
+  if (!isOpen) {
+    return (
+      <aside className="penny-chat-widget" aria-label="Penny Didi Chatbot Widget">
         <button
           type="button"
-          onClick={handleNewChat}
-          className="coach-new-chat-btn"
-          title="Start a new chat thread (past chats stay saved in records)"
+          className="penny-launcher"
+          onClick={() => setIsOpen(true)}
+          aria-label="Open Penny Didi chatbot"
+          data-testid="button-open-penny"
         >
-          <RotateCcw size={12} aria-hidden="true" />
-          New chat
+          <span className="penny-launcher-avatar">
+            PD
+            <span className="penny-launcher-status" />
+          </span>
+          <span className="penny-launcher-text">Ask Penny Didi</span>
+          <Sparkles size={15} className="penny-launcher-sparkle" aria-hidden="true" />
         </button>
-        <span className="coach-online">
-          <span/>
-          {hasApiKey ? `✨ ${providerLabel} AI · S${currentStage.stage} (${coachSettings.empathy}/10)` : `Stage ${currentStage.stage} (${coachSettings.empathy}/10) · Online`}
-        </span>
-      </div>
-    </div>
+      </aside>
+    );
+  }
 
-    {/* Interactive Empathy Stage Selector */}
-    <div className="coach-stages-bar" role="radiogroup" aria-label="Select empathy stage">
-      <span className="coach-stages-label">EMPATHY STAGE:</span>
-      {empathyStageMeta.map((meta, index) => {
-        const isActive = currentStageIndex === index;
-        const stageLevel = [1, 4, 6, 8, 10][index];
-        return (
+  // Generic Floating Chatbot Window at bottom right
+  return (
+    <aside
+      className="penny-chat-widget"
+      id="coach"
+      aria-label="Penny Didi Money Coach"
+      data-testid="section-money-coach"
+    >
+      <div className="penny-chat-window">
+        {/* Header */}
+        <div className="penny-chat-header">
+          <div className="penny-header-left">
+            <div className="penny-header-avatar">
+              PD
+              <span className="penny-avatar-status" />
+            </div>
+            <div>
+              <div className="penny-header-title">Penny Didi</div>
+              <div className="penny-header-status">
+                {hasApiKey ? `✨ ${providerLabel} AI · Online` : `Stage ${currentStage.stage} (${coachSettings.empathy}/10) · Online`}
+              </div>
+            </div>
+          </div>
+          <div className="penny-header-actions">
+            <button
+              type="button"
+              onClick={handleNewChat}
+              className="penny-header-btn"
+              title="Start a new chat thread (past chats stay saved)"
+              aria-label="Start new chat"
+            >
+              <RotateCcw size={14} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="penny-header-btn"
+              title="Close chat"
+              aria-label="Close chat"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Empathy Stages Strip */}
+        <div className="penny-stages-strip" role="radiogroup" aria-label="Select empathy stage">
+          <span className="penny-stages-title">STAGE:</span>
+          {empathyStageMeta.map((meta, index) => {
+            const isActive = currentStageIndex === index;
+            const stageLevel = [1, 4, 6, 8, 10][index];
+            return (
+              <button
+                key={meta.stage}
+                type="button"
+                className={`penny-stage-pill ${isActive ? 'penny-stage-pill-active' : ''}`}
+                onClick={() => handleStageSelect(stageLevel)}
+                title={`${meta.title} (${meta.range})`}
+                role="radio"
+                aria-checked={isActive}
+              >
+                S{meta.stage} {meta.title}
+              </button>
+            );
+          })}
+        </div>
+
+        {apiNotice && (
+          <div className="penny-notice-bar">
+            ℹ️ {apiNotice}
+          </div>
+        )}
+
+        {/* Messages Body */}
+        <div
+          className="penny-chat-body"
+          ref={chatWindowRef}
+          aria-live="polite"
+          data-testid="chat-transcript"
+        >
+          {messages.length === 0 ? (
+            <div className="penny-welcome-card">
+              <div className="penny-welcome-avatar">
+                PD
+                <Sparkles size={14} className="penny-welcome-spark" />
+              </div>
+              <h3>Hey! I’m Penny Didi 👋</h3>
+              <p>Your street-smart older sister for all money questions. No stress, no panic, no judgment. What’s on your mind?</p>
+              <div className="penny-welcome-chips-label">POPULAR QUESTIONS</div>
+              <div className="penny-welcome-chips">
+                {prompts.map((prompt, index) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    className="penny-chip"
+                    onClick={() => sendMessage(prompt)}
+                    data-testid={`button-prompt-${index}`}
+                  >
+                    <span>{prompt}</span>
+                    <ArrowUpRight size={13} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            messages.map((message, index) => (
+              <div
+                className={`penny-msg-row ${message.role === 'student' ? 'penny-msg-student' : 'penny-msg-coach'}`}
+                key={`${message.role}-${index}`}
+                data-testid={`chat-message-${index}`}
+              >
+                <div className="penny-msg-avatar">
+                  {message.role === 'student' ? 'You' : 'PD'}
+                </div>
+                <div className="penny-msg-bubble">
+                  <p>{message.text}</p>
+                </div>
+              </div>
+            ))
+          )}
+
+          {busy && (
+            <div className="penny-msg-row penny-msg-coach">
+              <div className="penny-msg-avatar">PD</div>
+              <div className="penny-msg-bubble">
+                <div className="penny-msg-typing" aria-label="Penny Didi is typing">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div ref={chatBottomRef} style={{ height: 1, width: '100%' }} aria-hidden="true" />
+        </div>
+
+        {error && <p className="chat-error" style={{ margin: '0 12px 6px' }} role="alert">{error}</p>}
+
+        {/* Chat Input Form */}
+        <form className="penny-input-form" onSubmit={submit}>
+          <label className="sr-only" htmlFor="penny-input">Ask Penny Didi a question</label>
+          <input
+            id="penny-input"
+            value={draft}
+            maxLength={1500}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder="Ask Penny Didi anything…"
+            data-testid="input-coach-question"
+          />
           <button
-            key={meta.stage}
-            type="button"
-            className={`coach-stage-btn ${isActive ? 'coach-stage-btn-active' : ''}`}
-            onClick={() => handleStageSelect(stageLevel)}
-            title={`${meta.title} (${meta.range})`}
-            role="radio"
-            aria-checked={isActive}
+            aria-label="Send question"
+            type="submit"
+            disabled={!draft.trim() || busy}
+            data-testid="button-send-question"
           >
-            <span>S{meta.stage}</span> {meta.title}
+            <Send size={15} />
           </button>
-        );
-      })}
-    </div>
+        </form>
 
-    <p className="coach-intro">No jargon, no judgment. Ask any money question and get thoughtful guidance tailored to Stage {currentStage.stage} ({currentStage.title}).</p>
-    {apiNotice && (
-      <div style={{ margin: '0 0 12px', padding: '8px 12px', background: '#fffbeb', border: '1px solid #fef3c7', borderRadius: '9px', fontSize: '12px', color: '#92400e' }}>
-        ℹ️ {apiNotice}
+        <div className="penny-disclaimer">
+          <ShieldCheck size={12} /> For learning, not personal financial, tax, or investment advice.
+        </div>
       </div>
-    )}
-    <div className="chat-window" ref={chatWindowRef} aria-live="polite" data-testid="chat-transcript">
-      {messages.length === 0 ? <div className="coach-welcome"><div className="coach-orbit"><Sparkles size={21}/></div><div><strong>Hey, you’re in the right place.</strong><p>Money is a learnable thing. What’s on your mind?</p></div></div> : messages.map((message, index) => <div className={`chat-line ${message.role}`} key={`${message.role}-${index}`} data-testid={`chat-message-${index}`}><span className="chat-avatar">{message.role === 'student' ? 'You' : 'P'}</span><p>{message.text}</p></div>)}
-      {busy && <div className="chat-line coach-line"><span className="chat-avatar">P</span><p className="typing-dots" aria-label="Penny is thinking"><i/><i/><i/></p></div>}
-      <div ref={chatBottomRef} style={{ height: 1, width: '100%' }} aria-hidden="true" />
-    </div>
-    {error && <p className="chat-error" role="alert">{error}</p>}
-    <div className="prompt-label">TRY ASKING</div><div className="prompt-list">{prompts.map((prompt, index) => <button type="button" className="prompt-chip" key={prompt} onClick={() => sendMessage(prompt)} data-testid={`button-prompt-${index}`}>{prompt}<ArrowUpRight size={13}/></button>)}</div>
-    <form className="chat-form" onSubmit={submit}><label className="sr-only" htmlFor="coach-input">Ask a money question</label><input id="coach-input" value={draft} maxLength={1500} onChange={(e) => setDraft(e.target.value)} placeholder="Type a money question…" data-testid="input-coach-question"/><button aria-label="Send question" type="submit" disabled={!draft.trim() || busy} data-testid="button-send-question"><Send size={17}/></button></form>
-    <p className="coach-disclaimer"><ShieldCheck size={14}/> For learning, not personal financial, tax, or investment advice.</p>
-  </section>;
+    </aside>
+  );
 }
 
 function Home() {
@@ -341,7 +505,7 @@ function Home() {
     <header className="site-header"><a className="brand" href="#home" data-testid="link-brand"><span className="brand-mark"><Coins size={20}/></span><span>pennywise<span className="brand-period">.</span></span></a><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} data-testid="button-mobile-menu">{menuOpen ? <X/> : <Menu/>}</button><nav className={menuOpen ? 'nav-open' : ''} aria-label="Main navigation"><a href="#start" onClick={() => setMenuOpen(false)} data-testid="link-get-started">Get started</a><a href="#learn" onClick={() => setMenuOpen(false)} data-testid="link-learn">Explore the basics</a><a href="#coach" onClick={() => setMenuOpen(false)} data-testid="link-coach">Ask Penny</a><a href="#faq" onClick={() => setMenuOpen(false)} data-testid="link-faq">FAQ</a></nav><a className="nav-cta" href="#coach" data-testid="button-nav-ask">Ask a question <ArrowUpRight size={15}/></a></header>
 
     <section className="hero" id="home"><div className="hero-grain"/><div className="hero-copy"><p className="eyebrow"><span className="eyebrow-dot"/> YOUR MONEY, YOUR PACE</p><h1>Money stuff<br/>doesn’t have to<br/><em>feel like a lot.</em></h1><p className="hero-description">A friendly starting point for the money questions nobody covered in class. Learn a little. Try one small thing. Build from there.</p><div className="hero-actions"><a href="#start" className="button-primary" data-testid="button-start-exploring">Find your first step <ArrowRight size={17}/></a><a href="#coach" className="button-text" data-testid="button-talk-to-penny"><span className="play-icon"><MessageCircle size={15}/></span> Ask Penny a question</a></div><div className="hero-proof"><div className="proof-avatars"><span>J</span><span>M</span><span>A</span><span>+</span></div><p>Made for the <strong>figuring-it-out</strong> years</p></div></div>
-    <div className="hero-art" aria-label="Illustrated plant growing from a coin pot" role="img" data-testid="hero-illustration"><div className="art-sun"/><div className="art-note note-one"><span>little by little</span><ArrowDown size={13}/></div><div className="art-note note-two"><span>you’ve got this</span><Heart size={13}/></div><svg className="plant-svg" viewBox="0 0 510 550" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M245 353C245 284 241 220 226 161M246 300C282 257 305 220 313 175M238 254C204 224 178 189 169 143M254 337C287 307 324 289 362 279" stroke="#285D4C" strokeWidth="8" strokeLinecap="round"/><path d="M224 184C173 172 144 132 148 89C194 86 233 118 230 164C229 173 227 180 224 184Z" fill="#9BBE94" stroke="#285D4C" strokeWidth="5"/><path d="M307 194C304 147 333 112 376 105C389 148 371 191 330 204C322 207 313 204 307 194Z" fill="#BED1A6" stroke="#285D4C" strokeWidth="5"/><path d="M178 198C139 221 94 209 71 176C104 145 149 147 177 177C183 183 183 192 178 198Z" fill="#E59E75" stroke="#285D4C" strokeWidth="5"/><path d="M355 288C375 249 419 234 457 251C445 293 408 316 368 303C360 301 355 295 355 288Z" fill="#9BBE94" stroke="#285D4C" strokeWidth="5"/><path d="M247 347C195 334 170 353 167 391C202 402 236 385 247 347Z" fill="#BED1A6" stroke="#285D4C" strokeWidth="5"/><path d="M203 356L219 542H310L328 356H203Z" fill="#D9835B" stroke="#285D4C" strokeWidth="6"/><path d="M203 357C233 369 300 370 328 357" stroke="#285D4C" strokeWidth="7"/><path d="M216 418C248 429 282 429 316 418" stroke="#EBA98A" strokeWidth="5"/><circle cx="263" cy="467" r="24" fill="#F4D9A5" stroke="#285D4C" strokeWidth="4"/><path d="M257 467H269M263 459V475" stroke="#285D4C" strokeWidth="3" strokeLinecap="round"/><path d="M166 542H342" stroke="#285D4C" strokeWidth="7" strokeLinecap="round"/></svg><div className="art-caption"><span className="caption-line"/>A little growth adds up.</div><div className="art-dot dot-a"/><div className="art-dot dot-b"/></div><Coach embedded/><div className="hero-bottom"><span>01 / A BETTER PLACE TO BEGIN</span><a href="#start" aria-label="Scroll to get started" data-testid="link-scroll-start">SCROLL TO EXPLORE <ArrowDown size={13}/></a></div></section>
+    <div className="hero-art" aria-label="Illustrated plant growing from a coin pot" role="img" data-testid="hero-illustration"><div className="art-sun"/><div className="art-note note-one"><span>little by little</span><ArrowDown size={13}/></div><div className="art-note note-two"><span>you’ve got this</span><Heart size={13}/></div><svg className="plant-svg" viewBox="0 0 510 550" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M245 353C245 284 241 220 226 161M246 300C282 257 305 220 313 175M238 254C204 224 178 189 169 143M254 337C287 307 324 289 362 279" stroke="#285D4C" strokeWidth="8" strokeLinecap="round"/><path d="M224 184C173 172 144 132 148 89C194 86 233 118 230 164C229 173 227 180 224 184Z" fill="#9BBE94" stroke="#285D4C" strokeWidth="5"/><path d="M307 194C304 147 333 112 376 105C389 148 371 191 330 204C322 207 313 204 307 194Z" fill="#BED1A6" stroke="#285D4C" strokeWidth="5"/><path d="M178 198C139 221 94 209 71 176C104 145 149 147 177 177C183 183 183 192 178 198Z" fill="#E59E75" stroke="#285D4C" strokeWidth="5"/><path d="M355 288C375 249 419 234 457 251C445 293 408 316 368 303C360 301 355 295 355 288Z" fill="#9BBE94" stroke="#285D4C" strokeWidth="5"/><path d="M247 347C195 334 170 353 167 391C202 402 236 385 247 347Z" fill="#BED1A6" stroke="#285D4C" strokeWidth="5"/><path d="M203 356L219 542H310L328 356H203Z" fill="#D9835B" stroke="#285D4C" strokeWidth="6"/><path d="M203 357C233 369 300 370 328 357" stroke="#285D4C" strokeWidth="7"/><path d="M216 418C248 429 282 429 316 418" stroke="#EBA98A" strokeWidth="5"/><circle cx="263" cy="467" r="24" fill="#F4D9A5" stroke="#285D4C" strokeWidth="4"/><path d="M257 467H269M263 459V475" stroke="#285D4C" strokeWidth="3" strokeLinecap="round"/><path d="M166 542H342" stroke="#285D4C" strokeWidth="7" strokeLinecap="round"/></svg><div className="art-caption"><span className="caption-line"/>A little growth adds up.</div><div className="art-dot dot-a"/><div className="art-dot dot-b"/></div><div className="hero-bottom"><span>01 / A BETTER PLACE TO BEGIN</span><a href="#start" aria-label="Scroll to get started" data-testid="link-scroll-start">SCROLL TO EXPLORE <ArrowDown size={13}/></a></div></section>
 
     <section className="start-section" id="start"><div className="section-head"><p className="eyebrow"><span className="eyebrow-dot"/> SMALL STEPS, REAL LIFE</p><h2>You don’t need it<br/><em>all figured out.</em></h2><p className="section-description">Just pick the thing that’s on your mind. There’s no wrong place to begin.</p></div><div className="start-layout"><div className="path-list"><a href="#learn" className="path-row" data-testid="link-path-budget"><span className="path-icon budget"><Wallet size={21}/></span><span className="path-copy"><small>01 / THE EVERYDAY</small><strong>Make a money plan</strong><span>Give your money a place to go, without giving up everything fun.</span></span><ArrowUpRight className="path-arrow" size={20}/></a><a href="#learn" className="path-row" data-testid="link-path-save"><span className="path-icon save"><Leaf size={21}/></span><span className="path-copy"><small>02 / YOUR SAFETY NET</small><strong>Start a savings habit</strong><span>Build a little breathing room, one realistic amount at a time.</span></span><ArrowUpRight className="path-arrow" size={20}/></a><a href="#learn" className="path-row" data-testid="link-path-debt"><span className="path-icon debt"><Compass size={21}/></span><span className="path-copy"><small>03 / FIND YOUR FOOTING</small><strong>Understand your debt</strong><span>Make sense of balances, interest, and what to tackle first.</span></span><ArrowUpRight className="path-arrow" size={20}/></a><a href="#learn" className="path-row" data-testid="link-path-invest"><span className="path-icon invest"><ArrowUpRight size={21}/></span><span className="path-copy"><small>04 / THINKING AHEAD</small><strong>Explore investing basics</strong><span>Learn the language and the risks before you make a move.</span></span><ArrowUpRight className="path-arrow" size={20}/></a></div><aside className="side-note"><div className="note-stamp"><GraduationCap size={21}/><span>REAL TALK</span></div><p className="side-quote">A budget isn’t about saying no to everything. It’s about making room for the things that matter—<em>on purpose.</em></p><div className="quote-credit"><span className="credit-avatar"><Check size={14}/></span><div><strong>A plan, not a punishment</strong><span>Room for real life, too</span></div></div><div className="note-footer"><span>THERE’S NO PERFECT START</span><span>JUST YOURS <ArrowRight size={13}/></span></div></aside></div></section>
 
@@ -356,6 +520,7 @@ function Home() {
     <section className="closing"><div className="closing-seal"><Sparkles size={20}/></div><p className="eyebrow light-eyebrow">YOU’RE ALREADY GETTING STARTED</p><h2>Curiosity looks<br/><em>good on you.</em></h2><p>One useful question can change how the whole thing feels.</p><a href="#coach" className="button-cream" data-testid="button-closing-ask">Let’s talk money <ArrowRight size={16}/></a><span className="closing-small">NO JUDGMENT. NO FINANCE BRO ENERGY.</span></section>
 
     <footer className="site-footer"><a className="brand footer-brand" href="#home" data-testid="link-footer-brand"><span className="brand-mark"><Coins size={19}/></span><span>pennywise<span className="brand-period">.</span></span></a><p>A softer place to start with money.</p><div className="footer-links"><a href="#learn" data-testid="link-footer-learn">The basics</a><a href="#coach" data-testid="link-footer-coach">Ask Penny</a><a href="#faq" data-testid="link-footer-faq">FAQ</a></div><span className="footer-note">© 2025 PENNYWISE · LEARN AT YOUR OWN PACE</span></footer>
+    <Coach />
   </main>;
 }
 

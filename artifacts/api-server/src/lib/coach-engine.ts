@@ -516,6 +516,19 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
 function detectDirectBudgetScenario(question: string): string | null {
   const q = question.toLowerCase();
 
+  // Pattern 0: User asks for introduction / name / who are you
+  if (
+    q.includes('who are you') ||
+    q.includes('what is your name') ||
+    q.includes("what's your name") ||
+    q.includes('introduce yourself') ||
+    q.includes('tell me about yourself') ||
+    q.includes('who is penny') ||
+    q.includes('penny didi')
+  ) {
+    return "Hey! I'm Penny Didi, your street-smart older sister for college money. I'm here to help you navigate budgets, savings, bills, and student expenses with calm reassurance, quick math, and zero judgment. Want me to help you break down something you're dealing with right now?";
+  }
+
   // Pattern 1: User mentions upcoming fixed commitments (e.g., "metro recharge and a friend's birthday next week")
   if (
     (q.includes('metro') || q.includes('recharge') || q.includes('birthday') || q.includes('party') || q.includes('bus pass') || q.includes('train pass')) &&
