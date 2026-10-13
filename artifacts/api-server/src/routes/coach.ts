@@ -7,7 +7,7 @@ import {
 import { Router, type IRouter } from "express";
 import { buildAgentSystemPrompt } from "../lib/agent-prompt";
 import { getAgentBehaviorSettings } from "../lib/agent-settings";
-import { generateCoachResponse, getEmpathyStageIndex } from "../lib/coach-engine";
+import { generateCoachResponse, getEmpathyStageIndex, sanitizeCoachReply } from "../lib/coach-engine";
 import { logChatTurn } from "../lib/chat-logger";
 
 const router: IRouter = Router();
@@ -93,7 +93,7 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
   const isGemini = apiKey?.startsWith('AIza') || clientSettings?.apiProvider === 'gemini';
 
   if (!apiKey) {
-    const reply = generateCoachResponse(userQuestion, settings);
+    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings));
     res.json(AskMoneyCoachResponse.parse({ reply }));
     return;
   }
@@ -122,7 +122,7 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
         const geminiData = await geminiRes.json();
         const text = geminiData.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
         if (text) {
-          res.json(AskMoneyCoachResponse.parse({ reply: text }));
+          res.json(AskMoneyCoachResponse.parse({ reply: sanitizeCoachReply(text) }));
           return;
         }
       }
@@ -148,17 +148,17 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
         const completion = (await completionResponse.json()) as OpenAIChatCompletion;
         const reply = completion.choices?.[0]?.message?.content?.trim();
         if (reply) {
-          res.json(AskMoneyCoachResponse.parse({ reply }));
+          res.json(AskMoneyCoachResponse.parse({ reply: sanitizeCoachReply(reply) }));
           return;
         }
       }
     }
 
-    const reply = generateCoachResponse(userQuestion, settings);
+    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings));
     res.json(AskMoneyCoachResponse.parse({ reply }));
   } catch (error) {
     req.log.warn({ err: error }, "LLM request errored, using coach engine");
-    const reply = generateCoachResponse(userQuestion, settings);
+    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings));
     res.json(AskMoneyCoachResponse.parse({ reply }));
   } finally {
     clearTimeout(timeout);

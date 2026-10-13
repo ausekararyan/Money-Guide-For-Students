@@ -64,7 +64,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 18px 10px 12px;
+  padding: 11px 20px 11px 13px;
   border-radius: 999px;
   background: linear-gradient(135deg, #245242 0%, #173c34 100%);
   color: #fff9eb;
@@ -72,7 +72,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   box-shadow: 0 10px 30px rgba(23, 60, 52, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.2px;
   animation: pennyLauncherPulse 3s infinite;
@@ -89,12 +89,12 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-launcher-avatar {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #d8ecdf;
   color: #1e5241;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -126,10 +126,10 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 /* Chatbot Popup Window */
 .penny-chat-window {
-  width: 390px;
-  max-width: calc(100vw - 32px);
-  height: 560px;
-  max-height: calc(100vh - 100px);
+  width: 410px;
+  max-width: calc(100vw - 28px);
+  height: 580px;
+  max-height: calc(100vh - 90px);
   background: #ffffff;
   border: 1px solid #d5e3da;
   border-radius: 20px;
@@ -185,7 +185,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-header-title {
-  font-size: 14.5px;
+  font-size: 16.5px;
   font-weight: 750;
   letter-spacing: -0.3px;
   color: #ffffff;
@@ -193,7 +193,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-header-status {
-  font-size: 10.5px;
+  font-size: 12.5px;
   color: #b7dfcf;
   font-weight: 500;
 }
@@ -238,7 +238,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-stages-title {
-  font-size: 8.5px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.6px;
   color: #728c81;
@@ -251,7 +251,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   border: 1px solid #dbe6de;
   background: #ffffff;
   color: #4a675a;
-  font-size: 9.5px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.12s ease;
@@ -280,7 +280,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   padding: 6px 12px;
   background: #fffbeb;
   border-bottom: 1px solid #fef3c7;
-  font-size: 11px;
+  font-size: 13px;
   color: #92400e;
   flex-shrink: 0;
 }
@@ -314,7 +314,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   border-radius: 50%;
   background: #d8ecdf;
   color: #1e5241;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -332,7 +332,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 .penny-welcome-card h3 {
   margin: 0 0 6px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 750;
   color: #173c34;
   letter-spacing: -0.3px;
@@ -340,13 +340,13 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 .penny-welcome-card p {
   margin: 0 0 14px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
   color: #557567;
 }
 
 .penny-welcome-chips-label {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.8px;
   color: #829e92;
@@ -377,7 +377,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   border: 1px solid #dce8e0;
   background: #f7faf8;
   color: #204b3e;
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -408,12 +408,12 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-msg-avatar {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #d8ecdf;
   color: #1e5241;
-  font-size: 9.5px;
+  font-size: 11.5px;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -422,9 +422,9 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-msg-bubble {
-  padding: 10px 13px;
-  font-size: 12.5px;
-  line-height: 1.48;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  line-height: 1.5;
   border-radius: 14px;
   word-break: break-word;
 }
@@ -493,7 +493,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   border: 1px solid #dce5dd;
   border-radius: 999px;
   padding: 9px 14px;
-  font-size: 12px;
+  font-size: 14px;
   color: #173c34;
   background: #f8faf8;
   outline: none;
@@ -532,9 +532,9 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-disclaimer {
-  padding: 4px 12px 6px;
+  padding: 5px 12px 6px;
   background: #ffffff;
-  font-size: 9px;
+  font-size: 11px;
   color: #799488;
   display: flex;
   align-items: center;

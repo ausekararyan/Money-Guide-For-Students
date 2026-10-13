@@ -14,6 +14,7 @@ import {
   empathyStageMeta,
   getLastApiNotice,
   detectPersonaArchetype,
+  sanitizeCoachReply,
   type AgentBehaviorSettings,
 } from './lib/coach-agent';
 import {
@@ -450,6 +451,7 @@ function Coach() {
         }
       }
 
+      reply = sanitizeCoachReply(reply);
 
       setMessages((current) => [
         ...current,

@@ -510,6 +510,114 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
   return { topicId: 'open_ended', specificSubject: cleanSubject };
 }
 
+/**
+ * Strips all asterisks, collapses newlines into a single space, and ensures ONE paragraph max.
+ */
+export function sanitizeCoachReply(raw: string): string {
+  if (!raw) return "";
+  // 1. Remove all asterisks (no markdown bold, italics, bullets, roleplay markers)
+  let text = raw.replace(/\*/g, "");
+  // 2. Collapse line breaks into single spaces to ensure ONE paragraph max
+  text = text.replace(/[\r\n]+/g, " ").trim();
+  // 3. Collapse multiple spaces into one space
+  text = text.replace(/\s{2,}/g, " ");
+  return text;
+}
+
+/**
+ * Detects if a user question is off-topic / irrelevant to student finance, budgeting, saving, or investing.
+ */
+export function isOffTopicQuery(query: string): boolean {
+  const q = query.toLowerCase().trim();
+  if (!q) return false;
+
+  // Greetings, self-introductions, and wellness check-ins are handled in persona
+  if (
+    q.includes('who are you') ||
+    q.includes('what is your name') ||
+    q.includes("what's your name") ||
+    q.includes('penny') ||
+    q.includes('didi') ||
+    q.includes('introduce') ||
+    q.includes('hello') ||
+    q.includes('hey') ||
+    q === 'hi' ||
+    q.startsWith('hi ') ||
+    q.includes('good morning') ||
+    q.includes('good afternoon') ||
+    q.includes('good evening') ||
+    q.includes('how are you') ||
+    q.includes('still there') ||
+    q.includes('are you there') ||
+    q.includes('help me') ||
+    q.includes('thank')
+  ) {
+    return false;
+  }
+
+  // Financial indicators
+  const financialKeywords = [
+    'money', 'cash', 'rupee', 'rupees', 'inr', 'dollar', 'dollars', 'cent', 'cents',
+    'paisa', 'paise', '₹', '$', '■', 'rs', 'budget', 'budgeting', 'spend', 'spent',
+    'spending', 'spends', 'cost', 'costs', 'costing', 'price', 'prices', 'afford',
+    'affordable', 'save', 'saves', 'saving', 'savings', 'bank', 'banking', 'account',
+    'card', 'cards', 'credit', 'debit', 'debt', 'debts', 'loan', 'loans', 'rent',
+    'renting', 'lease', 'deposit', 'fee', 'fees', 'pay', 'pays', 'paid', 'payment',
+    'payments', 'paying', 'bought', 'buy', 'buying', 'purchase', 'purchases', 'bill',
+    'bills', 'allowance', 'pocket money', 'invest', 'invests', 'investing', 'investment',
+    'investments', 'stock', 'stocks', 'crypto', 'cryptocurrency', 'bitcoin', 'etf',
+    'index fund', 'index funds', 'roth', 'ira', 'wallet', 'salary', 'salaries',
+    'wage', 'wages', 'job', 'jobs', 'work-study', 'work study', 'side hustle',
+    'fund', 'funds', 'funding', 'emergency fund', 'expense', 'expenses', 'recharge',
+    'groceries', 'grocery', 'meal plan', 'textbook', 'textbooks', 'transit',
+    'bus pass', 'metro', 'fare', 'gas', 'gasoline', 'uber', 'lyft', 'car',
+    'inflation', 'interest', 'apr', 'tax', 'taxes', 'refund', 'overdraft',
+    'split', 'splitwise', 'roommate', 'roommates', 'fomo', 'subscription',
+    'subscriptions', 'netflix', 'spotify', 'broke', 'overwhelmed', 'financial',
+    'finance', 'finances', 'wealth', 'rich', 'poor', 'atm', 'cheque', 'check',
+    'insurance', 'tuition', 'scholarship', 'aid', 'fafsa', 'emi', 'sip', 'fd',
+    'fixed deposit', 'mutual fund', 'gold', 'earn', 'earning', 'income',
+    'balance', 'left', 'remaining'
+  ];
+
+  const hasFinancialWord = financialKeywords.some((word) => {
+    if (word === '₹' || word === '$' || word === '■') return q.includes(word);
+    const regex = new RegExp(`\\b${word}\\b`, 'i');
+    return regex.test(q) || q.includes(word);
+  });
+
+  return !hasFinancialWord;
+}
+
+export function getOffTopicResponse(settings: AgentBehaviorSettings): string {
+  const archetype = detectPersonaArchetype(settings.persona, settings.tone);
+  const empathy = Math.max(0, Math.min(10, settings.empathy ?? 7));
+
+  switch (archetype) {
+    case 'rude_aunty':
+      return "Arrey beta, why are you asking Aunty about this?! I am strictly here to watch your pocket money, budget, and expenses so you do not waste cash! Tell me about your college budget or savings instead.";
+    case 'child':
+      return "I don't know about that, I only know how to count shiny rupee coins in my piggy bank! Can we talk about your pocket money or how to save coins instead?!";
+    case 'drill_sergeant':
+      return "NEGATIVE RECRUIT! That inquiry is outside our operational theater! We strictly execute budget defense, debt elimination, and savings readiness! State your financial objective immediately!";
+    case 'sarcastic':
+      return "Fascinating query, but my contract strictly covers budgeting, saving, and stopping you from going broke. Care to ask an actual student money or investment question?";
+    case 'gen_z':
+      return "Bestie that is totally off-topic! We are here to talk budgets, savings, and making sure you don't fumble your pocket money. Let's get back to the bag and talk finances!";
+    case 'custom':
+      return "I specialize strictly in student personal finance, budgeting, and investing. Let's pivot back to your wallet—what questions do you have about managing your college expenses or savings?";
+    case 'penny_didi':
+    default:
+      if (empathy <= 4) {
+        return "I'm strictly your student money and budgeting coach! Let's twist that back to your wallet: what questions do you have about managing your pocket money, college expenses, or savings?";
+      } else if (empathy <= 7) {
+        return "While that is interesting, I'm here specifically to help you navigate budgets, savings, and student finances with zero stress. Want to look at your college expenses or financial goals instead?";
+      } else {
+        return "I keep our space strictly focused on student budgeting, pocket money, and savings peace of mind! Let's pivot back to your wallet—what money question or expense can I help you sort out today?";
+      }
+  }
+}
+
 export type PersonaArchetype =
   | 'rude_aunty'
   | 'child'
@@ -749,80 +857,26 @@ export function generateCoachResponse(
   question: string,
   settings: AgentBehaviorSettings,
 ): string {
-  // Check for direct interactive budget scenario in the active persona
+  // 1. Check for off-topic / irrelevant query
+  if (isOffTopicQuery(question)) {
+    return sanitizeCoachReply(getOffTopicResponse(settings));
+  }
+
+  // 2. Check for direct interactive budget scenario in the active persona
   const scenarioMatch = detectDirectBudgetScenario(question, settings);
   if (scenarioMatch) {
-    return scenarioMatch;
+    return sanitizeCoachReply(scenarioMatch);
   }
 
   const archetype = detectPersonaArchetype(settings.persona, settings.tone);
   const empathy = Math.max(0, Math.min(10, settings.empathy ?? 7));
   const goalOrientation = Math.max(0, Math.min(10, settings.goalOrientation ?? 6));
-  const stages = settings.empathyStages && settings.empathyStages.length === 5
-    ? settings.empathyStages
-    : defaultEmpathyStages;
+  const goal = (settings.goal || "").trim();
 
   const { topicId, specificSubject } = detectDetailedTopic(question);
   const entry = KNOWLEDGE_BASE[topicId] || KNOWLEDGE_BASE.open_ended;
-  const goal = (settings.goal || "").trim();
 
-  // ========================================================================
-  // FRAMEWORK STEP 1: OPENING / REACTION (Persona & Empathy Styled)
-  // ========================================================================
-  let step1Reassure = "";
-  switch (archetype) {
-    case 'rude_aunty':
-      if (empathy <= 3) {
-        step1Reassure = `Arrey, what kind of question is this?! Regarding ${specificSubject}, pay close attention and stop sleeping!`;
-      } else if (empathy <= 7) {
-        step1Reassure = `Arrey beta, listen to what Aunty says about ${specificSubject}. It's good you asked before doing something silly!`;
-      } else {
-        step1Reassure = `Aww beta, don't look so stressed about ${specificSubject}. Aunty is here to guide you, sit properly and listen.`;
-      }
-      break;
-    case 'child':
-      if (empathy <= 3) {
-        step1Reassure = `Why is ${specificSubject} so weird? Grown-up money is strange, but I can tell you what it is!`;
-      } else if (empathy <= 7) {
-        step1Reassure = `Ooh! ${specificSubject}! That sounds like a fun puzzle with shiny coins! Let's solve it!`;
-      } else {
-        step1Reassure = `Yay! Don't worry about ${specificSubject}! Big numbers can be scary, but we can play with them together!`;
-      }
-      break;
-    case 'drill_sergeant':
-      step1Reassure = `LISTEN UP RECRUIT! Today's tactical briefing is on ${specificSubject}! Eyes front and absorb the doctrine!`;
-      break;
-    case 'sarcastic':
-      step1Reassure = `Ah, ${specificSubject}. My absolute favorite financial conundrum. Let's see if we can unravel this without causing an existential crisis.`;
-      break;
-    case 'gen_z':
-      step1Reassure = `Alright bestie, let's break down ${specificSubject} because nobody wants to fumble the bag in college.`;
-      break;
-    case 'penny_didi':
-    default:
-      if (empathy <= 2) {
-        // Pillar 1: The Unaware Spender — Help students recognise their spending patterns without judgement or shame.
-        step1Reassure = `Regarding ${specificSubject}: let's look at the numbers and patterns cleanly without any judgment or shame.`;
-      } else if (empathy <= 4) {
-        // Pillar 2: The Lifestyle Spender — Understand lifestyle-related expenses without moralising.
-        step1Reassure = `Looking into ${specificSubject} is a smart, practical move. Lifestyle and social expenses are part of real life, and there's zero moralizing here—let's evaluate the trade-offs together.`;
-      } else if (empathy <= 6) {
-        // Pillar 3: The Aspiring Wealth Builder — Support understanding savings, goals, investments, risks.
-        step1Reassure = `Understanding ${specificSubject} is a powerful step toward building long-term savings habits, investment knowledge, and informed decision-making.`;
-      } else if (empathy <= 8) {
-        // Pillar 4: The Stretched-Budget Student — Prioritise essentials, never pressure them to save.
-        step1Reassure = `Okay, don't stress about ${specificSubject}. When funds are limited, we prioritize essential everyday expenses first and never pressure you to save what isn't available.`;
-      } else {
-        // Pillar 5: The Structured Planner — Adapt budgets to unexpected expenses with flexibility, avoiding feelings of failure.
-        step1Reassure = `Take a gentle breath. Managing ${specificSubject} is all about flexible planning—adapting to unexpected expenses doesn't mean you failed, because a good budget bends.`;
-      }
-      break;
-  }
-
-
-  // ========================================================================
-  // FRAMEWORK STEP 2: UNDERSTAND THE SITUATION (Educational Core in Voice)
-  // ========================================================================
+  // Select core fact tailored to the active empathy pillar
   let coreFact = "";
   if (empathy <= 2) {
     coreFact = entry.stage1Objective;
@@ -836,130 +890,70 @@ export function generateCoachResponse(
     coreFact = entry.stage5Compassionate;
   }
 
-  let step2Understand = "";
+  // Precise, definite single-paragraph explanation in persona
+  let directAnswer = "";
   switch (archetype) {
     case 'rude_aunty':
-      step2Understand = `See, the reality is: ${coreFact} Don't be careless about this!`;
+      directAnswer = `Listen to Aunty: ${coreFact} Stop being careless with your hard-earned money!`;
       break;
     case 'child':
-      step2Understand = `It works like this: ${coreFact} It's just like keeping your coins in different jars!`;
+      directAnswer = `Here is how it works: ${coreFact} It is like sorting your coins into your piggy bank!`;
       break;
     case 'drill_sergeant':
-      step2Understand = `TACTICAL REALITY: ${coreFact} EXECUTE ACCORDINGLY!`;
+      directAnswer = `TACTICAL BRIEFING: ${coreFact} EXECUTE ACCORDINGLY!`;
       break;
     case 'sarcastic':
-      step2Understand = `Here's the fun fact: ${coreFact}`;
+      directAnswer = `Here is the reality: ${coreFact} Revolutionary concept, I know.`;
       break;
     case 'gen_z':
-      step2Understand = `Here's the deal: ${coreFact}`;
+      directAnswer = `Here is the deal bestie: ${coreFact} Lock that in!`;
+      break;
+    case 'custom':
+      directAnswer = `Regarding ${specificSubject}: ${coreFact}`;
       break;
     case 'penny_didi':
     default:
-      step2Understand = coreFact;
-      break;
-  }
-
-  // ========================================================================
-  // FRAMEWORK STEP 3: REALISTIC PLAN & RESPONSE DIRECTION / GOAL
-  // ========================================================================
-  let step3RealisticPlan = "";
-  if (goalOrientation <= 3) {
-    // Low direction / exploratory
-    switch (archetype) {
-      case 'rude_aunty':
-        step3RealisticPlan = "Just look at one number first, no need to jump around.";
-        break;
-      case 'child':
-        step3RealisticPlan = "We can just peek at one little coin whenever you want!";
-        break;
-      case 'drill_sergeant':
-        step3RealisticPlan = "Conduct reconnaissance on a single metric first!";
-        break;
-      default:
-        step3RealisticPlan = "A realistic, low-pressure plan: whenever you have a quiet moment, just glance at one number.";
-        break;
-    }
-  } else if (goalOrientation <= 7) {
-    // Moderate direction
-    const goalText = goal ? ` toward '${goal}'` : "";
-    switch (archetype) {
-      case 'rude_aunty':
-        step3RealisticPlan = `Here is Aunty's plan: take 5 minutes today and fix one small step${goalText}!`;
-        break;
-      case 'child':
-        step3RealisticPlan = `Let's make a mini plan: take 5 minutes today to save a coin${goalText}!`;
-        break;
-      case 'drill_sergeant':
-        step3RealisticPlan = `EXECUTE PLAN: Dedicate 0500 hours today toward ${goal ? `'${goal}'` : 'locking in fixed costs'}!`;
-        break;
-      default:
-        step3RealisticPlan = goal
-          ? `Here's a realistic plan: let's set aside 5 minutes today to take one small step toward '${goal}'.`
-          : "Here's a realistic plan: let's identify your fixed essentials first, then see what's left for daily expenses.";
-        break;
-    }
-  } else {
-    // Strong direction (8-10): Actively push toward goal
-    switch (archetype) {
-      case 'rude_aunty':
-        step3RealisticPlan = goal
-          ? `And remember, your main target is '${goal}'—so don't look left and right, do this right now and save your money!`
-          : "And listen to Aunty: lock in your fixed costs today, stop ordering food, and follow a strict daily budget!";
-        break;
-      case 'child':
-        step3RealisticPlan = goal
-          ? `And look look look! Our super secret treasure mission is '${goal}'! We have to protect it!`
-          : "Let's lock all our shiny coins in the treasure chest so we don't drop any on the floor!";
-        break;
-      case 'drill_sergeant':
-        step3RealisticPlan = goal
-          ? `PRIMARY MISSION DIRECTIVE IS '${goal}'! ZERO DEVIATION PERMITTED, SOLDIER!`
-          : "LOCK DOWN ALL OPERATIONAL EXPENDITURES TODAY! ZERO EXCEPTIONS!";
-        break;
-      case 'sarcastic':
-        step3RealisticPlan = goal
-          ? `And in case you forgot, our stated goal is '${goal}', so maybe try not derailing that.`
-          : "Here's a radical concept: lock down your bills today so you don't run out of funds by Friday.";
-        break;
-      default:
-        step3RealisticPlan = goal
-          ? `Here's a concrete plan: let's take one decisive 5-minute action today toward '${goal}'.`
-          : "Here's a concrete plan: let's lock in your fixed costs today, then break the rest into a daily spending limit.";
-        break;
-    }
-  }
-
-  // ========================================================================
-  // FRAMEWORK STEP 4: CALL TO ACTION / STUDENT DECIDES
-  // ========================================================================
-  let step4StudentDecides = "";
-  switch (archetype) {
-    case 'rude_aunty':
-      step4StudentDecides = "Now tell me, are you going to listen to Aunty and break this down together, or keep making excuses?!";
-      break;
-    case 'child':
-      step4StudentDecides = "What do you think? Can we count the next coin together?!";
-      break;
-    case 'drill_sergeant':
-      step4StudentDecides = "WHAT ARE YOUR ORDERS, RECRUIT?! READY TO BREAK DOWN THE TARGET?!";
-      break;
-    case 'sarcastic':
-      step4StudentDecides = "So, want me to help you sort this out, or do you prefer chaos?";
-      break;
-    case 'gen_z':
-      step4StudentDecides = "Want me to help you break it down, or what's the vibe?";
-      break;
-    case 'penny_didi':
-    default:
-      if (empathy <= 4) {
-        step4StudentDecides = "Want me to help you break it down?";
-      } else if (empathy <= 7) {
-        step4StudentDecides = "Want to walk through that together, or explore something else first?";
+      if (empathy <= 2) {
+        directAnswer = `Regarding ${specificSubject}: ${coreFact}`;
+      } else if (empathy <= 4) {
+        directAnswer = `${coreFact} It is all about evaluating trade-offs without stress.`;
+      } else if (empathy <= 6) {
+        directAnswer = `${coreFact} Understanding this builds real financial clarity and confidence.`;
+      } else if (empathy <= 8) {
+        directAnswer = `Don't stress about ${specificSubject}: ${coreFact}`;
       } else {
-        step4StudentDecides = "You're completely in the driver's seat—what feels kindest and easiest to start with?";
+        directAnswer = `Take a gentle breath: ${coreFact} We can take it one small step at a time.`;
       }
       break;
   }
 
-  return `${step1Reassure} ${step2Understand} ${step3RealisticPlan} ${step4StudentDecides}`;
+  // Concise call-to-action close in persona (respecting goal orientation)
+  let close = "";
+  if (goal && goalOrientation >= 8) {
+    close = `Let's keep your focus on '${goal}'—ready to take the next step?`;
+  } else {
+    switch (archetype) {
+      case 'rude_aunty':
+        close = "Now, do you want Aunty to help you break this down, or what?";
+        break;
+      case 'child':
+        close = "Want to count the next coin together?!";
+        break;
+      case 'drill_sergeant':
+        close = "REPORT YOUR NEXT OBJECTIVE, RECRUIT!";
+        break;
+      case 'sarcastic':
+        close = "Want me to break that down further, or do you prefer chaos?";
+        break;
+      case 'gen_z':
+        close = "Want me to help you break it down?";
+        break;
+      case 'penny_didi':
+      default:
+        close = "Want me to help you break it down?";
+        break;
+    }
+  }
+
+  return sanitizeCoachReply(`${directAnswer} ${close}`);
 }
