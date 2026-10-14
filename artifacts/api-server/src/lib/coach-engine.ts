@@ -90,7 +90,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Setting up your first budget is a smart, organized step. A simple plan gives every rupee a specific job so you never have to guess whether you have enough left for the week.",
     stage3Validating: "It is completely normal to feel intimidated by budgeting—most students were never taught this in school! You don’t have to track every single rupee or be perfect; even a rough map provides immense clarity.",
     stage4Reassuring: "You are taking a really proactive step by building a budget! Gaining clarity on your cash flow right now builds lifelong financial confidence and freedom.",
-    stage5Compassionate: "Take a gentle breath. Budgeting is never a restriction or punishment—it is simply a loving way to protect your peace of mind and create breathing room for your life.",
+    stage5Compassionate: "Budgeting is never a restriction or punishment—it is an adaptable blueprint that flexes with unexpected expenses to protect your peace of mind and keep you in total control.",
   },
   budget_50_30_20: {
     subject: "the 50/30/20 budget framework",
@@ -98,7 +98,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "The 50/30/20 rule is a balanced, practical model. For college students with variable pocket money, adjust the ratios flexibly to ensure baseline necessities are covered first.",
     stage3Validating: "When money is tight in college, achieving an exact 50/30/20 split can feel unrealistic, and that’s completely okay. Treat it as a helpful directional benchmark rather than a strict grade.",
     stage4Reassuring: "How wonderful that you’re looking into the 50/30/20 framework! Using structured guidelines early on puts you way ahead of the curve and makes saving second nature.",
-    stage5Compassionate: "Take a slow breath. If your rent and food take up more than 50% right now, please give yourself grace. You are doing your best, and any ratio that keeps you stable is a win.",
+    stage5Compassionate: "If unexpected costs or rent take up more than 50% this month, adapt your ratios flexibly without feeling like you failed—any plan that keeps your essentials stable is a success.",
   },
   budget_envelope: {
     subject: "cash envelope and digital bucket budgeting",
@@ -106,7 +106,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Using envelopes or separate digital bank buckets helps prevent accidental overspending by physically or visually separating your mess money from your fun money.",
     stage3Validating: "It’s so easy to scan a quick UPI QR code and lose track of small purchases. Giving yourself separate buckets removes the constant mental math and reduces spending stress.",
     stage4Reassuring: "You’re doing something really clever by looking into bucket systems! It’s one of the most effective, tangible habits to keep your spending effortlessly on track.",
-    stage5Compassionate: "Take a gentle breath. Having clear visual boundaries around spending gives your mind permission to relax and removes guilt when you buy things you need.",
+    stage5Compassionate: "When surprise costs happen, shifting funds between digital buckets keeps your overall plan intact without any feeling of failure or stress.",
   },
   savings_emergency: {
     subject: "building an emergency savings cushion",
@@ -114,7 +114,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Starting an emergency cushion as a student is one of the most practical financial moves you can make. Even tucking away ₹200 to ₹500 from each pocket money deposit builds a sturdy buffer.",
     stage3Validating: "It often feels impossible to save money when living on a student budget, and it’s completely natural to feel discouraged. Remember that every single rupee saved counts.",
     stage4Reassuring: "You should feel really proud for thinking ahead about an emergency fund! Building your own safety net is an incredible milestone that buys you immense peace of mind.",
-    stage5Compassionate: "Take a deep breath and let your shoulders drop. An emergency fund is your personal shield of calm. You don’t need thousands today—taking one small step at a time is more than enough.",
+    stage5Compassionate: "When unexpected expenses pop up, your savings cushion is meant to be used without guilt—that is why you planned it, and you can replenish it whenever things stabilize.",
   },
   savings_hysa: {
     subject: "high-yield savings accounts (HYSA)",
@@ -122,7 +122,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Moving your savings to a high-yield or auto-sweep bank account is an effortless upgrade. Your money earns interest automatically while remaining completely safe and accessible.",
     stage3Validating: "If nobody ever explained high-interest accounts to you before, you are not alone! RBI-regulated scheduled bank accounts paying decent interest are standard and safe.",
     stage4Reassuring: "Look at you making your money work for you! Switching to a high-yield account is one of the easiest, smartest set-it-and-forget-it wins you can unlock today.",
-    stage5Compassionate: "Take a gentle breath. You deserve to have your savings protected and growing safely. Exploring high-yield options shows how thoughtfully you are caring for your future.",
+    stage5Compassionate: "Holding your emergency reserve in a high-yield account keeps your funds safe and flexible, so you can handle unexpected bills without derailing your monthly plan.",
   },
   debt_loans: {
     subject: "student loan debt management",
@@ -130,7 +130,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Managing student loans starts with getting organized. Checking your total balance, interest rates, and expected graduation grace period will give you a clear roadmap.",
     stage3Validating: "Student debt carries so much heavy emotion, and it is completely normal to feel anxious or overwhelmed when looking at loan numbers. You are not defined by debt.",
     stage4Reassuring: "Facing your student loans head-on takes genuine courage! Acknowledging the numbers is half the battle, and you have time and options to manage this step by step.",
-    stage5Compassionate: "Take a slow, deep breath. Your student debt does not define your character, intelligence, or worth as a human being. We can unpack your loans gently, one piece at a time.",
+    stage5Compassionate: "Surprise expenses happen during college, so adjusting your monthly loan payoff allocation temporarily is completely normal and keeps your daily budget afloat.",
   },
   debt_subsidized: {
     subject: "interest subsidies on student loans",
@@ -138,7 +138,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Knowing whether your education loan has an interest subsidy helps you prioritize repayment. Paying accrued interest before the moratorium ends prevents capitalization.",
     stage3Validating: "Financial aid and loan terms are notoriously confusing, and it makes total sense if the terms felt clear as mud. You’re asking the exact right question to protect yourself.",
     stage4Reassuring: "Great job asking about student loan interest! Understanding this distinction now will save you thousands of rupees in capitalized interest later.",
-    stage5Compassionate: "Take a breath. Navigating loan jargon can feel intimidating, but you are asking all the right questions to take care of yourself.",
+    stage5Compassionate: "Understanding your loan interest terms lets you adapt your repayment timeline with flexibility, preventing surprises from disrupting your broader financial plan.",
   },
   debt_repayment: {
     subject: "student loan repayment strategies (Avalanche vs Snowball)",
@@ -146,7 +146,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Choosing a repayment strategy depends on your goals: the avalanche method saves the most money on interest, while the snowball method gives you quick motivating wins.",
     stage3Validating: "Paying off debt can feel like a long mountain climb, and feeling fatigued is completely normal. The best strategy is always the one you can stick with consistently.",
     stage4Reassuring: "You’re building fantastic momentum! Whether you choose avalanche or snowball, committing to a clear payoff plan puts you firmly in control of your future.",
-    stage5Compassionate: "Take a gentle breath. You do not have to eliminate everything overnight. Every payment is an act of care toward the peaceful life you are building.",
+    stage5Compassionate: "If a financial surprise hits this month, pausing extra debt payments to protect cash flow is a smart adjustment, not a failure.",
   },
   credit_basics: {
     subject: "how credit scores and credit bureaus work",
@@ -154,7 +154,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Building a healthy credit score during college will make getting your first vehicle loan, apartment lease, or credit card much easier and less expensive.",
     stage3Validating: "Credit scores often feel like a secret exam nobody taught you how to pass. It’s completely normal to feel confused about how the scoring algorithms work.",
     stage4Reassuring: "You’re asking the exact right questions! Building great credit now is an incredible gift to your future self that unlocks so many doors.",
-    stage5Compassionate: "Take a gentle breath. The credit system can feel rigid and scary, but you are more than capable of mastering it smoothly and without stress.",
+    stage5Compassionate: "Managing credit smoothly means adapting your card usage when unexpected costs arise, keeping payments on track while maintaining budget flexibility.",
   },
   credit_score_factors: {
     subject: "the key factors of a credit score",
@@ -162,7 +162,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "The two factors that matter most by far are paying on time every month (35%) and keeping your balances low (30%). Focus on those two and your score will climb steadily.",
     stage3Validating: "It’s easy to feel stressed over credit score fluctuations, but knowing that on-time payments and low balances account for 65% of the score brings huge clarity.",
     stage4Reassuring: "You’re mastering the fundamentals! By focusing on on-time payments and low balances, you are already doing the heavy lifting to build an elite credit profile.",
-    stage5Compassionate: "Take a deep breath. A number between 300 and 900 is just a metric, not a measure of your worth. You are learning the ropes and doing wonderfully.",
+    stage5Compassionate: "A temporary dip from an unexpected expense is just a data point, not a failure—as you adapt your spending and make timely payments, your score recovers smoothly.",
   },
   credit_utilization: {
     subject: "credit utilization ratios and statement balances",
@@ -170,7 +170,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Keeping your card balance under 30% of your credit limit (e.g. under ₹3,000 on a ₹10,000 limit) shows lenders you aren't relying too heavily on borrowed money.",
     stage3Validating: "Many students don't realize that maxing out a credit limit and paying it off later can still lower their score temporarily. It's totally okay if you didn't know!",
     stage4Reassuring: "You’re learning one of the biggest insider secrets to boosting your credit profile! Keeping utilization low will give your score an awesome boost.",
-    stage5Compassionate: "Take a breath. If your card balance was high last month, don't worry—utilization resets as soon as you pay it down.",
+    stage5Compassionate: "If an unexpected expense pushed your card balance higher this month, simply adapt your next paycheck to trim it down—utilization resets with your new statement.",
   },
   credit_cards_first: {
     subject: "getting a first student credit card",
@@ -178,7 +178,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "When picking a starter credit card, look for zero annual fees and treat it strictly like a debit card: only buy things you already have cash in your account for.",
     stage3Validating: "Credit cards can feel intimidating because we've all heard cautionary tales of high-interest debt. Approaching them cautiously is smart, and using them for small bills is very safe.",
     stage4Reassuring: "What an exciting milestone! Getting a student card and setting up auto-pay for one small monthly bill is the easiest, cleanest way to build top-tier credit.",
-    stage5Compassionate: "Take a gentle breath. You are in control, not the card. Taking this step mindfully and paying it off each month will protect your security and independence.",
+    stage5Compassionate: "Using a student card as a flexible tool alongside your monthly budget ensures you build credit without getting caught off-guard by billing cycles.",
   },
   banking_overdraft: {
     subject: "bank overdraft fees and penalty charges",
@@ -186,7 +186,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Ensuring transactions decline when funds run short protects your account from surprise penalty fees and keeps your balance clear.",
     stage3Validating: "Getting charged a bank penalty fee feels deeply frustrating, especially when money is already tight. Almost every student has experienced this—there is zero shame.",
     stage4Reassuring: "You’re taking charge of your banking! Preventing unnecessary bank charges is an instant, painless win that stops fees in their tracks.",
-    stage5Compassionate: "Take a breath. Bank fees can feel so punitive, but you did nothing wrong. If you recently got hit with one, you can call customer service and politely ask for a courtesy waiver.",
+    stage5Compassionate: "If a surprise overdraft fee lands on your statement, don't panic—call customer service politely to request a courtesy waiver and adjust your alerts to prevent repeats.",
   },
   banking_checking: {
     subject: "student savings accounts and banking perks",
@@ -194,7 +194,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Most major banks offer zero-balance student savings accounts that waive maintenance charges through graduation, saving you fees every month.",
     stage3Validating: "Banking fine print is dense and tedious, so it’s completely understandable if you haven’t reviewed your account terms lately. Checking it now is a smart checkup.",
     stage4Reassuring: "You’re keeping your hard-earned money right where it belongs! Ensuring your accounts are 100% fee-free puts you firmly in the driver's seat.",
-    stage5Compassionate: "Take a gentle breath. Your bank account should be a safe harbor for your money, not a source of stress. We can help you ensure it protects you completely.",
+    stage5Compassionate: "Structuring low-balance alerts and linked backup accounts provides built-in flexibility so accidental shortfalls never derail your monthly routine.",
   },
   housing_rent: {
     subject: "renting an apartment, PG, or hostel",
@@ -202,7 +202,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Rent is usually a student's largest single expense. Factoring in electricity, wifi, and mess food alongside base rent ensures you don't face surprises each month.",
     stage3Validating: "Searching for off-campus housing or a PG is one of the most stressful adult milestones in college. It’s completely normal to feel overwhelmed by lease applications and price tags.",
     stage4Reassuring: "You’re tackling a huge milestone! Doing the math on true living costs ahead of signing gives you incredible peace of mind and stability throughout the school year.",
-    stage5Compassionate: "Take a deep breath. Having safe, comfortable housing is a fundamental human need. We can break down the numbers step by step so you feel calm and secure.",
+    stage5Compassionate: "When rent or utility bills fluctuate, adjusting discretionary categories keeps your shelter secure without feeling like your overall budget fell apart.",
   },
   housing_lease_deposit: {
     subject: "lease agreements and security deposits",
@@ -210,7 +210,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Before signing a rental agreement, carefully inspect the security deposit return terms and take photos of any existing scuffs or damage on day one.",
     stage3Validating: "Legal rental agreements can feel dense and intimidating to read through. It’s totally normal to feel hesitant, and you have every right to ask landlords clarifying questions.",
     stage4Reassuring: "Good for you for inspecting lease terms before signing! Doing your due diligence protects your hard-earned deposit and sets up a smooth living experience.",
-    stage5Compassionate: "Take a gentle breath. You deserve a landlord and living environment that treats you with honesty and respect. Taking photos and keeping records protects your peace.",
+    stage5Compassionate: "Documenting lease details and move-in conditions gives you a solid protective plan, ensuring unexpected maintenance disputes never cost you your deposit.",
   },
   roommates_splitting: {
     subject: "splitting bills with roommates and friends",
@@ -218,7 +218,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Handling roommate money goes smoothest when expectations are set upfront. Using an app to log utility bills as soon as they arrive prevents awkward reminders later.",
     stage3Validating: "Bringing up money with friends or roommates can feel super uncomfortable, and avoiding tension is natural. Remember that clear boundaries actually protect friendships.",
     stage4Reassuring: "Addressing shared expenses proactively is a sign of great maturity! Clear, kind communication now will make living together so much more enjoyable.",
-    stage5Compassionate: "Take a breath. Interpersonal finances can bring up awkward feelings, but you have every right to protect your budget while communicating with warmth.",
+    stage5Compassionate: "Establishing clear, flexible shared-expense rules with roommates ensures surprise utility spikes are handled collaboratively without awkwardness or conflict.",
   },
   food_groceries: {
     subject: "grocery budgeting and cooking on a student budget",
@@ -226,7 +226,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Groceries and snacks are one of your most flexible budget levers. Planning 3 or 4 simple staple meals for the week can cut your food bill by 30% to 50%.",
     stage3Validating: "Between classes, studying, and exhaustion, it’s so tempting to order Swiggy or Zomato, and beating yourself up about it doesn't help. Making small, gradual swaps is plenty.",
     stage4Reassuring: "Look at you taking charge of your food budget! Learning to meal plan and cook a few easy staples now will save you thousands of rupees over college.",
-    stage5Compassionate: "Take a gentle breath. Nourishing your body is a non-negotiable form of self-care. You deserve good, satisfying food that supports your energy and peace.",
+    stage5Compassionate: "If a hectic week leads to extra takeout, simply adapt your grocery plan for the following week—a resilient budget flexes with life instead of demanding perfection.",
   },
   food_meal_plan: {
     subject: "evaluating campus meal plans versus cooking",
@@ -234,7 +234,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Weighing your campus mess plan against self-cooking depends on your schedule and access. If you aren't using all your weekly meals, look for flexible meal options.",
     stage3Validating: "It's easy to feel guilty about unused mess meals or spending extra on dining out. Re-evaluating your meal plan each semester is a totally normal adjustment.",
     stage4Reassuring: "You’re doing great by looking at the true cost per meal! Optimizing your food plan is one of the easiest ways to free up substantial cash for other goals.",
-    stage5Compassionate: "Take a breath. Food should never be a source of shame. Choosing whichever option gives you healthy meals and low stress is the right choice for you.",
+    stage5Compassionate: "If meal plan costs or mess schedules change unexpectedly, adjusting your weekly grocery routine gives you immediate, stress-free flexibility.",
   },
   textbooks_materials: {
     subject: "saving money on textbooks and course materials",
@@ -242,7 +242,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Before buying expensive new textbooks at the campus store, check senior student groups, library digital reserves, or free PDF versions from your professor's syllabus.",
     stage3Validating: "Textbook prices are notoriously inflated and frustrating for every student. You are definitely not alone in feeling exasperated by expensive course materials.",
     stage4Reassuring: "Awesome initiative! Taking 15 minutes to search for library reserves or senior hand-me-downs before classes start can easily save you ₹1,500 to ₹3,000 every semester.",
-    stage5Compassionate: "Take a gentle breath. Academic costs can feel relentless, but there are almost always smart, resourceful workarounds to get what you need without overspending.",
+    stage5Compassionate: "When unexpected course material fees pop up at the start of term, adapting your semester budget by exploring digital rentals keeps you on track without panic.",
   },
   transit_cars: {
     subject: "student transportation and transit costs",
@@ -250,7 +250,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Transportation costs add up fast between cabs, autos, and fuel. Using student metro or bus passes keeps a significant amount of money in your wallet.",
     stage3Validating: "Deciding on daily transport can feel like a tough trade-off between convenience and budget. Many students find that metro passes free up substantial monthly cash.",
     stage4Reassuring: "You’re making a really thoughtful comparison! Trimming transportation expenses gives you immediate financial breathing room for the things that matter most.",
-    stage5Compassionate: "Take a gentle breath. Getting to your classes and commitments safely is what matters. Choose whatever transit mode brings you the least stress and highest peace.",
+    stage5Compassionate: "Surprise transit expenses like surge pricing happen—flexibly rebalancing other weekly spending allows you to travel safely without stressing over your budget.",
   },
   transit_insurance: {
     subject: "two-wheeler and auto insurance costs",
@@ -258,7 +258,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Comparing two-wheeler or car insurance quotes online each year ensures you are getting the best rate without unnecessary add-ons.",
     stage3Validating: "Vehicle insurance bills can feel confusing, and it makes total sense to feel frustrated by the rates. Comparing policies helps you find clear savings.",
     stage4Reassuring: "Great move looking into insurance savings! A quick review of policy terms is one of the easiest ways to lower your annual vehicle expense.",
-    stage5Compassionate: "Take a breath. Navigating insurance rates is tricky, but you are taking practical steps to keep your costs fair and manageable.",
+    stage5Compassionate: "Reviewing auto insurance coverage every renewal period gives you a structured way to absorb premium changes without straining your monthly allowances.",
   },
   tech_laptops: {
     subject: "buying a college laptop and tech gear",
@@ -266,7 +266,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "A dependable laptop is an academic tool. Checking student education discounts can save ₹5,000 to ₹15,000 without sacrificing any processing power.",
     stage3Validating: "It’s easy to feel pressured into buying the newest, priciest laptop. Remember that a reliable device that handles your coursework is all you need—no need to overspend.",
     stage4Reassuring: "Smart thinking researching tech purchases first! Picking durable, discounted gear protects your savings while setting you up for top academic success.",
-    stage5Compassionate: "Take a gentle breath. You don't need the flashiest gadget to achieve great things. Your talent, curiosity, and effort are what will define your success.",
+    stage5Compassionate: "If your laptop or phone needs an urgent repair, tapping your emergency funds is exactly what the plan was designed for—adapt your categories and keep moving forward.",
   },
   travel_social_fomo: {
     subject: "social spending, peer pressure, and FOMO",
@@ -274,7 +274,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Having fun with friends is a vital part of college. Setting an agreed spending cap ahead of time lets you enjoy social outings without lingering financial regret.",
     stage3Validating: "FOMO (fear of missing out) is so real when friends are planning trips or dining out. It takes genuine courage to be honest about what fits your budget, and real friends understand.",
     stage4Reassuring: "You’re doing something wonderful by being intentional about social spending! Pre-funding fun activities means you can celebrate and make memories completely guilt-free.",
-    stage5Compassionate: "Take a slow, deep breath. Your friendships and value as a person are never measured by what you can afford to spend. You belong and are worthy, regardless of balance.",
+    stage5Compassionate: "Skipping an expensive group outing when your budget needs flexibility is a mature decision, and true friends will happily join you for casual campus hangouts instead.",
   },
   subscriptions: {
     subject: "recurring subscriptions and digital streaming audits",
@@ -282,7 +282,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Reviewing your active subscriptions once a semester is a quick 10-minute check that can easily put ₹200 to ₹500 back into your pocket every single month.",
     stage3Validating: "Almost everyone has forgotten to cancel a free trial and paid for months of an app they don't use. It’s completely normal—just cancel it today without beating yourself up.",
     stage4Reassuring: "Look at you plugging the leaks! Trimming unused subscriptions is one of the fastest, most satisfying financial wins you can get today.",
-    stage5Compassionate: "Take a gentle breath. Forgiving yourself for small money oversights is part of the journey. Celebrate claiming that money back for your own peace of mind.",
+    stage5Compassionate: "Auditing and canceling unwanted subscriptions frees up instant monthly buffer, allowing your budget to adapt smoothly to rising college expenses.",
   },
   income_work_study: {
     subject: "campus jobs and student internships",
@@ -290,7 +290,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Campus jobs and research assistantships are often great employment options for students because supervisors understand class schedules and exam periods.",
     stage3Validating: "Balancing working a job while maintaining your studies is genuinely exhausting, and it’s completely normal to feel stretched thin. You are working hard.",
     stage4Reassuring: "Every hour you work builds both your financial independence and your professional resume! Be proud of the discipline and work ethic you are demonstrating.",
-    stage5Compassionate: "Take a deep breath and give yourself credit. You are carrying so much on your shoulders, and you deserve deep respect for showing up for yourself every single day.",
+    stage5Compassionate: "Balancing work-study hours with coursework requires flexible time and money management—structure your weekly schedule so you earn reliably without burning out.",
   },
   income_side_hustle: {
     subject: "side hustles and freelance earnings for students",
@@ -298,7 +298,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Picking up freelance work or tutoring is a flexible way to boost your cash flow. Just remember to track your income and keep your schedule balanced.",
     stage3Validating: "Starting a side gig takes initiative, but it’s normal to feel uncertain about setting rates and finding clients. You can start small and learn as you go.",
     stage4Reassuring: "What great entrepreneurial energy! Earning your own income on your own terms is an amazing confidence booster that accelerates your financial goals.",
-    stage5Compassionate: "Take a gentle breath. You don't have to hustle every waking second to be worthy. Make sure you leave time to rest, breathe, and care for your well-being.",
+    stage5Compassionate: "Variable gig income requires a flexible baseline budget—allocate earnings to essentials first so lean weeks never cause disruption or worry.",
   },
   taxes_w2_w4: {
     subject: "understanding internship stipends, TDS, and Form 16",
@@ -306,7 +306,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Understanding TDS on your internship stipends or campus roles ensures you know how much tax was deducted and how to claim it back.",
     stage3Validating: "Tax terms like TDS, PAN, and Form 16 can feel confusing, and almost every student feels intimidated at first. You’re asking the exact right questions.",
     stage4Reassuring: "You’re learning an essential real-world skill! Understanding your stipend slips and Form 16 puts you way ahead of the game and ensures you claim every rupee owed to you.",
-    stage5Compassionate: "Take a gentle breath. Tax paperwork can feel overwhelming, but we can walk through it line by line without any stress.",
+    stage5Compassionate: "Getting your tax documents organized early allows you to file smoothly and claim any eligible student refunds without stress or last-minute confusion.",
   },
   taxes_filing: {
     subject: "filing student income tax returns and TDS refunds",
@@ -314,7 +314,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Filing taxes is quick for students with internship stipends, and using the official e-filing portal ensures you get your TDS refund without paying fees.",
     stage3Validating: "Filing taxes for the first time can feel scary, but if you worked an internship, filing usually means getting a nice TDS refund back into your bank account!",
     stage4Reassuring: "You’re doing great! Filing your own return is an adulting superpower, and seeing that refund hit your account is going to feel awesome.",
-    stage5Compassionate: "Take a breath. Tax season doesn’t have to be intimidating. With the official e-filing portal, it is just a few straightforward steps and you are all set.",
+    stage5Compassionate: "Filing your taxes through the official portal is straightforward and ensures your tax records remain clean, organized, and up to date.",
   },
   investing_roth: {
     subject: "investing in index funds and SIPs for students",
@@ -322,7 +322,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Starting an SIP in college gives you an enormous time advantage. Because compounding accelerates over decades, even ₹500 a month builds serious wealth.",
     stage3Validating: "Investing can feel like an exclusive club with complicated lingo. You don’t need thousands of rupees or a finance degree; even ₹500 invested in an index mutual fund is a great start.",
     stage4Reassuring: "How exciting that you’re looking into investing! Asking about compounding during your student years puts you light-years ahead of most people your age.",
-    stage5Compassionate: "Take a gentle breath. Thinking about your future is exciting and empowering. You can start whenever you feel ready, at whatever pace feels calmest.",
+    stage5Compassionate: "Long-term investing plans are built on flexibility—start with small regular amounts when your budget allows, and adjust contributions whenever life requires.",
   },
   investing_index_funds: {
     subject: "broad-market index funds versus stock picking",
@@ -330,15 +330,15 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Low-cost index funds are the gold standard for long-term investing because you own a small slice of top companies without having to guess which single stock will win.",
     stage3Validating: "With social media hype around crypto and trading, it’s easy to feel like investing has to be gambling. Boring, steady index funds are actually where real wealth is built.",
     stage4Reassuring: "You’re learning the smartest, most reliable investing strategy in history! Consistent, long-term index investing is how everyday people build true financial freedom.",
-    stage5Compassionate: "Take a slow breath. You don't have to take risky gambles to build security. Slow, steady, quiet growth will take care of you over time.",
+    stage5Compassionate: "Diversified index investing lets your money compound quietly over decades, providing a resilient wealth strategy that does not require constant monitoring.",
   },
   emergency_cash: {
     subject: "navigating an immediate cash shortage or crisis",
     stage1Objective: "Immediate liquidity triage requires prioritizing survival essentials: food sustenance, life-safety prescriptions, and transit. Contact your college student welfare office for emergency hardship support.",
     stage2Polite: "When cash is tight between allowances, prioritize your basic essentials first. Campus student welfare and local support funds are designed specifically to help you through.",
-    stage3Validating: "Take a deep breath. Running low on money between pocket money deposits happens to so many college students. There is zero shame in seeking basic assistance to get through this week.",
+    stage3Validating: "Running low on money between pocket money deposits happens to many students. Focusing purely on basic essentials for the week keeps your situation stable without shame.",
     stage4Reassuring: "Hang in there—you are being incredibly resourceful by facing this head-on! Together, we can map out a safe, simple plan to get you through to your next deposit.",
-    stage5Compassionate: "Take a deep, slow breath and let your shoulders drop. Your physical safety, health, and peace of mind come before any numbers. You are not alone, and we will get through this.",
+    stage5Compassionate: "Your immediate safety and health come first. When funds are critical, utilize campus emergency aid and food pantries immediately without any hesitation.",
   },
   anxiety_overwhelm: {
     subject: "financial anxiety and peace of mind",
@@ -346,7 +346,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "When money feels overwhelming, stepping back and tackling just one small bill or question at a time makes everything much more manageable.",
     stage3Validating: "I hear you, and it is completely normal to feel overwhelmed. Money carries so much pressure in society, but you do not have to solve everything today.",
     stage4Reassuring: "I want to remind you that you are doing so much better than you think! Asking questions and facing your finances is concrete proof of your resilience and strength.",
-    stage5Compassionate: "Take a slow, deep breath and let go of any self-judgment. Money anxiety is so heavy, but your worth is never tied to numbers on a screen. I am right here with you.",
+    stage5Compassionate: "Money stress happens to almost every college student. Breaking financial tasks into small, structured steps restores your feeling of control without overwhelm.",
   },
   purchase_afford: {
     subject: "evaluating a potential purchase",
@@ -354,7 +354,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Before buying a non-essential item, checking your upcoming expenses and comparing the cost against your weekly flexible budget helps ensure you stay ahead of bills.",
     stage3Validating: "It's completely normal to feel torn when you want to buy something for yourself. You don't have to feel guilty about spending on things you enjoy, as long as your baseline essentials are covered.",
     stage4Reassuring: "You’re taking a really smart step by pausing and asking first! Building intentional spending habits now means you can enjoy your purchases without any lingering regret.",
-    stage5Compassionate: "Take a gentle breath. You deserve to enjoy life, and you don’t need to punish yourself. A mindful check of your balance is just a way to protect your calm and peace of mind.",
+    stage5Compassionate: "Before making a major purchase, taking a 24-hour pause gives your plan flexibility to evaluate whether it fits comfortably into your monthly limits.",
   },
   definition_inflation: {
     subject: "what inflation is and how it affects students",
@@ -362,7 +362,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Inflation simply means prices rise over time. For students, it highlights why keeping savings in an account earning decent interest helps protect your purchasing power.",
     stage3Validating: "It's easy to feel frustrated when you notice snacks, transport, and mess bills costing more than they used to. You aren't imagining it—inflation has made student budgets tighter everywhere.",
     stage4Reassuring: "Great question! Understanding inflation is a major financial milestone that helps you make informed choices about your savings and future career earnings.",
-    stage5Compassionate: "Take a breath. When everyday costs climb, it can feel like you are paddling upstream. Give yourself grace for managing through higher costs.",
+    stage5Compassionate: "When prices rise, adapting your discretionary budget to prioritize essential staples ensures your purchasing power remains protected.",
   },
   definition_apr: {
     subject: "what APR (Annual Percentage Rate) means",
@@ -370,7 +370,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "APR is the yearly interest rate charged when you borrow money. If you pay your credit card statement balance in full every month, APR is 0% because no interest is charged.",
     stage3Validating: "Financial acronyms like APR can feel confusing and alienating. Don't worry if you weren't sure what it meant—knowing that paying in full avoids APR fees is the key.",
     stage4Reassuring: "You’re asking the exact questions that protect your money! Mastering what APR means now will save you from expensive debt traps for the rest of your life.",
-    stage5Compassionate: "Take a gentle breath. Financial vocabulary can feel like a foreign language, but you are learning it smoothly and taking care of your future.",
+    stage5Compassionate: "Understanding borrowing rates helps you plan debt repayments accurately, ensuring unexpected interest charges never throw off your budget.",
   },
   definition_compound_interest: {
     subject: "how compound interest works",
@@ -378,7 +378,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "Compound interest means your interest earns interest of its own. Over time, it turns even modest, consistent savings into substantial sums.",
     stage3Validating: "Compound interest sounds abstract until you see it in action! It's completely normal to wonder why everyone in finance talks about it so much.",
     stage4Reassuring: "How exciting that you’re asking about compound interest! Starting in your college years gives you the ultimate superpower: decades of compound growth ahead.",
-    stage5Compassionate: "Take a breath. Compound interest is a gentle reminder that small, patient steps taken today can blossom into deep security and abundance down the road.",
+    stage5Compassionate: "Compounding rewards patience—starting with even modest monthly contributions builds substantial financial security and long-term resilience.",
   },
   open_ended: {
     subject: "your money question",
@@ -386,7 +386,7 @@ const KNOWLEDGE_BASE: Record<TopicId, TopicKnowledge> = {
     stage2Polite: "That is a sensible question to consider. Weighing the trade-offs against your monthly college budget will clarify the best path forward.",
     stage3Validating: "It is completely normal to have questions about this. Nobody is born knowing how money works in every situation, and asking is how you learn.",
     stage4Reassuring: "You are doing something great just by asking about this! Taking a moment to think through your options is the hallmark of great money habits.",
-    stage5Compassionate: "Take a gentle breath. No matter what question is on your mind, you are in a safe, judgment-free space to explore what feels right for you.",
+    stage5Compassionate: "Whatever financial question is on your mind, you have a safe space to ask, learn, and adapt your money plan with complete clarity and confidence.",
   },
 };
 
@@ -944,7 +944,7 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
               } else if (empathy <= 7) {
                 return `Arrey baba! You got ${sym}${total.toLocaleString('en-IN')} and spent ${sym}${spent.toLocaleString('en-IN')} already?! Now only ${sym}${remaining.toLocaleString('en-IN')} is left for ${timeLabel}—around ${sym}${perDay.toLocaleString('en-IN')} a day. Listen to Aunty carefully: protect your daily metro and food money first and freeze all unnecessary spending right now!`;
               } else {
-                return `Hai Ram! ${sym}${spent.toLocaleString('en-IN')} already spent from ${sym}${total.toLocaleString('en-IN')}?! Take a breath now beta, don't panic. You still have ${sym}${remaining.toLocaleString('en-IN')} for ${timeLabel}—about ${sym}${perDay.toLocaleString('en-IN')} a day. Keep your daily spending strictly within that limit and you will manage just fine.`;
+                return `Hai Ram! ${sym}${spent.toLocaleString('en-IN')} already spent from ${sym}${total.toLocaleString('en-IN')}?! Don't panic beta. You still have ${sym}${remaining.toLocaleString('en-IN')} for ${timeLabel}—about ${sym}${perDay.toLocaleString('en-IN')} a day. Keep your daily spending strictly within that limit and you will manage just fine.`;
               }
             case 'child':
               return `Uh oh!! ${sym}${total.toLocaleString('en-IN')} was like a giant mountain of coins, but you spent ${sym}${spent.toLocaleString('en-IN')} already?! Now you only have ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}... my math says that's around ${sym}${perDay.toLocaleString('en-IN')} shiny coins each day! Put your daily coins in separate little cups so you never run out!`;
@@ -969,7 +969,7 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
                 return `You've got ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}—around ${sym}${perDay.toLocaleString('en-IN')} a day. Navigating this tight stretch is valuable practice for building long-term cash flow control and discipline. Protecting that ${sym}${perDay.toLocaleString('en-IN')} daily allowance will help you finish the month in complete control.`;
               } else if (empathy <= 8) {
                 // Pillar 4: The Stretched-Budget Student — Prioritise essentials, never pressure them to save.
-                return `Take a calm breath—you've got ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}, which gives you about ${sym}${perDay.toLocaleString('en-IN')} a day. Right now, funds are tight, so there is zero pressure to save anything; your essential daily meals and transit come first. Guard that ${sym}${perDay.toLocaleString('en-IN')} daily allowance strictly for basics to get through comfortably.`;
+                return `You've got ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}, which gives you about ${sym}${perDay.toLocaleString('en-IN')} a day. Right now, funds are tight, so there is zero pressure to save anything; your essential daily meals and transit come first. Guard that ${sym}${perDay.toLocaleString('en-IN')} daily allowance strictly for basics to get through comfortably.`;
               } else {
                 // Pillar 5: The Structured Planner — Adapt budgets to unexpected expenses with flexibility, avoiding feelings of failure.
                 return `A tight balance doesn't mean you failed—budgets are meant to flex when unexpected costs happen. You have ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}, giving you ${sym}${perDay.toLocaleString('en-IN')} per day. Adjust your category allocations to pause non-essentials and channel the entire ${sym}${perDay.toLocaleString('en-IN')} daily allowance to your routine essentials.`;
@@ -1043,57 +1043,9 @@ export function generateCoachResponse(
       break;
     case 'penny_didi':
     default:
-      if (empathy <= 2) {
-        directAnswer = `${coreFact}`;
-      } else if (empathy <= 4) {
-        directAnswer = `${coreFact} It is all about evaluating trade-offs without stress.`;
-      } else if (empathy <= 6) {
-        directAnswer = `${coreFact} Understanding this builds real financial clarity and confidence.`;
-      } else if (empathy <= 8) {
-        directAnswer = `Don't stress: ${coreFact}`;
-      } else {
-        directAnswer = `Take a gentle breath: ${coreFact} We can take it one small step at a time.`;
-      }
+      directAnswer = coreFact;
       break;
   }
 
-  // Pillar-aligned closing statement (never asking circular repetitive questions)
-  let close = "";
-  if (goal && goalOrientation >= 8) {
-    close = `Focusing on '${goal}' will keep your plan moving in the right direction.`;
-  } else {
-    switch (archetype) {
-      case 'rude_aunty':
-        close = "Keep this in your head, stop wasting cash, and take care of your money!";
-        break;
-      case 'child':
-        close = "That is how you keep your shiny coins safe in your piggy bank!";
-        break;
-      case 'drill_sergeant':
-        close = "MAINTAIN FISCAL DISCIPLINE AT ALL TIMES, RECRUIT!";
-        break;
-      case 'sarcastic':
-        close = "Apply that logic and your wallet might actually survive the semester.";
-        break;
-      case 'gen_z':
-        close = "Lock that habit in and you're set for the month!";
-        break;
-      case 'penny_didi':
-      default:
-        if (empathy <= 2) {
-          close = "Tracking where your money goes for just a couple of days gives you complete clarity without any stress.";
-        } else if (empathy <= 4) {
-          close = "Balancing everyday fun with smart choices keeps your college life enjoyable and your finances secure.";
-        } else if (empathy <= 6) {
-          close = "Consistent small habits today turn into serious financial freedom and confidence down the road.";
-        } else if (empathy <= 8) {
-          close = "Focusing on covering your essential basics first keeps your budget realistic and peaceful.";
-        } else {
-          close = "Keeping your budget flexible as unexpected expenses pop up ensures you always stay in control.";
-        }
-        break;
-    }
-  }
-
-  return sanitizeCoachReply(`${directAnswer} ${close}`);
+  return sanitizeCoachReply(directAnswer);
 }
