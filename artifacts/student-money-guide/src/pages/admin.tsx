@@ -28,7 +28,13 @@ import {
   getRecordedChats,
   clearRecordedChats,
 } from "@workspace/api-client-react";
-import { testApiKeyConnection, detectPersonaArchetype } from "../lib/coach-agent";
+import {
+  testApiKeyConnection,
+  detectPersonaArchetype,
+  defaultEmpathyStages,
+  empathyStageMeta,
+  getEmpathyStageIndex,
+} from "../lib/coach-agent";
 
 export const PERSONA_PRESETS = [
   {
@@ -87,34 +93,17 @@ function messageFromError(error: unknown, fallback: string): string {
   return fallback;
 }
 
-const defaultEmpathyStages: string[] = [
-  "The Unaware Spender: Help students recognise their spending patterns without judgement or shame. (e.g., 'Let’s look at where the money went this week without any blame—seeing the numbers clearly is the first step to feeling in control.')",
-  "The Lifestyle Spender: Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits. (e.g., 'Dining out and socialising with friends matter for college life. Let’s look at the trade-offs together so you decide what’s worth keeping.')",
-  "The Aspiring Wealth Builder: Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making. (e.g., 'Building wealth starts with curiosity. Let’s explore emergency cushions, compound growth, and investing basics so you make confident, informed choices.')",
-  "The Stretched-Budget Student: Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient. (e.g., 'When funds are super tight, food, metro, and survival come first. We will not force savings right now—let’s just protect your essential basics until next month.')",
-  "The Structured Planner: Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure. (e.g., 'Surprise expenses happen to everyone—a budget that bends doesn’t mean you failed. Let’s adjust this week’s categories so your plan stays on track without panic.')",
-];
-
-const empathyStageMeta = [
-  { stage: 1, range: "Levels 0–2", title: "The Unaware Spender", hint: "Help students recognise their spending patterns without judgement or shame." },
-  { stage: 2, range: "Levels 3–4", title: "The Lifestyle Spender", hint: "Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits." },
-  { stage: 3, range: "Levels 5–6", title: "The Aspiring Wealth Builder", hint: "Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making." },
-  { stage: 4, range: "Levels 7–8", title: "The Stretched-Budget Student", hint: "Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient." },
-  { stage: 5, range: "Levels 9–10", title: "The Structured Planner", hint: "Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure." },
-];
-
-function getEmpathyStageIndex(level: number): number {
-  if (level <= 2) return 0;
-  if (level <= 4) return 1;
-  if (level <= 6) return 2;
-  if (level <= 8) return 3;
-  return 4;
-}
-
 function normalizeEmpathyStages(raw: unknown): string[] {
   if (Array.isArray(raw) && raw.length === 5 && raw.every((s) => typeof s === "string")) {
     const firstStr = (raw[0] as string).toLowerCase();
-    if (firstStr.includes("state facts directly") || firstStr.includes("objective & neutral")) {
+    // If stored data contains the old pillar/spender titles, upgrade to defaultEmpathyStages
+    if (
+      firstStr.includes("unaware") ||
+      firstStr.includes("spender") ||
+      firstStr.includes("lifestyle") ||
+      firstStr.includes("wealth builder") ||
+      firstStr.includes("spending patterns")
+    ) {
       return defaultEmpathyStages;
     }
     return raw as string[];

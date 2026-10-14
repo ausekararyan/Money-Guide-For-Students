@@ -63,12 +63,25 @@ export async function getAgentBehaviorSettings() {
 }
 
 export async function saveAgentBehaviorSettings(settings: AgentBehaviorSettingsInput) {
+  const hasValidStages = Array.isArray(settings.empathyStages) && settings.empathyStages.length === 5;
+  const isPillarFormat =
+    hasValidStages &&
+    typeof settings.empathyStages![0] === "string" &&
+    (settings.empathyStages![0].includes("Unaware") ||
+      settings.empathyStages![0].includes("Spender") ||
+      settings.empathyStages![0].includes("spending patterns"));
+
+  const payload = {
+    ...settings,
+    empathyStages: hasValidStages && !isPillarFormat ? settings.empathyStages : defaultEmpathyStages,
+  };
+
   const [row] = await db
     .insert(agentSettingsTable)
-    .values({ id: singletonId, ...settings, updatedAt: new Date() })
+    .values({ id: singletonId, ...payload, updatedAt: new Date() })
     .onConflictDoUpdate({
       target: agentSettingsTable.id,
-      set: { ...settings, updatedAt: new Date() },
+      set: { ...payload, updatedAt: new Date() },
     })
     .returning();
 
