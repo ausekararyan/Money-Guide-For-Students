@@ -343,8 +343,8 @@ export default function AdminPage() {
     } catch (reason) {
       setError(
         statusCode(reason) === 401
-          ? "That password did not match."
-          : messageFromError(reason, "Sign-in failed. Please try again."),
+          ? "That password did not match. (Default: admin)"
+          : messageFromError(reason, "Sign-in failed. Please try again with 'admin'."),
       );
     } finally {
       setAuthBusy(false);
@@ -611,13 +611,17 @@ export default function AdminPage() {
             <div className="admin-state-icon"><LockKeyhole size={22} /></div>
             <p className="admin-eyebrow">PRIVATE WORKSPACE</p>
             <h1>Sign in to Pennywise</h1>
-            <p className="admin-intro">Enter the shared admin password to adjust Penny’s behavior and view transcripts.</p>
+            <p className="admin-intro">Enter the admin password to adjust Penny’s behavior and view transcripts.</p>
+            <div style={{ marginTop: "-8px", marginBottom: "16px", fontSize: "14px", color: "var(--color-muted-foreground, #64748b)" }}>
+              🔑 Default password: <strong style={{ color: "var(--color-primary, #2563eb)" }}>admin</strong>
+            </div>
             <form className="admin-login-form" onSubmit={handleLogin}>
               <label htmlFor="admin-password">Admin password</label>
               <input
                 autoComplete="current-password"
                 id="admin-password"
                 onChange={(event) => setPassword(event.target.value)}
+                placeholder="admin"
                 required
                 type="password"
                 value={password}

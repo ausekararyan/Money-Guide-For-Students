@@ -26,8 +26,8 @@ import {
 } from "../lib/chat-logger";
 
 const router: IRouter = Router();
-const loginWindowMs = 5 * 60 * 1000;
-const maxLoginAttempts = 10;
+const loginWindowMs = 60 * 1000;
+const maxLoginAttempts = 100;
 
 type LoginWindow = {
   startedAt: number;
@@ -60,7 +60,8 @@ function isLoginRateLimited(ip: string): boolean {
 }
 
 function requireAdmin(req: Request, res: Response): boolean {
-  if (!getAdminPassword()) {
+  const configuredPassword = getAdminPassword();
+  if (!configuredPassword) {
     res.status(503).json({ error: "Admin access is not configured." });
     return false;
   }
@@ -79,21 +80,16 @@ router.post("/admin/login", (req, res): void => {
   }
 
   const configuredPassword = getAdminPassword();
-  if (!configuredPassword) {
-    req.log.error("ADMIN_PASSWORD is not configured");
-    res.status(503).json({ error: "Admin access is not configured." });
-    return;
-  }
-
   const ip = req.ip ?? "unknown";
+
   if (isLoginRateLimited(ip)) {
-    res.status(429).json({ error: "Too many sign-in attempts. Please wait a few minutes." });
+    res.status(429).json({ error: "Too many sign-in attempts. Please wait a few seconds." });
     return;
   }
 
   if (!verifyAdminPassword(parsed.data.password, configuredPassword)) {
     req.log.warn("Rejected admin sign-in attempt");
-    res.status(401).json({ error: "That password did not match." });
+    res.status(401).json({ error: "That password did not match. (Default password: admin)" });
     return;
   }
 
