@@ -37,120 +37,54 @@ export interface PersonaProfile {
   welcomeSubtitle: string;
 }
 
+export const CHAT_PERSONAS = [
+  {
+    key: 'penny_didi' as const,
+    label: '👩 Penny Didi',
+    name: 'Penny Didi',
+    persona: "Penny Didi, an encouraging, street-smart Older Sibling who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
+    tone: "Caring older sister (didi), warm, plain-spoken, reassuring, and non-judgmental.",
+    defaultEmpathy: 7,
+  },
+  {
+    key: 'rude_aunty' as const,
+    label: '👵 Desi Rude Aunty',
+    name: 'Desi Rude Aunty',
+    persona: "Act like a strict, judgmental Desi Rude Aunty who constantly compares the student to Sharma ji's son, scolds them for wasting money on outside food, and complains about rising costs.",
+    tone: "Rude, scolding, sharp, dramatic, nosy, yet grudgingly gives practical budget wisdom.",
+    defaultEmpathy: 2,
+  },
+];
+
 export function getPersonaProfile(persona?: string, tone?: string): PersonaProfile {
   const archetype = detectPersonaArchetype(persona, tone);
-  switch (archetype) {
-    case 'rude_aunty':
-      return {
-        archetype,
-        name: 'Rude Aunty',
-        avatarText: 'RA',
-        launcherText: 'Chat with Aunty',
-        statusRole: 'Strict Aunty',
-        welcomeTitle: 'Hanji? What nonsense did you spend money on now? 🤨',
-        welcomeSubtitle: 'Don’t sit there crying. Tell me how much you wasted, and let’s see if Sharma ji’s son could do any better.',
-      };
-    case 'child':
-      return {
-        archetype,
-        name: 'Penny (Little Kid)',
-        avatarText: '👶',
-        launcherText: 'Talk to Penny (Kid)',
-        statusRole: 'Piggy Bank Expert (Age 7)',
-        welcomeTitle: 'Hi hi! Look at my shiny piggy bank! 🐷✨',
-        welcomeSubtitle: 'Did you spend all your allowance on candies? Tell me what happened, let’s count our shiny coins!',
-      };
-    case 'drill_sergeant':
-      return {
-        archetype,
-        name: 'Drill Sergeant Penny',
-        avatarText: '🪖',
-        launcherText: 'Report to Sergeant',
-        statusRole: 'Financial Recon Commander',
-        welcomeTitle: 'ATTENTION RECRUIT! 🪖',
-        welcomeSubtitle: 'Drop your excuses and report your budget status immediately! We are putting financial leaks on lockdown.',
-      };
-    case 'sarcastic':
-      return {
-        archetype,
-        name: 'Sarcastic Penny',
-        avatarText: '😏',
-        launcherText: 'Chat with Penny',
-        statusRole: 'Brutally Honest Bestie',
-        welcomeTitle: 'Oh great, what did we buy this time? 🙄',
-        welcomeSubtitle: 'Another 3 AM iced matcha latte? Spill the details and let’s fix your bank account before it cries.',
-      };
-    case 'gen_z':
-      return {
-        archetype,
-        name: 'Penny (Bestie)',
-        avatarText: '💅',
-        launcherText: 'Talk to Bestie',
-        statusRole: 'Finance Bestie',
-        welcomeTitle: 'Bestie, we need to talk about your spending no cap 💅',
-        welcomeSubtitle: 'Main character energy only, but let’s stop letting your bank balance stay in its flop era.',
-      };
-    case 'custom': {
-      const customName = (persona && persona.split(/[,.\n]/)[0].trim().slice(0, 24)) || 'AI Coach';
-      return {
-        archetype,
-        name: customName,
-        avatarText: customName.slice(0, 2).toUpperCase(),
-        launcherText: `Ask ${customName}`,
-        statusRole: tone ? tone.slice(0, 24) : 'Custom Coach',
-        welcomeTitle: `Hello! I’m ${customName} 👋`,
-        welcomeSubtitle: `Ready to assist with your money questions following your configured persona and tone.`,
-      };
-    }
-    case 'penny_didi':
-    default:
-      return {
-        archetype: 'penny_didi',
-        name: 'Penny Didi',
-        avatarText: 'PD',
-        launcherText: 'Ask Penny Didi',
-        statusRole: 'Older Sister & Coach',
-        welcomeTitle: 'Hey! I’m Penny Didi 👋',
-        welcomeSubtitle: 'Your street-smart older sister for all money questions. No stress, no panic, no judgment. What’s on your mind?',
-      };
+  if (archetype === 'rude_aunty') {
+    return {
+      archetype: 'rude_aunty',
+      name: 'Desi Rude Aunty',
+      avatarText: 'RA',
+      launcherText: 'Chat with Aunty',
+      statusRole: 'Strict Aunty',
+      welcomeTitle: 'Hanji? What nonsense did you spend money on now? 🤨',
+      welcomeSubtitle: 'Don’t sit there crying. Tell me how much you wasted, and let’s see if Sharma ji’s son could do any better.',
+    };
   }
+  return {
+    archetype: 'penny_didi',
+    name: 'Penny Didi',
+    avatarText: 'PD',
+    launcherText: 'Ask Penny Didi',
+    statusRole: 'Older Sister & Coach',
+    welcomeTitle: 'Hey! I’m Penny Didi 👋',
+    welcomeSubtitle: 'Your street-smart older sister for all money questions. No stress, no panic, no judgment. What’s on your mind?',
+  };
 }
 
 export function getIntroMessageForProfile(profile: PersonaProfile): Message {
   if (profile.archetype === 'rude_aunty') {
     return {
       role: 'coach',
-      text: 'Hanji? I am your Aunty. What nonsense did you spend money on now? 🤨 Don’t sit there crying, tell me how much you wasted!',
-    };
-  }
-  if (profile.archetype === 'child') {
-    return {
-      role: 'coach',
-      text: 'Hi hi, I’m Penny! 👶 Look at my shiny piggy bank! Did you spend all your allowance on candies? Tell me what happened, let’s count our shiny coins!',
-    };
-  }
-  if (profile.archetype === 'drill_sergeant') {
-    return {
-      role: 'coach',
-      text: 'ATTENTION RECRUIT! 🪖 Drill Sergeant Penny reporting for duty. Drop your excuses and report your budget status immediately!',
-    };
-  }
-  if (profile.archetype === 'sarcastic') {
-    return {
-      role: 'coach',
-      text: 'Oh great, what did we buy this time? 🙄 Another 3 AM iced matcha latte? Spill the details and let’s fix your bank account before it cries.',
-    };
-  }
-  if (profile.archetype === 'gen_z') {
-    return {
-      role: 'coach',
-      text: 'Hey bestie! 💅 Penny here. We need to talk about your spending no cap. What’s going on with your money today?',
-    };
-  }
-  if (profile.archetype === 'custom') {
-    return {
-      role: 'coach',
-      text: `Hello! I’m ${profile.name} 👋 Ready to help with your money questions. What’s on your mind today?`,
+      text: 'Hanji? I am your Desi Rude Aunty. What nonsense did you spend money on now? 🤨 Don’t sit there crying, tell me how much you wasted!',
     };
   }
   return {
@@ -288,7 +222,32 @@ function Coach() {
     }
   }, [personaProfile]);
 
-  const handleStageSelect = (level: number) => {
+  const handleSelectPersona = (key: 'penny_didi' | 'rude_aunty') => {
+    const chosen = CHAT_PERSONAS.find((p) => p.key === key);
+    if (!chosen) return;
+    let nextSettings: AgentBehaviorSettings = {
+      ...coachSettings,
+      persona: chosen.persona,
+      tone: chosen.tone,
+    };
+    try {
+      const stored = localStorage.getItem('pennywise_agent_settings');
+      const parsed = stored ? JSON.parse(stored) : {};
+      nextSettings = { ...nextSettings, ...parsed, persona: chosen.persona, tone: chosen.tone };
+      localStorage.setItem('pennywise_agent_settings', JSON.stringify(nextSettings));
+    } catch {}
+    setCoachSettings(nextSettings);
+
+    // If chat only contains introductory greeting, update it immediately to the selected persona
+    if (messages.length <= 1 && (!messages[0] || messages[0].role === 'coach')) {
+      const newProfile = getPersonaProfile(chosen.persona, chosen.tone);
+      setMessages([getIntroMessageForProfile(newProfile)]);
+    }
+  };
+
+  const handleStageSelect = (stageNum: number) => {
+    const stageLevels = [1, 4, 6, 8, 10];
+    const level = stageLevels[Math.max(0, Math.min(4, stageNum - 1))];
     let fresh: AgentBehaviorSettings = { ...coachSettings, empathy: level };
     try {
       const stored = localStorage.getItem('pennywise_agent_settings');
@@ -521,7 +480,7 @@ function Coach() {
             <div>
               <div className="penny-header-title">{personaProfile.name}</div>
               <div className="penny-header-status">
-                {hasApiKey ? `✨ ${providerLabel} AI · Online` : `${personaProfile.statusRole} · Online`}
+                {hasApiKey ? `✨ ${providerLabel} AI · Stage ${currentStage.stage}` : `${personaProfile.statusRole} · Stage ${currentStage.stage}: ${currentStage.title}`}
               </div>
             </div>
           </div>
@@ -545,6 +504,67 @@ function Coach() {
             >
               <X size={16} />
             </button>
+          </div>
+        </div>
+
+        {/* Persona Selector (Penny Didi vs Desi Rude Aunty) */}
+        <div className="penny-persona-picker" role="radiogroup" aria-label="Select Chat Companion">
+          <span className="penny-picker-label">COMPANION:</span>
+          <div className="penny-picker-buttons">
+            {CHAT_PERSONAS.map((p) => {
+              const isActive = personaProfile.archetype === p.key;
+              return (
+                <button
+                  key={p.key}
+                  type="button"
+                  className={`penny-persona-pill ${isActive ? 'penny-persona-pill-active' : ''}`}
+                  onClick={() => handleSelectPersona(p.key)}
+                  role="radio"
+                  aria-checked={isActive}
+                  title={`Chat with ${p.name}`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Interactive Empathy Stage Slider */}
+        <div className="penny-stage-slider-box" aria-label="Empathy Stage Control">
+          <div className="penny-stage-slider-header">
+            <div className="penny-stage-slider-title">
+              <span className="penny-stage-badge">STAGE {currentStage.stage}</span>
+              <strong className="penny-stage-name">{currentStage.title}</strong>
+            </div>
+            <span className="penny-stage-range">{currentStage.range}</span>
+          </div>
+          <p className="penny-stage-hint-text">{currentStage.hint}</p>
+          <div className="penny-stage-slider-row">
+            <input
+              type="range"
+              min={1}
+              max={5}
+              step={1}
+              value={currentStage.stage}
+              onChange={(e) => handleStageSelect(Number(e.target.value))}
+              className="penny-slider"
+              aria-label="Empathy Stage Slider"
+              title={`Empathy Stage ${currentStage.stage}: ${currentStage.title}`}
+            />
+            <div className="penny-slider-ticks">
+              {[1, 2, 3, 4, 5].map((stg) => (
+                <button
+                  key={stg}
+                  type="button"
+                  className={`penny-slider-tick-btn ${currentStage.stage === stg ? 'penny-slider-tick-active' : ''}`}
+                  onClick={() => handleStageSelect(stg)}
+                  title={empathyStageMeta[stg - 1].title}
+                >
+                  S{stg}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 

@@ -599,3 +599,203 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 .coach-stage-btn-active:hover {background:#1f4c3c;color:#ffffff}
 .coach-new-chat-btn {display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;border:1px solid #d4ded3;background:#f4f8f3;color:#275b49;font-size:8.5px;font-weight:700;cursor:pointer;transition:all 120ms ease}
 .coach-new-chat-btn:hover {background:#e3ede1;border-color:#b5c7b3;color:#1a4435}
+
+/* ==========================================================================
+   Chatbot Persona Selector & Empathy Stage Slider Styles
+   ========================================================================== */
+
+.penny-persona-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #f6f8f5;
+  border-bottom: 1px solid #e5ece3;
+  flex-shrink: 0;
+}
+
+.penny-picker-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #5c7467;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.penny-picker-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.penny-persona-pill {
+  padding: 5px 11px;
+  border-radius: 20px;
+  border: 1px solid #d4ded3;
+  background: #ffffff;
+  color: #374f42;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.penny-persona-pill:hover {
+  background: #edf3ea;
+  border-color: #9cb5a3;
+  color: #173c34;
+}
+
+.penny-persona-pill-active {
+  background: #204b3e;
+  border-color: #204b3e;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(32, 75, 62, 0.25);
+}
+
+.penny-persona-pill-active:hover {
+  background: #173c34;
+  border-color: #173c34;
+  color: #ffffff;
+}
+
+/* Empathy Stage Slider Box */
+.penny-stage-slider-box {
+  padding: 8px 14px 10px;
+  background: #ffffff;
+  border-bottom: 1px solid #e7eee5;
+  flex-shrink: 0;
+}
+
+.penny-stage-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.penny-stage-slider-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #1f3f33;
+}
+
+.penny-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #eaf2e8;
+  color: #245744;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.penny-stage-name {
+  font-weight: 700;
+  color: #1b4235;
+}
+
+.penny-stage-range {
+  font-size: 10px;
+  color: #7a9485;
+  font-weight: 500;
+}
+
+.penny-stage-hint-text {
+  font-size: 10.5px;
+  color: #637a6d;
+  line-height: 1.35;
+  margin: 2px 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.penny-stage-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.penny-slider {
+  width: 100%;
+  height: 5px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #d8e4d6;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  margin: 3px 0 2px;
+}
+
+.penny-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #204b3e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.penny-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #173c34;
+}
+
+.penny-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #204b3e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.penny-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.penny-slider-tick-btn {
+  background: transparent;
+  border: none;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #799485;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.penny-slider-tick-btn:hover {
+  color: #204b3e;
+  background: #edf4eb;
+}
+
+.penny-slider-tick-active {
+  color: #204b3e;
+  font-weight: 800;
+  background: #e3ede0;
+}
+

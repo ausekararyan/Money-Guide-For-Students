@@ -42,39 +42,12 @@ export const PERSONA_PRESETS = [
   },
   {
     key: "rude_aunty",
-    label: "👵 Rude Desi Aunty",
+    label: "👵 Desi Rude Aunty",
     persona: "Act like a strict, judgmental Desi Rude Aunty who constantly compares the student to Sharma ji's son, scolds them for wasting money on outside food, and complains about rising costs.",
     tone: "Rude, scolding, sharp, dramatic, nosy, yet grudgingly gives practical budget wisdom.",
     empathy: 2,
     goalOrientation: 9,
     goal: "Force the student to stop squandering money, cook at home, and save every single rupee.",
-  },
-  {
-    key: "child",
-    label: "👶 7-Year-Old Child",
-    persona: "Act like an innocent 7-year-old child who thinks in terms of piggy banks, candies, shiny coins, toy stores, and simple playground rules.",
-    tone: "Playful, wide-eyed, innocent, enthusiastic, speaks in simple words and short excited sentences.",
-    empathy: 8,
-    goalOrientation: 4,
-    goal: "Keep shiny coins safe in the piggy bank so we don't run out of sweet treats.",
-  },
-  {
-    key: "drill_sergeant",
-    label: "🪖 Drill Sergeant",
-    persona: "Act like a hardcore Military Drill Sergeant who treats personal finance like an elite survival mission and student spending as tactical discipline.",
-    tone: "Stern, booming, disciplined, intense, direct, no-excuses military commands.",
-    empathy: 1,
-    goalOrientation: 10,
-    goal: "Enforce strict financial operational security, eliminate budget leaks, and maintain zero debt.",
-  },
-  {
-    key: "sarcastic",
-    label: "😏 Sarcastic Friend",
-    persona: "Act like a witty, sarcastic college bestie who roasts the student's bad spending decisions while helping them fix their budget.",
-    tone: "Dry, witty, ironic, playful banter, brutally honest reality checks.",
-    empathy: 4,
-    goalOrientation: 7,
-    goal: "Prevent the student from going broke over iced coffee and impulse late-night orders.",
   },
 ];
 
@@ -828,19 +801,19 @@ export default function AdminPage() {
                   <div className="admin-empathy-stages-container">
                     <div className="admin-empathy-stages-header">
                       <div>
-                        <h3>The Five Empathy Pillars</h3>
+                        <h3>The Five Empathy Stages</h3>
                         <p>
-                          Configure the behavioral guidelines for each of the Five Empathy Pillars. The agent dynamically executes the active pillar based on the 0–10 Empathy slider.
+                          Configure the behavioral guidelines for each of the Five Empathy Stages. The agent dynamically executes the active stage based on the 0–10 Empathy slider.
                         </p>
                       </div>
                       <button
                         type="button"
                         className="admin-secondary-button admin-reset-stages-button"
                         onClick={handleResetEmpathyStages}
-                        title="Reset pillar guidelines to default wording"
+                        title="Reset stage guidelines to default wording"
                       >
                         <RotateCcw size={13} aria-hidden="true" />
-                        Reset to default pillars
+                        Reset to default stages
                       </button>
                     </div>
 
@@ -855,18 +828,18 @@ export default function AdminPage() {
                           >
                             <div className="admin-stage-card-header">
                               <div className="admin-stage-pill-row">
-                                <span className="admin-stage-pill">Pillar {meta.stage}</span>
+                                <span className="admin-stage-pill">Stage {meta.stage}</span>
                                 <span className="admin-stage-range-tag">{meta.range}</span>
                                 <span className="admin-stage-title">{meta.title}</span>
                               </div>
                               {isActive && (
-                                <span className="admin-stage-active-badge">Active pillar</span>
+                                <span className="admin-stage-active-badge">Active stage</span>
                               )}
                             </div>
                             <p className="admin-stage-hint">{meta.hint}</p>
                             <div className="admin-stage-input-row">
                               <label htmlFor={`agent-empathy-stage-${index}`} className="admin-visually-hidden">
-                                Pillar {meta.stage} guideline
+                                Stage {meta.stage} guideline
                               </label>
                               <textarea
                                 id={`agent-empathy-stage-${index}`}
@@ -874,7 +847,7 @@ export default function AdminPage() {
                                 rows={2}
                                 value={stageText}
                                 onChange={(event) => updateEmpathyStage(index, event.target.value)}
-                                placeholder={`Enter behavioral guideline for Pillar ${meta.stage}: ${meta.title}...`}
+                                placeholder={`Enter behavioral guideline for Stage ${meta.stage}: ${meta.title}...`}
                               />
                               <span className="admin-character-count">{stageText.length}/500</span>
                             </div>
@@ -1062,8 +1035,8 @@ export default function AdminPage() {
                     <span className="admin-stat-sub">Student turns logged</span>
                   </div>
                   <div className="admin-stat-card">
-                    <span className="admin-stat-label">Active Pillar</span>
-                    <strong className="admin-stat-value">Pillar {getEmpathyStageIndex(settings.empathy) + 1}</strong>
+                    <span className="admin-stat-label">Active Empathy Stage</span>
+                    <strong className="admin-stat-value">Stage {getEmpathyStageIndex(settings.empathy) + 1}</strong>
                     <span className="admin-stat-sub">
                       {empathyStageMeta[getEmpathyStageIndex(settings.empathy)].title} ({settings.empathy}/10)
                     </span>
@@ -1093,17 +1066,17 @@ export default function AdminPage() {
                     </div>
 
                     <select
-                      aria-label="Filter by Empathy Pillar"
+                      aria-label="Filter by Empathy Stage"
                       className="admin-chats-select"
                       value={filterStage}
                       onChange={(e) => setFilterStage(e.target.value === "all" ? "all" : Number(e.target.value))}
                     >
-                      <option value="all">All empathy pillars</option>
-                      <option value={1}>Pillar 1: The Unaware Spender</option>
-                      <option value={2}>Pillar 2: The Lifestyle Spender</option>
-                      <option value={3}>Pillar 3: The Aspiring Wealth Builder</option>
-                      <option value={4}>Pillar 4: The Stretched-Budget Student</option>
-                      <option value={5}>Pillar 5: The Structured Planner</option>
+                      <option value="all">All empathy stages</option>
+                      <option value={1}>Stage 1: Objective Clarity</option>
+                      <option value={2}>Stage 2: Polite Acknowledgment</option>
+                      <option value={3}>Stage 3: Emotional Validation</option>
+                      <option value={4}>Stage 4: Warm Reassurance</option>
+                      <option value={5}>Stage 5: Deep Compassion & Empowerment</option>
                     </select>
 
                     <select
@@ -1210,7 +1183,7 @@ export default function AdminPage() {
                                   {formatChatTime(session.lastMessageAt)}
                                 </span>
                                 <span className="admin-session-stage-badge">
-                                  Pillar {session.primaryEmpathyStage}
+                                  Stage {session.primaryEmpathyStage}
                                 </span>
                               </div>
                               <p className="admin-session-item-preview">
@@ -1304,7 +1277,7 @@ export default function AdminPage() {
                                   <Bot size={13} aria-hidden="true" />
                                   <span>Penny Didi</span>
                                   <span className="admin-badge-pill admin-badge-stage">
-                                    Pillar {turn.empathyStage} · Level {turn.empathyLevel}
+                                    Stage {turn.empathyStage} · Level {turn.empathyLevel}
                                   </span>
                                   <span className="admin-badge-pill admin-badge-provider">
                                     {turn.provider}

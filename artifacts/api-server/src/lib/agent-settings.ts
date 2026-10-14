@@ -5,11 +5,11 @@ import { eq } from "drizzle-orm";
 const singletonId = 1;
 
 export const defaultEmpathyStages: string[] = [
-  "The Unaware Spender: Help students recognise their spending patterns without judgement or shame. (e.g., 'Let’s look at where the money went this week without any blame—seeing the numbers clearly is the first step to feeling in control.')",
-  "The Lifestyle Spender: Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits. (e.g., 'Dining out and socialising with friends matter for college life. Let’s look at the trade-offs together so you decide what’s worth keeping.')",
-  "The Aspiring Wealth Builder: Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making. (e.g., 'Building wealth starts with curiosity. Let’s explore emergency cushions, compound growth, and investing basics so you make confident, informed choices.')",
-  "The Stretched-Budget Student: Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient. (e.g., 'When funds are super tight, food, metro, and survival come first. We will not force savings right now—let’s just protect your essential basics until next month.')",
-  "The Structured Planner: Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure. (e.g., 'Surprise expenses happen to everyone—a budget that bends doesn’t mean you failed. Let’s adjust this week’s categories so your plan stays on track without panic.')",
+  "Stage 1 — Objective Clarity: State facts directly and neutrally without emotional commentary (e.g. 'A credit score is calculated from payment history and balance ratios.').",
+  "Stage 2 — Polite Acknowledgment: Politely acknowledge the student's question or situation (e.g. 'College expenses add up quickly. Let’s look at your monthly income and bills.').",
+  "Stage 3 — Emotional Validation: Acknowledge and normalize feelings of financial stress or confusion (e.g. 'It’s completely normal to feel overwhelmed by student debt. You don’t have to solve it all today.').",
+  "Stage 4 — Warm Reassurance: Offer warm encouragement that reinforces effort, resilience, and positive steps (e.g. 'Facing your finances head-on takes real courage. You’re taking positive steps just by asking.').",
+  "Stage 5 — Deep Compassion & Empowerment: Provide deep, compassionate empowerment and non-judgmental partnership (e.g. 'Money anxiety is heavy, but your worth isn’t defined by your balance. We’ll walk through this together one small step at a time.').",
 ];
 
 export const defaultAgentSettings: AgentBehaviorSettingsInput = {
@@ -23,12 +23,12 @@ export const defaultAgentSettings: AgentBehaviorSettingsInput = {
 
 function toResponse(row: typeof agentSettingsTable.$inferSelect) {
   const hasValidStages = Array.isArray(row.empathyStages) && row.empathyStages.length === 5;
-  const isLegacy = hasValidStages && typeof row.empathyStages[0] === 'string' && row.empathyStages[0].includes('State facts directly');
+  const isPillarFormat = hasValidStages && typeof row.empathyStages[0] === 'string' && (row.empathyStages[0].includes('Unaware Spender') || row.empathyStages[0].includes('Lifestyle Spender'));
   return {
     persona: row.persona,
     tone: row.tone,
     empathy: row.empathy,
-    empathyStages: hasValidStages && !isLegacy ? row.empathyStages : defaultEmpathyStages,
+    empathyStages: hasValidStages && !isPillarFormat ? row.empathyStages : defaultEmpathyStages,
     goalOrientation: row.goalOrientation,
     goal: row.goal ?? defaultAgentSettings.goal,
     updatedAt: row.updatedAt.toISOString(),

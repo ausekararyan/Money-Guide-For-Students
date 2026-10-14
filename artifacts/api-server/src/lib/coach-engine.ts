@@ -10,19 +10,19 @@ export interface AgentBehaviorSettings {
 }
 
 export const defaultEmpathyStages: string[] = [
-  "The Unaware Spender: Help students recognise their spending patterns without judgement or shame. (e.g., 'Let’s look at where the money went this week without any blame—seeing the numbers clearly is the first step to feeling in control.')",
-  "The Lifestyle Spender: Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits. (e.g., 'Dining out and socialising with friends matter for college life. Let’s look at the trade-offs together so you decide what’s worth keeping.')",
-  "The Aspiring Wealth Builder: Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making. (e.g., 'Building wealth starts with curiosity. Let’s explore emergency cushions, compound growth, and investing basics so you make confident, informed choices.')",
-  "The Stretched-Budget Student: Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient. (e.g., 'When funds are super tight, food, metro, and survival come first. We will not force savings right now—let’s just protect your essential basics until next month.')",
-  "The Structured Planner: Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure. (e.g., 'Surprise expenses happen to everyone—a budget that bends doesn’t mean you failed. Let’s adjust this week’s categories so your plan stays on track without panic.')",
+  "Stage 1 — Objective Clarity: State facts directly and neutrally without emotional commentary (e.g. 'A credit score is calculated from payment history and balance ratios.').",
+  "Stage 2 — Polite Acknowledgment: Politely acknowledge the student's question or situation (e.g. 'College expenses add up quickly. Let’s look at your monthly income and bills.').",
+  "Stage 3 — Emotional Validation: Acknowledge and normalize feelings of financial stress or confusion (e.g. 'It’s completely normal to feel overwhelmed by student debt. You don’t have to solve it all today.').",
+  "Stage 4 — Warm Reassurance: Offer warm encouragement that reinforces effort, resilience, and positive steps (e.g. 'Facing your finances head-on takes real courage. You’re taking positive steps just by asking.').",
+  "Stage 5 — Deep Compassion & Empowerment: Provide deep, compassionate empowerment and non-judgmental partnership (e.g. 'Money anxiety is heavy, but your worth isn’t defined by your balance. We’ll walk through this together one small step at a time.').",
 ];
 
 export const empathyStageMeta = [
-  { stage: 1, range: "Levels 0–2", title: "The Unaware Spender", hint: "Help students recognise their spending patterns without judgement or shame." },
-  { stage: 2, range: "Levels 3–4", title: "The Lifestyle Spender", hint: "Understand lifestyle-related expenses and help students evaluate their costs without moralising or forcing them to change their habits." },
-  { stage: 3, range: "Levels 5–6", title: "The Aspiring Wealth Builder", hint: "Support students in understanding savings, financial goals, investment concepts, risks, and informed decision-making." },
-  { stage: 4, range: "Levels 7–8", title: "The Stretched-Budget Student", hint: "Prioritise essential expenses and realistic budgeting when students have limited pocket money. Never pressure them to save when their available funds are insufficient." },
-  { stage: 5, range: "Levels 9–10", title: "The Structured Planner", hint: "Help students adapt existing budgets to unexpected expenses while maintaining flexibility and avoiding feelings of failure." },
+  { stage: 1, range: "Levels 0–2", title: "Objective Clarity", hint: "State facts directly and neutrally without emotional commentary." },
+  { stage: 2, range: "Levels 3–4", title: "Polite Acknowledgment", hint: "Politely acknowledge the student's question or situation." },
+  { stage: 3, range: "Levels 5–6", title: "Emotional Validation", hint: "Acknowledge and normalize feelings of financial stress or confusion." },
+  { stage: 4, range: "Levels 7–8", title: "Warm Reassurance", hint: "Offer warm encouragement that reinforces effort, resilience, and positive steps." },
+  { stage: 5, range: "Levels 9–10", title: "Deep Compassion & Empowerment", hint: "Provide deep, compassionate empowerment and non-judgmental partnership." },
 ];
 
 
@@ -716,7 +716,7 @@ function parseAmountStr(val: string): number {
 
 /**
  * Detects real-life conversational budget scenarios and self-introductions,
- * dynamically shaping the dialogue to match the configured persona, tone, and active empathy pillar.
+ * dynamically shaping the dialogue to match the configured persona, tone, and active empathy stage.
  */
 function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSettings): string | null {
   const q = question.toLowerCase();
@@ -807,19 +807,19 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
         case 'penny_didi':
         default:
           if (empathy <= 2) {
-            // Pillar 1: The Unaware Spender — Help students recognise their spending patterns without judgement or shame.
+            // Stage 1: Objective Clarity — State facts directly and neutrally without emotional commentary.
             return `To save ${sym}${targetSave.toLocaleString('en-IN')} from your regular ${sym}${totalSpend.toLocaleString('en-IN')} spend, your monthly spending target becomes ${sym}${remainingSpend.toLocaleString('en-IN')}—about ${sym}${dailySpend.toLocaleString('en-IN')} a day. Without any blame or guilt, look at your recent UPI transactions: that ${sym}${targetSave.toLocaleString('en-IN')} almost always slips away in small, unconscious daily convenience spends and impulse snacks. Recognizing that pattern clearly gives you immediate, calm control over keeping that money in your pocket.`;
           } else if (empathy <= 4) {
-            // Pillar 2: The Lifestyle Spender — Understand lifestyle-related expenses without moralising or forcing habit changes.
+            // Stage 2: Polite Acknowledgment — Politely acknowledge the student's question and numbers.
             return `Saving ${sym}${targetSave.toLocaleString('en-IN')} out of your ${sym}${totalSpend.toLocaleString('en-IN')} spend leaves you with ${sym}${remainingSpend.toLocaleString('en-IN')} for monthly living—roughly ${sym}${dailySpend.toLocaleString('en-IN')} per day. Socializing and campus lifestyle are an important part of student life, so there is no need to moralize or cut out hangouts completely. Simply evaluate the trade-offs: swapping just one or two higher-cost weekend outings or food deliveries for budget-friendly alternatives easily frees up that ${sym}${targetSave.toLocaleString('en-IN')} without compromising your lifestyle.`;
           } else if (empathy <= 6) {
-            // Pillar 3: The Aspiring Wealth Builder — Support understanding savings, goals, investments, risks.
+            // Stage 3: Emotional Validation — Acknowledge and normalize financial challenges.
             return `Targeting ${sym}${targetSave.toLocaleString('en-IN')} from your ${sym}${totalSpend.toLocaleString('en-IN')} regular spend establishes a solid ${savingsPercent}% savings rate, leaving ${sym}${remainingSpend.toLocaleString('en-IN')} for living expenses at about ${sym}${dailySpend.toLocaleString('en-IN')} daily. Transfer that ${sym}${targetSave.toLocaleString('en-IN')} into a dedicated high-interest savings account or recurring deposit as soon as you receive your funds. Once you build a 2-month emergency cushion, you can put that regular ${sym}${targetSave.toLocaleString('en-IN')} toward a low-cost index fund or mutual fund SIP to harness compound growth early.`;
           } else if (empathy <= 8) {
-            // Pillar 4: The Stretched-Budget Student — Prioritise essentials, never pressure them to save.
+            // Stage 4: Warm Reassurance — Offer warm encouragement and positive reinforcement.
             return `Saving ${sym}${targetSave.toLocaleString('en-IN')} from your ${sym}${totalSpend.toLocaleString('en-IN')} spend leaves you with ${sym}${remainingSpend.toLocaleString('en-IN')} for the month—around ${sym}${dailySpend.toLocaleString('en-IN')} a day. First and foremost, make sure all your survival basics like food, metro transit, and essential supplies are fully covered within that ${sym}${remainingSpend.toLocaleString('en-IN')}. If funds ever feel too tight, never pressure yourself to force savings right now; protecting your essential needs always comes first, and even saving a smaller amount is a big win.`;
           } else {
-            // Pillar 5: The Structured Planner — Adapt budgets to unexpected expenses with flexibility, avoiding feelings of failure.
+            // Stage 5: Deep Compassion & Empowerment — Provide deep, compassionate empowerment and flexible support.
             return `Adjusting your ${sym}${totalSpend.toLocaleString('en-IN')} budget to ring-fence ${sym}${targetSave.toLocaleString('en-IN')} sets a clear operational limit of ${sym}${remainingSpend.toLocaleString('en-IN')}—roughly ${sym}${dailySpend.toLocaleString('en-IN')} per day. Allocate that ${sym}${remainingSpend.toLocaleString('en-IN')} across your core categories while keeping a small buffer for unexpected expenses so you stay adaptable. If a surprise cost pops up this month, adjust your category allocations flexibly—a budget that bends prevents feelings of failure and keeps your ${sym}${targetSave.toLocaleString('en-IN')} goal secure.`;
           }
       }
@@ -959,19 +959,19 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
             case 'penny_didi':
             default:
               if (empathy <= 2) {
-                // Pillar 1: The Unaware Spender — Help students recognise their spending patterns without judgement or shame.
+                // Stage 1: Objective Clarity — State facts directly and neutrally without emotional commentary.
                 return `Let's look at the numbers cleanly without any judgment or shame: you've got ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}—around ${sym}${perDay.toLocaleString('en-IN')} a day. Seeing where that ${sym}${spent.toLocaleString('en-IN')} went is simply useful information to guide you forward. Stick to that ${sym}${perDay.toLocaleString('en-IN')} daily target for meals and transit, and you will navigate this stretch smoothly.`;
               } else if (empathy <= 4) {
-                // Pillar 2: The Lifestyle Spender — Understand lifestyle-related expenses without moralising.
+                // Stage 2: Polite Acknowledgment — Politely acknowledge the student's question or situation.
                 return `College expenses and socializing add up, and there's zero judgment or moralizing here. You've got ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}—around ${sym}${perDay.toLocaleString('en-IN')} a day. For the next ${timeLabel}, prioritize relaxed campus hangouts and free activities so you stay connected with friends while keeping your daily spend under ${sym}${perDay.toLocaleString('en-IN')}.`;
               } else if (empathy <= 6) {
-                // Pillar 3: The Aspiring Wealth Builder — Support understanding savings, goals, investments, risks.
+                // Stage 3: Emotional Validation — Acknowledge and normalize financial challenges.
                 return `You've got ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}—around ${sym}${perDay.toLocaleString('en-IN')} a day. Navigating this tight stretch is valuable practice for building long-term cash flow control and discipline. Protecting that ${sym}${perDay.toLocaleString('en-IN')} daily allowance will help you finish the month in complete control.`;
               } else if (empathy <= 8) {
-                // Pillar 4: The Stretched-Budget Student — Prioritise essentials, never pressure them to save.
+                // Stage 4: Warm Reassurance — Offer warm encouragement and positive steps.
                 return `You've got ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}, which gives you about ${sym}${perDay.toLocaleString('en-IN')} a day. Right now, funds are tight, so there is zero pressure to save anything; your essential daily meals and transit come first. Guard that ${sym}${perDay.toLocaleString('en-IN')} daily allowance strictly for basics to get through comfortably.`;
               } else {
-                // Pillar 5: The Structured Planner — Adapt budgets to unexpected expenses with flexibility, avoiding feelings of failure.
+                // Stage 5: Deep Compassion & Empowerment — Provide deep, compassionate empowerment and flexible support.
                 return `A tight balance doesn't mean you failed—budgets are meant to flex when unexpected costs happen. You have ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}, giving you ${sym}${perDay.toLocaleString('en-IN')} per day. Adjust your category allocations to pause non-essentials and channel the entire ${sym}${perDay.toLocaleString('en-IN')} daily allowance to your routine essentials.`;
               }
           }
@@ -1006,7 +1006,7 @@ export function generateCoachResponse(
   const { topicId, specificSubject } = detectDetailedTopic(question);
   const entry = KNOWLEDGE_BASE[topicId] || KNOWLEDGE_BASE.open_ended;
 
-  // Select core fact tailored to the active empathy pillar
+  // Select core fact tailored to the active empathy stage
   let coreFact = "";
   if (empathy <= 2) {
     coreFact = entry.stage1Objective;
