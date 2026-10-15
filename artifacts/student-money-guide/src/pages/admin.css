@@ -234,6 +234,33 @@
   text-align: right;
 }
 
+.admin-scope-field {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1ec;
+}
+
+.admin-scope-field:first-of-type {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.admin-scope-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #29483d;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.admin-field-helper {
+  margin: 0 0 10px;
+  color: #637a6f;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .admin-scale-glyph {
   font-size: 10px;
   font-weight: 800;

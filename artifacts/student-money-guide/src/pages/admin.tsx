@@ -4,8 +4,10 @@ import {
   Bot,
   Check,
   CheckCircle2,
+  Compass,
   Copy,
   Download,
+  Headphones,
   LockKeyhole,
   LogOut,
   MessageSquare,
@@ -129,6 +131,10 @@ function formatChatTime(isoString: string): string {
 const defaultSettings: Settings = {
   persona: "Penny Didi, an encouraging, street-smart Older Sibling who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
   tone: "Caring older sister (didi), warm, plain-spoken, reassuring, and non-judgmental.",
+  scopeCoverage: "Student personal finance, budgeting, saving, college expense management, debt basics, and investing concepts.",
+  scopeNotCover: "Non-financial questions, medical or legal advice, speculative gambling, or personal loan guarantees.",
+  scopeDo: "Provide clear and direct answers, perform exact budget calculations when numbers are provided, and adhere strictly to the selected persona and effort level.",
+  handover: "Handover when the student asks for a human agent or requests human intervention (e.g., after 2 or 3 attempts of asking for human support).",
   empathy: 7,
   empathyStages: defaultEmpathyStages,
   goalOrientation: 6,
@@ -352,6 +358,10 @@ export default function AdminPage() {
       const payload = {
         persona: settings.persona ?? defaultSettings.persona,
         tone: settings.tone ?? defaultSettings.tone,
+        scopeCoverage: settings.scopeCoverage ?? defaultSettings.scopeCoverage,
+        scopeNotCover: settings.scopeNotCover ?? defaultSettings.scopeNotCover,
+        scopeDo: settings.scopeDo ?? defaultSettings.scopeDo,
+        handover: settings.handover ?? defaultSettings.handover,
         empathy: settings.empathy ?? defaultSettings.empathy,
         empathyStages: normalizeEmpathyStages(settings.empathyStages),
         goalOrientation: settings.goalOrientation ?? defaultSettings.goalOrientation,
@@ -762,6 +772,87 @@ export default function AdminPage() {
                     value={settings.tone ?? ""}
                   />
                   <span className="admin-character-count">{(settings.tone ?? "").length}/300</span>
+                </section>
+
+                <section className="admin-section">
+                  <div className="admin-section-heading">
+                    <span className="admin-section-icon"><Compass size={19} /></span>
+                    <div>
+                      <h2>Scope</h2>
+                      <p>Define what topics and boundaries the conversational agent handles.</p>
+                    </div>
+                  </div>
+
+                  <div className="admin-scope-field">
+                    <label htmlFor="agent-scope-coverage">
+                      1. What should it cover
+                    </label>
+                    <textarea
+                      id="agent-scope-coverage"
+                      maxLength={1000}
+                      rows={2}
+                      value={settings.scopeCoverage ?? ""}
+                      onChange={(event) => setSettings({ ...settings, scopeCoverage: event.target.value })}
+                      placeholder="e.g., Student budgeting, savings plans, pocket money management, college expense tracking, and basic investing concepts..."
+                    />
+                    <span className="admin-character-count">{(settings.scopeCoverage ?? "").length}/1000</span>
+                  </div>
+
+                  <div className="admin-scope-field">
+                    <label htmlFor="agent-scope-not-cover">
+                      2. What it should not
+                    </label>
+                    <textarea
+                      id="agent-scope-not-cover"
+                      maxLength={1000}
+                      rows={2}
+                      value={settings.scopeNotCover ?? ""}
+                      onChange={(event) => setSettings({ ...settings, scopeNotCover: event.target.value })}
+                      placeholder="e.g., Non-financial questions, medical or legal advice, speculative crypto gambling, or personal loan guarantees..."
+                    />
+                    <span className="admin-character-count">{(settings.scopeNotCover ?? "").length}/1000</span>
+                  </div>
+
+                  <div className="admin-scope-field">
+                    <label htmlFor="agent-scope-do">
+                      3. What it should do
+                    </label>
+                    <textarea
+                      id="agent-scope-do"
+                      maxLength={1000}
+                      rows={2}
+                      value={settings.scopeDo ?? ""}
+                      onChange={(event) => setSettings({ ...settings, scopeDo: event.target.value })}
+                      placeholder="e.g., Give clear, direct answers, perform exact budget calculations when numbers are provided, offer realistic next steps, and follow the selected persona..."
+                    />
+                    <span className="admin-character-count">{(settings.scopeDo ?? "").length}/1000</span>
+                  </div>
+                </section>
+
+                <section className="admin-section">
+                  <div className="admin-section-heading">
+                    <span className="admin-section-icon"><Headphones size={19} /></span>
+                    <div>
+                      <h2>Handover</h2>
+                      <p>Set the rule for when and how the agent should hand over to a human assistant.</p>
+                    </div>
+                  </div>
+
+                  <label htmlFor="agent-handover">
+                    Handover rule &amp; timing
+                  </label>
+                  <p className="admin-field-helper">
+                    Configure when the agent hands over (e.g. handover after 2 or 3 attempts of asking for human intervention). The agent will follow this instruction and execute the handover by saying &quot;I&apos;ll handover&quot; or &quot;I&apos;ll connect you to our human agent&quot;.
+                  </p>
+                  <textarea
+                    id="agent-handover"
+                    maxLength={1000}
+                    rows={2}
+                    value={settings.handover ?? ""}
+                    onChange={(event) => setSettings({ ...settings, handover: event.target.value })}
+                    placeholder="e.g., Handover after 2 or 3 attempts of asking for human intervention, or when the student asks to speak with a human agent..."
+                  />
+                  <span className="admin-character-count">{(settings.handover ?? "").length}/1000</span>
                 </section>
 
                 <section className="admin-section admin-scale-section">

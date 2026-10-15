@@ -35,4 +35,12 @@ export interface AgentBehaviorSettingsInput {
   goalOrientation: number;
   /** @maxLength 500 */
   goal: string;
+  /** @maxLength 2000 */
+  scopeCoverage?: string;
+  /** @maxLength 2000 */
+  scopeNotCover?: string;
+  /** @maxLength 2000 */
+  scopeDo?: string;
+  /** @maxLength 2000 */
+  handover?: string;
 }

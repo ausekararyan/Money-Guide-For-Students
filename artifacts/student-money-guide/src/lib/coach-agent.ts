@@ -1,6 +1,10 @@
 export interface AgentBehaviorSettings {
   persona?: string;
   tone?: string;
+  scopeCoverage?: string;
+  scopeNotCover?: string;
+  scopeDo?: string;
+  handover?: string;
   empathy: number;
   empathyStages?: string[];
   goalOrientation: number;
@@ -241,6 +245,11 @@ export function buildSystemPrompt(settings: AgentBehaviorSettings): string {
   const activeStage = empathyStageMeta[activeStageIdx];
   const activeStageGuideline = stages[activeStageIdx];
 
+  const scopeCoverage = (settings.scopeCoverage || "").trim();
+  const scopeNotCover = (settings.scopeNotCover || "").trim();
+  const scopeDo = (settings.scopeDo || "").trim();
+  const handover = (settings.handover || "").trim();
+
   return `# MANDATORY ROLEPLAY & PERSONA DIRECTIVE:
 You are roleplaying and conversing EXCLUSIVELY as:
 >> PERSONA: ${persona} <<
@@ -258,6 +267,24 @@ Whatever persona and tone are defined above, you MUST 100% authentically speak, 
   * Speak as a caring, street-smart older sister didi, warm, plain-spoken, reassuring, and non-judgmental.
 - For ANY OTHER PERSONA OR TONE:
   * Throw yourself completely into that role. Every word and reaction must reflect that character's personality and voice!
+
+# SCOPE & COVERAGE RULES CONFIGURED BY ADMIN:
+Whatever is defined below in the Scope rules MUST be strictly followed by you:
+- 1. WHAT IT SHOULD COVER:
+${scopeCoverage ? scopeCoverage : "Student personal finance, budgeting, saving, college expense management, debt basics, and investing concepts."}
+
+- 2. WHAT IT SHOULD NOT COVER:
+${scopeNotCover ? scopeNotCover : "Non-financial questions, medical or legal advice, speculative gambling, or personal loan guarantees."}
+
+- 3. WHAT IT SHOULD DO (BEHAVIOR & ACTIONS):
+${scopeDo ? scopeDo : "Provide clear and direct answers, perform exact budget calculations when numbers are provided, offer realistic next steps, and follow the selected persona and effort/empathy level."}
+
+# HANDOVER & HUMAN INTERVENTION PROTOCOL (CONFIGURED BY ADMIN):
+${handover ? `- ADMIN HANDOVER INSTRUCTION: "${handover}"` : `- ADMIN HANDOVER INSTRUCTION: Handover when the student asks for a human agent or requests human intervention (e.g., after 2 or 3 attempts of asking for human support).`}
+- CRITICAL HANDOVER BEHAVIOR:
+  * When the student asks for a human agent, real person, human support, customer service, or when the admin handover rule above is met:
+  * You MUST acknowledge and hand over by explicitly stating: "I'll handover" or "I'll connect you to our human agent" (e.g., "I understand. I'll connect you to our human agent right away to assist you directly.").
+  * Do NOT refuse, do NOT ignore the request, and do NOT loop into another question.
 
 # THE FIVE EMPATHY STAGES & ACTIVE BEHAVIORAL DIRECTIVE:
 1. Stage 1 — Objective Clarity (Levels 0–2): State facts directly and neutrally without emotional commentary.
@@ -1361,11 +1388,50 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
   return null;
 }
 
+export function isHandoverRequest(query: string): boolean {
+  const q = query.toLowerCase().trim();
+  if (!q) return false;
+  return (
+    q.includes('human') ||
+    q.includes('real person') ||
+    q.includes('talk to someone') ||
+    q.includes('speak to someone') ||
+    q.includes('speak with someone') ||
+    q.includes('talk to a person') ||
+    q.includes('real human') ||
+    q.includes('live agent') ||
+    q.includes('representative') ||
+    q.includes('customer service') ||
+    q.includes('customer support') ||
+    q.includes('handover') ||
+    q.includes('hand over') ||
+    q.includes('operator') ||
+    q.includes('transfer me') ||
+    q.includes('connect me to')
+  );
+}
+
+export function getHandoverResponse(settings: AgentBehaviorSettings): string {
+  const archetype = detectPersonaArchetype(settings.persona, settings.tone);
+  switch (archetype) {
+    case 'rude_aunty':
+      return "Fine! I'll handover and connect you to our human agent right now since you won't listen to Aunty anyway! Someone from our team will step in.";
+    case 'penny_didi':
+    default:
+      return "I understand completely. I'll connect you to our human agent right away so they can look into your situation and help you directly.";
+  }
+}
+
 export function generateCoachResponse(
   question: string,
   settings: AgentBehaviorSettings,
 ): string {
-  // 1. Check for off-topic / irrelevant query
+  // 1. Check for handover request
+  if (isHandoverRequest(question)) {
+    return sanitizeCoachReply(getHandoverResponse(settings));
+  }
+
+  // 2. Check for off-topic / irrelevant query
   if (isOffTopicQuery(question)) {
     return sanitizeCoachReply(getOffTopicResponse(settings));
   }

@@ -131,7 +131,11 @@ export const GetAgentBehaviorSettingsResponse = zod.object({
   "empathy": zod.number().int().min(getAgentBehaviorSettingsResponseOneEmpathyMin).max(getAgentBehaviorSettingsResponseOneEmpathyMax),
   "empathyStages": zod.array(zod.string().max(getAgentBehaviorSettingsResponseOneEmpathyStagesItemMax)).min(getAgentBehaviorSettingsResponseOneEmpathyStagesMin).max(getAgentBehaviorSettingsResponseOneEmpathyStagesMax).optional(),
   "goalOrientation": zod.number().int().min(getAgentBehaviorSettingsResponseOneGoalOrientationMin).max(getAgentBehaviorSettingsResponseOneGoalOrientationMax),
-  "goal": zod.string().max(getAgentBehaviorSettingsResponseOneGoalMax)
+  "goal": zod.string().max(getAgentBehaviorSettingsResponseOneGoalMax),
+  "scopeCoverage": zod.string().max(2000).optional(),
+  "scopeNotCover": zod.string().max(2000).optional(),
+  "scopeDo": zod.string().max(2000).optional(),
+  "handover": zod.string().max(2000).optional()
 }).and(zod.object({
   "updatedAt": zod.coerce.date()
 }))
@@ -165,7 +169,11 @@ export const UpdateAgentBehaviorSettingsBody = zod.object({
   "empathy": zod.number().int().min(updateAgentBehaviorSettingsBodyEmpathyMin).max(updateAgentBehaviorSettingsBodyEmpathyMax),
   "empathyStages": zod.array(zod.string().max(updateAgentBehaviorSettingsBodyEmpathyStagesItemMax)).min(updateAgentBehaviorSettingsBodyEmpathyStagesMin).max(updateAgentBehaviorSettingsBodyEmpathyStagesMax).optional(),
   "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsBodyGoalOrientationMin).max(updateAgentBehaviorSettingsBodyGoalOrientationMax),
-  "goal": zod.string().max(updateAgentBehaviorSettingsBodyGoalMax)
+  "goal": zod.string().max(updateAgentBehaviorSettingsBodyGoalMax),
+  "scopeCoverage": zod.string().max(2000).optional(),
+  "scopeNotCover": zod.string().max(2000).optional(),
+  "scopeDo": zod.string().max(2000).optional(),
+  "handover": zod.string().max(2000).optional()
 })
 
 export const updateAgentBehaviorSettingsResponseOnePersonaMax = 500;
@@ -193,7 +201,11 @@ export const UpdateAgentBehaviorSettingsResponse = zod.object({
   "empathy": zod.number().int().min(updateAgentBehaviorSettingsResponseOneEmpathyMin).max(updateAgentBehaviorSettingsResponseOneEmpathyMax),
   "empathyStages": zod.array(zod.string().max(updateAgentBehaviorSettingsResponseOneEmpathyStagesItemMax)).min(updateAgentBehaviorSettingsResponseOneEmpathyStagesMin).max(updateAgentBehaviorSettingsResponseOneEmpathyStagesMax).optional(),
   "goalOrientation": zod.number().int().min(updateAgentBehaviorSettingsResponseOneGoalOrientationMin).max(updateAgentBehaviorSettingsResponseOneGoalOrientationMax),
-  "goal": zod.string().max(updateAgentBehaviorSettingsResponseOneGoalMax)
+  "goal": zod.string().max(updateAgentBehaviorSettingsResponseOneGoalMax),
+  "scopeCoverage": zod.string().max(2000).optional(),
+  "scopeNotCover": zod.string().max(2000).optional(),
+  "scopeDo": zod.string().max(2000).optional(),
+  "handover": zod.string().max(2000).optional()
 }).and(zod.object({
   "updatedAt": zod.coerce.date()
 }))

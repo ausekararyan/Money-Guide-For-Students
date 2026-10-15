@@ -983,11 +983,50 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
   return null;
 }
 
+export function isHandoverRequest(query: string): boolean {
+  const q = query.toLowerCase().trim();
+  if (!q) return false;
+  return (
+    q.includes('human') ||
+    q.includes('real person') ||
+    q.includes('talk to someone') ||
+    q.includes('speak to someone') ||
+    q.includes('speak with someone') ||
+    q.includes('talk to a person') ||
+    q.includes('real human') ||
+    q.includes('live agent') ||
+    q.includes('representative') ||
+    q.includes('customer service') ||
+    q.includes('customer support') ||
+    q.includes('handover') ||
+    q.includes('hand over') ||
+    q.includes('operator') ||
+    q.includes('transfer me') ||
+    q.includes('connect me to')
+  );
+}
+
+export function getHandoverResponse(settings: AgentBehaviorSettings): string {
+  const archetype = detectPersonaArchetype(settings.persona, settings.tone);
+  switch (archetype) {
+    case 'rude_aunty':
+      return "Fine! I'll handover and connect you to our human agent right now since you won't listen to Aunty anyway! Someone from our team will step in.";
+    case 'penny_didi':
+    default:
+      return "I understand completely. I'll connect you to our human agent right away so they can look into your situation and help you directly.";
+  }
+}
+
 export function generateCoachResponse(
   question: string,
   settings: AgentBehaviorSettings,
 ): string {
-  // 1. Check for off-topic / irrelevant query
+  // 1. Check for handover request
+  if (isHandoverRequest(question)) {
+    return sanitizeCoachReply(getHandoverResponse(settings));
+  }
+
+  // 2. Check for off-topic / irrelevant query
   if (isOffTopicQuery(question)) {
     return sanitizeCoachReply(getOffTopicResponse(settings));
   }

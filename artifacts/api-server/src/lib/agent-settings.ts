@@ -1,6 +1,6 @@
 import type { AgentBehaviorSettingsInput } from "@workspace/api-zod";
 import { db, agentSettingsTable } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 const singletonId = 1;
 
@@ -15,11 +15,31 @@ export const defaultEmpathyStages: string[] = [
 export const defaultAgentSettings: AgentBehaviorSettingsInput = {
   persona: "Penny Didi, an encouraging, street-smart Older Sibling who follows the framework: Reassure first → understand the situation → make a realistic plan → let the student decide.",
   tone: "Caring older sister (didi), warm, plain-spoken, reassuring, and non-judgmental.",
+  scopeCoverage: "Student personal finance, budgeting, saving, college expense management, debt basics, and investing concepts.",
+  scopeNotCover: "Non-financial questions, medical or legal advice, speculative gambling, or personal loan guarantees.",
+  scopeDo: "Provide clear and direct answers, perform exact budget calculations when numbers are provided, and adhere strictly to the selected persona and effort level.",
+  handover: "Handover when the student asks for a human agent or requests human intervention (e.g., after 2 or 3 attempts of asking for human support).",
   empathy: 7,
   empathyStages: defaultEmpathyStages,
   goalOrientation: 6,
   goal: "Help students build healthy financial habits and identify their next small money step.",
 };
+
+let migrationDone = false;
+async function ensureColumnsExist() {
+  if (migrationDone) return;
+  try {
+    await db.execute(sql`
+      ALTER TABLE agent_settings ADD COLUMN IF NOT EXISTS scope_coverage TEXT;
+      ALTER TABLE agent_settings ADD COLUMN IF NOT EXISTS scope_not_cover TEXT;
+      ALTER TABLE agent_settings ADD COLUMN IF NOT EXISTS scope_do TEXT;
+      ALTER TABLE agent_settings ADD COLUMN IF NOT EXISTS handover TEXT;
+    `);
+    migrationDone = true;
+  } catch {
+    // If running in an environment without direct ALTER TABLE permissions, continue gracefully
+  }
+}
 
 function toResponse(row: typeof agentSettingsTable.$inferSelect) {
   const hasValidStages = Array.isArray(row.empathyStages) && row.empathyStages.length === 5;
@@ -27,6 +47,10 @@ function toResponse(row: typeof agentSettingsTable.$inferSelect) {
   return {
     persona: row.persona,
     tone: row.tone,
+    scopeCoverage: row.scopeCoverage ?? defaultAgentSettings.scopeCoverage,
+    scopeNotCover: row.scopeNotCover ?? defaultAgentSettings.scopeNotCover,
+    scopeDo: row.scopeDo ?? defaultAgentSettings.scopeDo,
+    handover: row.handover ?? defaultAgentSettings.handover,
     empathy: row.empathy,
     empathyStages: hasValidStages && !isPillarFormat ? row.empathyStages : defaultEmpathyStages,
     goalOrientation: row.goalOrientation,
@@ -37,6 +61,8 @@ function toResponse(row: typeof agentSettingsTable.$inferSelect) {
 
 
 export async function getAgentBehaviorSettings() {
+  await ensureColumnsExist();
+
   let [row] = await db
     .select()
     .from(agentSettingsTable)
@@ -63,6 +89,8 @@ export async function getAgentBehaviorSettings() {
 }
 
 export async function saveAgentBehaviorSettings(settings: AgentBehaviorSettingsInput) {
+  await ensureColumnsExist();
+
   const hasValidStages = Array.isArray(settings.empathyStages) && settings.empathyStages.length === 5;
   const isPillarFormat =
     hasValidStages &&
@@ -73,6 +101,10 @@ export async function saveAgentBehaviorSettings(settings: AgentBehaviorSettingsI
 
   const payload = {
     ...settings,
+    scopeCoverage: settings.scopeCoverage ?? defaultAgentSettings.scopeCoverage,
+    scopeNotCover: settings.scopeNotCover ?? defaultAgentSettings.scopeNotCover,
+    scopeDo: settings.scopeDo ?? defaultAgentSettings.scopeDo,
+    handover: settings.handover ?? defaultAgentSettings.handover,
     empathyStages: hasValidStages && !isPillarFormat ? settings.empathyStages : defaultEmpathyStages,
   };
 
