@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo, type FormEvent, type ReactNode } from 'react';
+import { useState, useEffect, useRef, useMemo, Fragment, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -66,7 +66,7 @@ export function getPersonaProfile(persona?: string, tone?: string): PersonaProfi
       launcherText: 'Chat with Aunty',
       statusRole: 'Strict Aunty',
       welcomeTitle: 'Hanji? What nonsense did you spend money on now? 🤨',
-      welcomeSubtitle: 'Don’t sit there crying. Tell me how much you wasted, and let’s see if Sharma ji’s son could do any better.',
+      welcomeSubtitle: 'What type of conversation are you interested to have? Pick your level below—or tell me how much you wasted!',
     };
   }
   return {
@@ -76,7 +76,7 @@ export function getPersonaProfile(persona?: string, tone?: string): PersonaProfi
     launcherText: 'Ask Penny Didi',
     statusRole: 'Older Sister & Coach',
     welcomeTitle: 'Hey! I’m Penny Didi 👋',
-    welcomeSubtitle: 'Your street-smart older sister for all money questions. No stress, no panic, no judgment. What’s on your mind?',
+    welcomeSubtitle: 'Your street-smart older sister for all money questions. No stress, no panic, no judgment. What type of conversation are you interested to have today?',
   };
 }
 
@@ -84,12 +84,12 @@ export function getIntroMessageForProfile(profile: PersonaProfile): Message {
   if (profile.archetype === 'rude_aunty') {
     return {
       role: 'coach',
-      text: 'Hanji? I am your Desi Rude Aunty. What nonsense did you spend money on now? 🤨 Don’t sit there crying, tell me how much you wasted!',
+      text: 'Hanji? I am your Desi Rude Aunty. What nonsense did you spend money on now? 🤨 What type of conversation are you interested to have today? Pick your style below, then tell me how much you wasted!',
     };
   }
   return {
     role: 'coach',
-    text: "Hi, I'm Penny Didi! 👋 Your street-smart older sister for all money questions. No stress, no panic, no judgment. What’s on your mind today?",
+    text: "Hi, I'm Penny Didi! 👋 Your street-smart older sister for all money questions. No stress, no panic, no judgment. What type of conversation are you interested to have today?",
   };
 }
 
@@ -99,8 +99,6 @@ const prompts = ['How do I start a budget?', 'How much should I save?', 'I have 
 function Coach() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(() => {
-    const saved = getSavedActiveMessages();
-    if (saved && saved.length > 0) return saved;
     let initialPersona: string | undefined;
     let initialTone: string | undefined;
     try {
@@ -112,7 +110,22 @@ function Coach() {
       }
     } catch {}
     const profile = getPersonaProfile(initialPersona, initialTone);
-    return [getIntroMessageForProfile(profile)];
+    const introMsg = getIntroMessageForProfile(profile);
+
+    const saved = getSavedActiveMessages();
+    if (saved && saved.length > 0) {
+      // Upgrade any legacy intro message in storage to the new conversation-type greeting
+      if (
+        saved[0].role === 'coach' &&
+        (saved[0].text.includes("What's on your mind today?") ||
+          saved[0].text.includes("What’s on your mind today?") ||
+          saved[0].text.includes("Don’t sit there crying"))
+      ) {
+        return [{ ...saved[0], text: introMsg.text }, ...saved.slice(1)];
+      }
+      return saved;
+    }
+    return [introMsg];
   });
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
@@ -283,6 +296,13 @@ function Coach() {
         behavior,
         block: 'nearest',
       });
+    }
+  };
+
+  const scrollToEffortControl = () => {
+    const el = document.getElementById('penny-effort-card') || document.getElementById('penny-empathy-slider-card');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
@@ -479,9 +499,15 @@ function Coach() {
             </div>
             <div>
               <div className="penny-header-title">{personaProfile.name}</div>
-              <div className="penny-header-status">
-                {hasApiKey ? `✨ ${providerLabel} AI · Stage ${currentStage.stage}` : `${personaProfile.statusRole} · Stage ${currentStage.stage}: ${currentStage.title}`}
-              </div>
+              <button
+                type="button"
+                onClick={scrollToEffortControl}
+                className="penny-header-status-btn"
+                title="Click to view conversation style & effort controls"
+                aria-label={`Current effort: Effort ${currentStage.stage} ${currentStage.title}. Click to view or adjust.`}
+              >
+                {hasApiKey ? `✨ ${providerLabel} AI · Effort ${currentStage.stage}` : `${personaProfile.statusRole} · Effort ${currentStage.stage}: ${currentStage.title}`}
+              </button>
             </div>
           </div>
 
@@ -530,44 +556,6 @@ function Coach() {
           </div>
         </div>
 
-        {/* Interactive Empathy Stage Slider */}
-        <div className="penny-stage-slider-box" aria-label="Empathy Stage Control">
-          <div className="penny-stage-slider-header">
-            <div className="penny-stage-slider-title">
-              <span className="penny-stage-badge">STAGE {currentStage.stage}</span>
-              <strong className="penny-stage-name">{currentStage.title}</strong>
-            </div>
-            <span className="penny-stage-range">{currentStage.range}</span>
-          </div>
-          <p className="penny-stage-hint-text">{currentStage.hint}</p>
-          <div className="penny-stage-slider-row">
-            <input
-              type="range"
-              min={1}
-              max={5}
-              step={1}
-              value={currentStage.stage}
-              onChange={(e) => handleStageSelect(Number(e.target.value))}
-              className="penny-slider"
-              aria-label="Empathy Stage Slider"
-              title={`Empathy Stage ${currentStage.stage}: ${currentStage.title}`}
-            />
-            <div className="penny-slider-ticks">
-              {[1, 2, 3, 4, 5].map((stg) => (
-                <button
-                  key={stg}
-                  type="button"
-                  className={`penny-slider-tick-btn ${currentStage.stage === stg ? 'penny-slider-tick-active' : ''}`}
-                  onClick={() => handleStageSelect(stg)}
-                  title={empathyStageMeta[stg - 1].title}
-                >
-                  S{stg}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
         {/* Messages Body */}
         <div
           className="penny-chat-body"
@@ -576,18 +564,55 @@ function Coach() {
           data-testid="chat-transcript"
         >
           {messages.map((message, index) => (
-            <div
-              className={`penny-msg-row ${message.role === 'student' ? 'penny-msg-student' : 'penny-msg-coach'}`}
-              key={`${message.role}-${index}`}
-              data-testid={`chat-message-${index}`}
-            >
-              <div className="penny-msg-avatar">
-                {message.role === 'student' ? 'You' : personaProfile.avatarText}
+            <Fragment key={`${message.role}-${index}`}>
+              <div
+                className={`penny-msg-row ${message.role === 'student' ? 'penny-msg-student' : 'penny-msg-coach'}`}
+                data-testid={`chat-message-${index}`}
+              >
+                <div className="penny-msg-avatar">
+                  {message.role === 'student' ? 'You' : personaProfile.avatarText}
+                </div>
+                <div className="penny-msg-bubble">
+                  <p>{message.text}</p>
+                </div>
               </div>
-              <div className="penny-msg-bubble">
-                <p>{message.text}</p>
-              </div>
-            </div>
+
+              {/* Effort Control placed directly after greeting chat */}
+              {index === 0 && message.role === 'coach' && (
+                <div
+                  id="penny-effort-card"
+                  className="penny-stage-slider-box penny-stage-slider-inline"
+                  aria-label="Effort Control"
+                  data-testid="effort-control"
+                >
+                  <div className="penny-stage-slider-header">
+                    <div className="penny-stage-slider-title">
+                      <span className="penny-stage-badge">EFFORT {currentStage.stage}</span>
+                      <strong className="penny-stage-name">{currentStage.title}</strong>
+                    </div>
+                    <span className="penny-stage-range">{currentStage.range}</span>
+                  </div>
+                  <p className="penny-stage-hint-text">{currentStage.hint}</p>
+                  <div className="penny-effort-buttons-row" role="group" aria-label="Select effort level">
+                    {[1, 2, 3, 4, 5].map((lvl) => {
+                      const isActive = currentStage.stage === lvl;
+                      return (
+                        <button
+                          key={lvl}
+                          type="button"
+                          className={`penny-effort-btn ${isActive ? 'penny-effort-btn-active' : ''}`}
+                          onClick={() => handleStageSelect(lvl)}
+                          title={`Effort ${lvl}: ${empathyStageMeta[lvl - 1].title} (${empathyStageMeta[lvl - 1].range})`}
+                          aria-pressed={isActive}
+                        >
+                          {lvl}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </Fragment>
           ))}
 
           {/* Quick starter questions under the introductory message */}
