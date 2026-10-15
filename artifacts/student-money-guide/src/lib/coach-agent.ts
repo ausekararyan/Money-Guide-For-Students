@@ -280,11 +280,23 @@ ${scopeNotCover ? scopeNotCover : "Non-financial questions, medical or legal adv
 ${scopeDo ? scopeDo : "Provide clear and direct answers, perform exact budget calculations when numbers are provided, offer realistic next steps, and follow the selected persona and effort/empathy level."}
 
 # HANDOVER & HUMAN INTERVENTION PROTOCOL (CONFIGURED BY ADMIN):
-${handover ? `- ADMIN HANDOVER INSTRUCTION: "${handover}"` : `- ADMIN HANDOVER INSTRUCTION: Handover when the student asks for a human agent or requests human intervention (e.g., after 2 or 3 attempts of asking for human support).`}
-- CRITICAL HANDOVER BEHAVIOR:
-  * When the student asks for a human agent, real person, human support, customer service, or when the admin handover rule above is met:
-  * You MUST acknowledge and hand over by explicitly stating: "I'll handover" or "I'll connect you to our human agent" (e.g., "I understand. I'll connect you to our human agent right away to assist you directly.").
-  * Do NOT refuse, do NOT ignore the request, and do NOT loop into another question.
+>> MASTER ADMIN HANDOVER DIRECTIVE:
+"${handover ? handover : 'Handover when the student asks for a human agent or requests human intervention (e.g. after 2 attempts).'}"
+<<
+
+CRITICAL RULES FOR EXECUTING HANDOVER:
+1. The MASTER ADMIN HANDOVER DIRECTIVE above dictates EXACTLY when you are permitted to hand over to a human agent. You MUST strictly obey its conditions and required number of requests!
+2. COUNTING HUMAN REQUESTS IN CONVERSATION HISTORY:
+   - Carefully review all prior student turns in the conversation history.
+   - Count how many times the student has previously asked for a human, real person, human intervention, or support staff.
+   - Add 1 for the current request to get the total attempt count.
+3. CONDITIONAL RESPONSE LOGIC:
+   - If the Admin Handover Directive specifies a threshold (e.g., "after 2 attempts", "asks 2 times", "after 3 requests", etc.) and the student's request has NOT yet reached that threshold:
+     * YOU MUST NOT HAND OVER YET!
+     * Instead, in your persona's voice, politely acknowledge their request, explain that you are an AI money guide ready to help with their question right now, and state that if they ask again, you will gladly connect them to a human agent.
+   - ONLY when the student's request meets or exceeds the required condition/count in the Admin Handover Directive (or if the directive instructs to hand over immediately):
+     * YOU MUST EXECUTE THE HANDOVER NOW by explicitly stating: "I'll handover" or "I'll connect you to our human agent" (e.g., "I understand. As you've requested, I'll connect you to our human agent right away to assist you directly.").
+     * Do NOT refuse or ask further money questions once the handover condition is satisfied.
 
 # THE FIVE EMPATHY STAGES & ACTIVE BEHAVIORAL DIRECTIVE:
 1. Stage 1 — Objective Clarity (Levels 0–2): State facts directly and neutrally without emotional commentary.
@@ -447,6 +459,10 @@ export async function generateCoachResponseAsync(
   settings: AgentBehaviorSettings,
 ): Promise<string> {
   const apiKey = (settings.apiKey || "").trim();
+  // Ensure priorHistory excludes the current question to avoid duplicating the prompt
+  const priorHistory = (history.length > 0 && history[history.length - 1].content === question)
+    ? history.slice(0, -1)
+    : history;
 
   if (apiKey) {
     let provider = settings.apiProvider || "gemini";
@@ -466,7 +482,7 @@ export async function generateCoachResponseAsync(
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
           const contents = [
-            ...history.slice(-8).map((msg) => ({
+            ...priorHistory.slice(-8).map((msg) => ({
               role: msg.role === "assistant" ? "model" : "user",
               parts: [{ text: msg.content }],
             })),
@@ -533,7 +549,7 @@ export async function generateCoachResponseAsync(
         const url = "https://api.openai.com/v1/chat/completions";
         const messages = [
           { role: "system", content: systemPrompt },
-          ...history.slice(-8).map((msg) => ({
+          ...priorHistory.slice(-8).map((msg) => ({
             role: msg.role,
             content: msg.content,
           })),
@@ -585,7 +601,7 @@ export async function generateCoachResponseAsync(
   }
 
   // Use the advanced multi-stage built-in engine
-  return sanitizeCoachReply(generateCoachResponse(question, settings));
+  return sanitizeCoachReply(generateCoachResponse(question, settings, priorHistory));
 }
 
 // ============================================================================
@@ -1411,6 +1427,43 @@ export function isHandoverRequest(query: string): boolean {
   );
 }
 
+export function parseHandoverThreshold(handoverRule?: string): number {
+  if (!handoverRule) return 1;
+  const rule = handoverRule.toLowerCase();
+  if (rule.includes('twice') || rule.includes('2 times') || rule.includes('2 attempts') || rule.includes('2nd time') || rule.includes('two times') || rule.includes('two attempts')) {
+    return 2;
+  }
+  if (rule.includes('thrice') || rule.includes('3 times') || rule.includes('3 attempts') || rule.includes('3rd time') || rule.includes('three times') || rule.includes('three attempts')) {
+    return 3;
+  }
+  const match = rule.match(/\b(\d+)\s*(?:times?|attempts?|requests?)\b/i);
+  if (match) {
+    const parsed = parseInt(match[1], 10);
+    if (!isNaN(parsed) && parsed > 0) return parsed;
+  }
+  return 1;
+}
+
+export function countPriorHandoverRequests(
+  history?: Array<{ role?: string; content?: string; text?: string }>,
+  currentQuestion?: string,
+): number {
+  if (!Array.isArray(history) || history.length === 0) return 0;
+  const list = (currentQuestion && history.length > 0 && (history[history.length - 1].content === currentQuestion || history[history.length - 1].text === currentQuestion))
+    ? history.slice(0, -1)
+    : history;
+  let count = 0;
+  for (const turn of list) {
+    if (turn.role === 'user' || turn.role === 'student') {
+      const text = turn.content || turn.text || '';
+      if (isHandoverRequest(text)) {
+        count++;
+      }
+    }
+  }
+  return count;
+}
+
 export function getHandoverResponse(settings: AgentBehaviorSettings): string {
   const archetype = detectPersonaArchetype(settings.persona, settings.tone);
   switch (archetype) {
@@ -1425,9 +1478,24 @@ export function getHandoverResponse(settings: AgentBehaviorSettings): string {
 export function generateCoachResponse(
   question: string,
   settings: AgentBehaviorSettings,
+  history?: Array<{ role?: string; content?: string; text?: string }>,
 ): string {
   // 1. Check for handover request
   if (isHandoverRequest(question)) {
+    const threshold = parseHandoverThreshold(settings.handover);
+    const priorAttempts = countPriorHandoverRequests(history, question);
+    const totalAttempts = priorAttempts + 1;
+
+    if (totalAttempts < threshold) {
+      const archetype = detectPersonaArchetype(settings.persona, settings.tone);
+      const remainingAttempts = threshold - totalAttempts;
+      const attemptNote = remainingAttempts === 1 ? 'one more time' : `${remainingAttempts} more times`;
+      if (archetype === 'rude_aunty') {
+        return sanitizeCoachReply(`Hai Ram! Why are you asking for a human agent when Aunty is right here to set your finances straight?! Ask your money question first! If you ask ${attemptNote}, I'll handover and connect you to our human agent!`);
+      }
+      return sanitizeCoachReply(`I understand you'd like to speak with a human! As your AI money coach, I'm right here to help you navigate your questions about budgeting, saving, or student debt. If you still need a human, please ask ${attemptNote} and I'll connect you to our human agent right away.`);
+    }
+
     return sanitizeCoachReply(getHandoverResponse(settings));
   }
 

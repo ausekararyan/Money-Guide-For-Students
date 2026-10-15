@@ -368,6 +368,7 @@ export default function AdminPage() {
         goal: settings.goal ?? defaultSettings.goal,
       };
 
+      let activeSettings = null;
       try {
         const saved = await updateAgentBehaviorSettings(payload);
         const fullSaved = {
@@ -379,6 +380,7 @@ export default function AdminPage() {
         };
         setSettings(fullSaved);
         localStorage.setItem("pennywise_agent_settings", JSON.stringify(fullSaved));
+        activeSettings = fullSaved;
       } catch {
         // Fall back to local persistence
         const localSaved = {
@@ -389,6 +391,11 @@ export default function AdminPage() {
         };
         setSettings(localSaved);
         localStorage.setItem("pennywise_agent_settings", JSON.stringify(localSaved));
+        activeSettings = localSaved;
+      }
+
+      if (activeSettings) {
+        window.dispatchEvent(new CustomEvent('pennywise:settings-updated', { detail: activeSettings }));
       }
 
       setNotice("Saved. Penny will use these settings in the next reply.");

@@ -189,8 +189,24 @@ function Coach() {
     saveActiveMessages(messages);
   }, [messages]);
 
-  // Sync settings when storage updates or window regains focus
+  // Sync settings when storage updates, window regains focus, or admin updates settings
   useEffect(() => {
+    let active = true;
+
+    fetch('/api/coach/settings')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((serverSettings) => {
+        if (!active || !serverSettings || typeof serverSettings !== 'object') return;
+        setCoachSettings((prev) => {
+          const merged = { ...prev, ...serverSettings };
+          try {
+            localStorage.setItem('pennywise_agent_settings', JSON.stringify(merged));
+          } catch {}
+          return merged;
+        });
+      })
+      .catch(() => {});
+
     const syncSettings = () => {
       try {
         const stored = localStorage.getItem('pennywise_agent_settings');
@@ -203,11 +219,27 @@ function Coach() {
         }
       } catch {}
     };
+
+    const handleCustomUpdate = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      if (customEvent.detail && typeof customEvent.detail === 'object') {
+        setCoachSettings((prev) => ({
+          ...prev,
+          ...customEvent.detail,
+        }));
+      } else {
+        syncSettings();
+      }
+    };
+
     window.addEventListener('storage', syncSettings);
     window.addEventListener('focus', syncSettings);
+    window.addEventListener('pennywise:settings-updated', handleCustomUpdate);
     return () => {
+      active = false;
       window.removeEventListener('storage', syncSettings);
       window.removeEventListener('focus', syncSettings);
+      window.removeEventListener('pennywise:settings-updated', handleCustomUpdate);
     };
   }, []);
 

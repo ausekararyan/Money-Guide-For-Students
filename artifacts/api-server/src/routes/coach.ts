@@ -89,11 +89,12 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
   }
 
   const userQuestion = parsed.data.messages.at(-1)?.content ?? "";
+  const priorHistory = parsed.data.messages.slice(0, -1);
   const apiKey = (clientSettings?.apiKey || process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY)?.trim();
   const isGemini = apiKey?.startsWith('AIza') || clientSettings?.apiProvider === 'gemini';
 
   if (!apiKey) {
-    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings));
+    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings, priorHistory));
     res.json(AskMoneyCoachResponse.parse({ reply }));
     return;
   }
@@ -154,14 +155,23 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
       }
     }
 
-    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings));
+    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings, priorHistory));
     res.json(AskMoneyCoachResponse.parse({ reply }));
   } catch (error) {
     req.log.warn({ err: error }, "LLM request errored, using coach engine");
-    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings));
+    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings, priorHistory));
     res.json(AskMoneyCoachResponse.parse({ reply }));
   } finally {
     clearTimeout(timeout);
+  }
+});
+
+router.get("/coach/settings", async (_req, res): Promise<void> => {
+  try {
+    const settings = await getAgentBehaviorSettings();
+    res.json(settings);
+  } catch (error) {
+    res.status(500).json({ error: "Penny’s settings are temporarily unavailable." });
   }
 });
 
