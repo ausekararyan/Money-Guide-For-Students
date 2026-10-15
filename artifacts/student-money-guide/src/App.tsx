@@ -84,13 +84,70 @@ export function getIntroMessageForProfile(profile: PersonaProfile): Message {
   if (profile.archetype === 'rude_aunty') {
     return {
       role: 'coach',
-      text: 'Hanji? I am your Desi Rude Aunty. What nonsense did you spend money on now? 🤨 What type of conversation are you interested to have today? Pick your style below, then tell me how much you wasted!',
+      text: 'Hanji? I am your Desi Rude Aunty. What nonsense did you spend money on now? 🤨 Tell me how much you wasted!',
     };
   }
   return {
     role: 'coach',
-    text: "Hi, I'm Penny Didi! 👋 Your street-smart older sister for all money questions. No stress, no panic, no judgment. What type of conversation are you interested to have today?",
+    text: "Hi, I'm Penny Didi! 👋 Your street-smart older sister for all money questions. No stress, no panic, no judgment. What money question can I help you with today?",
   };
+}
+
+function renderMessageBlocks(text: string) {
+  if (!text) return null;
+
+  // Split by double line breaks into paragraphs / sections
+  const sections = text.split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
+
+  if (sections.length === 0) {
+    return <p className="penny-msg-para">{text}</p>;
+  }
+
+  return (
+    <div className="penny-msg-blocks">
+      {sections.map((section, sIdx) => {
+        // Check if section contains list/bullet items (e.g. lines starting with 1., 2., •, -, *, +)
+        const lines = section.split('\n').map((l) => l.trim()).filter(Boolean);
+        const isList = lines.length > 1 && lines.every((l) => /^(\d+[\.\)]|[-•*+]|[A-Za-z]\))\s+/.test(l));
+
+        if (isList) {
+          return (
+            <div key={sIdx} className="penny-block-list">
+              {lines.map((line, lIdx) => {
+                const cleanLine = line.replace(/^(\d+[\.\)]|[-•*+]|[A-Za-z]\))\s+/, '');
+                const bulletMatch = line.match(/^(\d+[\.\)]|[-•*+]|[A-Za-z]\))/);
+                const bullet = bulletMatch ? bulletMatch[0] : '•';
+                return (
+                  <div key={lIdx} className="penny-block-item">
+                    <span className="penny-block-bullet">{bullet}</span>
+                    <span className="penny-block-text">{cleanLine}</span>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        }
+
+        // Check if section is a single step/card block (e.g. "Step 1: ...", "Rule: ...")
+        const stepMatch = section.match(/^(Step\s+\d+:?|\d+[\.\)]\s+[A-Za-z\s]+:|[A-Z\s]{3,}:)\s*(.*)/i);
+        if (stepMatch && !section.includes('\n')) {
+          return (
+            <div key={sIdx} className="penny-block-card">
+              <span className="penny-block-tag">{stepMatch[1]}</span>
+              <span className="penny-block-text">{stepMatch[2]}</span>
+            </div>
+          );
+        }
+
+        // Regular structured paragraph block
+        return (
+          <p key={sIdx} className="penny-msg-para">
+            {section}
+          </p>
+        );
+      })}
+    </div>
+  );
 }
 
 type Message = { role: 'student' | 'coach'; text: string };
@@ -541,7 +598,7 @@ function Coach() {
               <div
                 className="penny-length-glider"
                 style={{
-                  left: responseLength === 'short' ? '2.5px' : responseLength === 'medium' ? 'calc(33.333% + 1px)' : 'calc(66.666% - 1px)',
+                  transform: `translateX(${responseLength === 'short' ? 0 : responseLength === 'medium' ? 100 : 200}%)`,
                 }}
               />
               <button
@@ -550,7 +607,7 @@ function Coach() {
                 aria-checked={responseLength === 'short'}
                 className={`penny-length-tab ${responseLength === 'short' ? 'penny-length-tab-active' : ''}`}
                 onClick={() => handleSelectLength('short')}
-                title="Short version: concise and direct answer (~1 short paragraph)"
+                title="Short version: punchy takeaway (~25-35 words)"
               >
                 Short
               </button>
@@ -560,7 +617,7 @@ function Coach() {
                 aria-checked={responseLength === 'medium'}
                 className={`penny-length-tab ${responseLength === 'medium' ? 'penny-length-tab-active' : ''}`}
                 onClick={() => handleSelectLength('medium')}
-                title="Medium version: balanced explanation with context (~1-2 paragraphs)"
+                title="Medium version: balanced explanation in blocks (~45-65 words)"
               >
                 Medium
               </button>
@@ -570,7 +627,7 @@ function Coach() {
                 aria-checked={responseLength === 'detailed'}
                 className={`penny-length-tab ${responseLength === 'detailed' ? 'penny-length-tab-active' : ''}`}
                 onClick={() => handleSelectLength('detailed')}
-                title="Detailed version: comprehensive breakdown with steps & calculations"
+                title="Detailed version: structured step-by-step breakdown (~90-130 words)"
               >
                 Detailed
               </button>
@@ -639,7 +696,7 @@ function Coach() {
                   {message.role === 'student' ? 'You' : personaProfile.avatarText}
                 </div>
                 <div className="penny-msg-bubble">
-                  <p>{message.text}</p>
+                  {renderMessageBlocks(message.text)}
                 </div>
               </div>
             </Fragment>

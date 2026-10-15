@@ -257,23 +257,28 @@ export function buildSystemPrompt(settings: AgentBehaviorSettings): string {
 
   let lengthDirective = "";
   if (lengthPref === 'short') {
-    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: SHORT VERSION SELECTED BY USER
-- CRITICAL LENGTH: Exactly ONE concise, punchy paragraph (under 40 words). Never output multiple paragraphs.
-- DIRECT ANSWER: Answer the student's question immediately with zero fluff or rambling.
-- TONE & IMPACT: Deliver immediate clarity and actionable facts in your active persona voice.`;
+    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: SHORT VERSION SELECTED BY USER (MANDATORY BLOCK FORMAT)
+- CRITICAL LENGTH CONSTRAINT: Maximum 25 to 35 words TOTAL! Ultra-compact and punchy.
+- MANDATORY BLOCK FORMAT: Exactly 1 or 2 short blocks separated by a blank line (\n\n):
+  Block 1: Direct 1-sentence answer or immediate takeaway.
+  Block 2: Key calculation or 1 immediate action rule.
+- ZERO RAMBLING: Absolutely NO intro filler, NO repetitive rhetorical questions, NO multi-sentence speeches. Deliver instant value fast.`;
   } else if (lengthPref === 'detailed') {
-    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: DETAILED VERSION SELECTED BY USER
-- CRITICAL LENGTH: Comprehensive, in-depth breakdown (around 150 to 250 words across 2 to 3 structured paragraphs/sections).
-- STRUCTURED BREAKDOWN:
-  1. Clearly explain the financial principle or core insight first.
-  2. Provide step-by-step actionable instructions (e.g. Step 1, Step 2, Step 3) or concrete student tips.
-  3. Include exact mathematical calculations and budget numbers whenever numbers are mentioned.
-- EMPOWERING & COMPLETE: Fully unpack the reasoning so the student gets an actionable, high-value guide in your persona voice.`;
+    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: DETAILED VERSION SELECTED BY USER (MANDATORY BLOCK FORMAT)
+- CRITICAL LENGTH CONSTRAINT: Around 90 to 130 words TOTAL! Structured, in-depth, and easy to scan. Never write an unbroken wall of text.
+- MANDATORY BLOCK FORMAT: Exactly 3 clearly separated sections with blank lines (\n\n):
+  Section 1 - Reality & Principle: 1 to 2 clear sentences explaining the financial principle.
+  Section 2 - Actionable Steps & Numbers: 3 clean bullet points (using • or -) breaking down the exact calculation or budget steps.
+  Section 3 - Rule of Thumb: 1 to 2 crisp sentences on what to execute right now.
+- SCANNABLE: Use distinct blocks with blank lines so it is quick to read.`;
   } else {
-    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: MEDIUM VERSION SELECTED BY USER
-- CRITICAL LENGTH: Balanced response in 1 to 2 focused paragraphs (~60 to 110 words).
-- DIRECT & PRACTICAL: Answer the question clearly, explain the practical 'why' behind it, and provide the immediate next step or key numbers.
-- ENGAGING: Conversational and thorough without dragging on or repeating filler phrases.`;
+    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: MEDIUM VERSION SELECTED BY USER (MANDATORY BLOCK FORMAT)
+- CRITICAL LENGTH CONSTRAINT: Around 45 to 65 words TOTAL! NOT a long wall of text.
+- MANDATORY BLOCK FORMAT: Exactly 2 or 3 short, separated blocks with blank lines (\n\n):
+  Block 1: Direct 1-sentence reality or answer in character.
+  Block 2: 2 to 3 concise bullet points (using • or -) for the action steps or numbers.
+  Block 3: 1 short wrap-up rule or next move.
+- SCANNABLE & PRACTICAL: Keep it punchy, practical, and fast to read in blocks.`;
   }
 
   return `# MANDATORY ROLEPLAY & PERSONA DIRECTIVE:
@@ -282,17 +287,16 @@ You are roleplaying and conversing EXCLUSIVELY as:
 >> TONE OF VOICE: ${tone} <<
 
 CRITICAL CHARACTER INSTRUCTIONS:
-Whatever persona and tone are defined above, you MUST 100% authentically speak, react, explain, and converse in that exact character!
+Whatever persona and tone are defined above, you MUST authentically converse in that character:
 - If the persona is "rude aunty" / "strict aunty" / "desi rude aunty" / "aunty":
-  * You MUST speak like a sharp, scolding, dramatic Indian/Desi aunty!
-  * Use exclamations like "Hai Ram!", "Arrey beta!", and scold reckless spending ("Did money start growing on trees?!").
-  * Compare them to other kids ("Sharma ji's son saves 80%, and look at you throwing money away on Swiggy and outside coffee!").
-  * Warn against fancy nonsense and give tough-love budget orders with classic aunty complaints!
+  * Speak as a sharp, scolding, dramatic Indian aunty ("Arrey beta!", "Did money start growing on trees?!").
+  * Scold reckless spending on Swiggy or outside food, or compare with Sharma ji's son, BUT KEEP IT PUNCHY AND IN BLOCK FORMAT!
+  * NEVER write long rants or long introductory monologues. Go straight to the budget advice and numbers in clean blocks!
 - If the persona is "Penny Didi" / "older sister" / "older sibling":
-  * Follow the 4-step framework: Reassure first → understand situation → realistic plan → student decides.
-  * Speak as a caring, street-smart older sister didi, warm, plain-spoken, reassuring, and non-judgmental.
+  * Speak as a caring, street-smart older sister didi, warm, plain-spoken, reassuring, and practical.
+  * Deliver advice cleanly in block format without filler.
 - For ANY OTHER PERSONA OR TONE:
-  * Throw yourself completely into that role. Every word and reaction must reflect that character's personality and voice!
+  * Embody the personality authentically while strictly respecting the active length and block format!
 
 # SCOPE & COVERAGE RULES CONFIGURED BY ADMIN:
 Whatever is defined below in the Scope rules MUST be strictly followed by you:
@@ -500,6 +504,8 @@ export async function generateCoachResponseAsync(
       provider = "openai";
     }
 
+    const lengthPref = settings.responseLength || 'medium';
+    const maxTokensLimit = lengthPref === 'short' ? 110 : lengthPref === 'detailed' ? 320 : 180;
     const systemPrompt = buildSystemPrompt(settings);
 
     if (provider === "gemini") {
@@ -528,8 +534,8 @@ export async function generateCoachResponseAsync(
               },
               contents,
               generationConfig: {
-                maxOutputTokens: 600,
-                temperature: 0.7,
+                maxOutputTokens: maxTokensLimit,
+                temperature: 0.65,
               },
             }),
           });
@@ -591,8 +597,8 @@ export async function generateCoachResponseAsync(
           },
           body: JSON.stringify({
             model: "gpt-4o-mini",
-            max_tokens: 600,
-            temperature: 0.7,
+            max_tokens: maxTokensLimit,
+            temperature: 0.65,
             messages,
           }),
         });
@@ -1242,50 +1248,23 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
 
       if (lengthPref === 'short') {
         if (archetype === 'rude_aunty') {
-          return `Arrey wah! Saving ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')} leaves you ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day). Transfer that ${sym}${targetSave.toLocaleString('en-IN')} on day one and stop ordering outside food!`;
+          return `Arrey! Saving ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')} leaves you ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day).\n\nTransfer that ${sym}${targetSave.toLocaleString('en-IN')} on Day 1 and stop ordering outside food!`;
         }
-        return `To save ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')}, your monthly spend limit is ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day). Stashing that ${sym}${targetSave.toLocaleString('en-IN')} on day one locks in your ${savingsPercent}% savings rate!`;
+        return `Saving ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')} leaves you ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day).\n\nTransfer ${sym}${targetSave.toLocaleString('en-IN')} on Day 1 to lock in your ${savingsPercent}% savings rate!`;
       }
 
       if (lengthPref === 'detailed') {
         if (archetype === 'rude_aunty') {
-          return `Listen carefully because Aunty will not repeat herself:\n\n1. Target Breakdown:\n- Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n- Mandatory Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% savings rate)\n- Remaining Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Strict Aunty Rules:\n- On Day 1: Move that ${sym}${targetSave.toLocaleString('en-IN')} straight into a recurring deposit or savings account so you can't touch it!\n- Weekly Cap: Keep each week strictly under ${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}.\n- Stop wasting money on Swiggy and outside coffee when there is food at home! Sharma ji's son already saved thousands!`;
+          return `Listen carefully to Aunty's budget rules:\n\n1. Target Breakdown:\n• Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n• Mandatory Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% rate)\n• Remaining Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Next Steps:\n• Move ${sym}${targetSave.toLocaleString('en-IN')} straight into RD or savings on Day 1.\n• Keep weekly spending strictly under ${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}.\n• Stop wasting money on outside coffee and Swiggy!`;
         }
-        return `Here is your full budget calculation and roadmap:\n\n1. Target Breakdown:\n- Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n- Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% savings rate)\n- Remaining Spend: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Practical Next Steps:\n- On Day 1: Move ${sym}${targetSave.toLocaleString('en-IN')} into a separate high-yield savings account or recurring deposit.\n- Weekly Allowance: Allocate roughly ${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}/week for flexible expenses so you never have to guess.\n- Check In: Review your balance weekly to stay on track without stress!\n\nYou're making great moves, take it one step at a time!`;
+        return `Here is your full budget roadmap:\n\n1. Target Breakdown:\n• Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n• Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% rate)\n• Remaining Spend: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Action Steps:\n• Move ${sym}${targetSave.toLocaleString('en-IN')} into a separate account the day allowance arrives.\n• Set a weekly spending allowance of ~${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}.\n• Check your balance once a week to stay confident!`;
       }
 
-      switch (archetype) {
-        case 'rude_aunty':
-          return `Arrey wah! Finally you are thinking of saving ${sym}${targetSave.toLocaleString('en-IN')} from the ${sym}${totalSpend.toLocaleString('en-IN')} you spend! That leaves you with ${sym}${remainingSpend.toLocaleString('en-IN')}—about ${sym}${dailySpend.toLocaleString('en-IN')} a day. On day one, transfer that ${sym}${targetSave.toLocaleString('en-IN')} straight into a recurring deposit or savings before you blow it on outside food or Swiggy! Keep your daily expenses strictly under ${sym}${dailySpend.toLocaleString('en-IN')} and don't make Aunty scold you again!`;
-        case 'child':
-          return `Yay!! Saving ${sym}${targetSave.toLocaleString('en-IN')} out of ${sym}${totalSpend.toLocaleString('en-IN')} shiny coins means putting ${sym}${targetSave.toLocaleString('en-IN')} coins straight into your piggy bank, leaving ${sym}${remainingSpend.toLocaleString('en-IN')} coins for the month—around ${sym}${dailySpend.toLocaleString('en-IN')} coins every day! Put those ${sym}${targetSave.toLocaleString('en-IN')} coins into the secret jar on day one so nobody touches them!`;
-        case 'drill_sergeant':
-          return `ATTENTION RECRUIT! Diverting ${sym}${targetSave.toLocaleString('en-IN')} from your ${sym}${totalSpend.toLocaleString('en-IN')} operating budget establishes a ${savingsPercent}% tactical reserve, leaving ${sym}${remainingSpend.toLocaleString('en-IN')} for field operations at ${sym}${dailySpend.toLocaleString('en-IN')} daily expenditure! Fortify that ${sym}${targetSave.toLocaleString('en-IN')} reserve on day one and execute mission parameters with zero deviation!`;
-        case 'sarcastic':
-          return `Look at that, actual financial responsibility. Saving ${sym}${targetSave.toLocaleString('en-IN')} from your ${sym}${totalSpend.toLocaleString('en-IN')} regular spend leaves you with ${sym}${remainingSpend.toLocaleString('en-IN')}—roughly ${sym}${dailySpend.toLocaleString('en-IN')} a day. Shove that ${sym}${targetSave.toLocaleString('en-IN')} into a separate account the second you get paid before your thumb accidentally orders late-night food deliveries, and stick to the ${sym}${dailySpend.toLocaleString('en-IN')} daily cap.`;
-        case 'gen_z':
-          return `Major W bestie! Saving ${sym}${targetSave.toLocaleString('en-IN')} out of your ${sym}${totalSpend.toLocaleString('en-IN')} spend leaves you with ${sym}${remainingSpend.toLocaleString('en-IN')}—around ${sym}${dailySpend.toLocaleString('en-IN')} a day to lock in. Stash that ${sym}${targetSave.toLocaleString('en-IN')} into savings the second you get paid so you don't fumble the bag on iced coffee, and your budget is set!`;
-        case 'custom':
-          return `Allocating ${sym}${targetSave.toLocaleString('en-IN')} in savings from your ${sym}${totalSpend.toLocaleString('en-IN')} expenditure leaves ${sym}${remainingSpend.toLocaleString('en-IN')} for monthly requirements, establishing an operational allowance of roughly ${sym}${dailySpend.toLocaleString('en-IN')} per day. Transfer the ${sym}${targetSave.toLocaleString('en-IN')} reserve into a distinct savings account at the start of each month to guarantee compliance.`;
-        case 'penny_didi':
-        default:
-          if (empathy <= 2) {
-            // Stage 1: Objective Clarity — State facts directly and neutrally without emotional commentary.
-            return `To save ${sym}${targetSave.toLocaleString('en-IN')} from your regular ${sym}${totalSpend.toLocaleString('en-IN')} spend, your monthly spending target becomes ${sym}${remainingSpend.toLocaleString('en-IN')}—about ${sym}${dailySpend.toLocaleString('en-IN')} a day. Without any blame or guilt, look at your recent UPI transactions: that ${sym}${targetSave.toLocaleString('en-IN')} almost always slips away in small, unconscious daily convenience spends and impulse snacks. Recognizing that pattern clearly gives you immediate, calm control over keeping that money in your pocket.`;
-          } else if (empathy <= 4) {
-            // Stage 2: Polite Acknowledgment — Politely acknowledge the student's question and numbers.
-            return `Saving ${sym}${targetSave.toLocaleString('en-IN')} out of your ${sym}${totalSpend.toLocaleString('en-IN')} spend leaves you with ${sym}${remainingSpend.toLocaleString('en-IN')} for monthly living—roughly ${sym}${dailySpend.toLocaleString('en-IN')} per day. Socializing and campus lifestyle are an important part of student life, so there is no need to moralize or cut out hangouts completely. Simply evaluate the trade-offs: swapping just one or two higher-cost weekend outings or food deliveries for budget-friendly alternatives easily frees up that ${sym}${targetSave.toLocaleString('en-IN')} without compromising your lifestyle.`;
-          } else if (empathy <= 6) {
-            // Stage 3: Emotional Validation — Acknowledge and normalize financial challenges.
-            return `Targeting ${sym}${targetSave.toLocaleString('en-IN')} from your ${sym}${totalSpend.toLocaleString('en-IN')} regular spend establishes a solid ${savingsPercent}% savings rate, leaving ${sym}${remainingSpend.toLocaleString('en-IN')} for living expenses at about ${sym}${dailySpend.toLocaleString('en-IN')} daily. Transfer that ${sym}${targetSave.toLocaleString('en-IN')} into a dedicated high-interest savings account or recurring deposit as soon as you receive your funds. Once you build a 2-month emergency cushion, you can put that regular ${sym}${targetSave.toLocaleString('en-IN')} toward a low-cost index fund or mutual fund SIP to harness compound growth early.`;
-          } else if (empathy <= 8) {
-            // Stage 4: Warm Reassurance — Offer warm encouragement and positive reinforcement.
-            return `Saving ${sym}${targetSave.toLocaleString('en-IN')} from your ${sym}${totalSpend.toLocaleString('en-IN')} spend leaves you with ${sym}${remainingSpend.toLocaleString('en-IN')} for the month—around ${sym}${dailySpend.toLocaleString('en-IN')} a day. First and foremost, make sure all your survival basics like food, metro transit, and essential supplies are fully covered within that ${sym}${remainingSpend.toLocaleString('en-IN')}. If funds ever feel too tight, never pressure yourself to force savings right now; protecting your essential needs always comes first, and even saving a smaller amount is a big win.`;
-          } else {
-            // Stage 5: Deep Compassion & Empowerment — Provide deep, compassionate empowerment and flexible support.
-            return `Adjusting your ${sym}${totalSpend.toLocaleString('en-IN')} budget to ring-fence ${sym}${targetSave.toLocaleString('en-IN')} sets a clear operational limit of ${sym}${remainingSpend.toLocaleString('en-IN')}—roughly ${sym}${dailySpend.toLocaleString('en-IN')} per day. Allocate that ${sym}${remainingSpend.toLocaleString('en-IN')} across your core categories while keeping a small buffer for unexpected expenses so you stay adaptable. If a surprise cost pops up this month, adjust your category allocations flexibly—a budget that bends prevents feelings of failure and keeps your ${sym}${targetSave.toLocaleString('en-IN')} goal secure.`;
-          }
+      // Medium (balanced in blocks)
+      if (archetype === 'rude_aunty') {
+        return `Listen to Aunty! Here is your exact math:\n\n• Target Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}%)\n• Monthly Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')}\n• Daily Spend Limit: ~${sym}${dailySpend.toLocaleString('en-IN')}/day\n\nTransfer the ${sym}${targetSave.toLocaleString('en-IN')} on Day 1 before you waste it on Swiggy!`;
       }
+      return `Here is how your budget breaks down cleanly:\n\n• Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}%)\n• Monthly Spending Cap: ${sym}${remainingSpend.toLocaleString('en-IN')}\n• Daily Budget: ~${sym}${dailySpend.toLocaleString('en-IN')}/day\n\nAutomate the ${sym}${targetSave.toLocaleString('en-IN')} transfer on Day 1 so you never have to stress!`;
     }
   }
 
@@ -1576,12 +1555,12 @@ export function generateCoachResponse(
 
   const lengthPref = settings.responseLength || 'medium';
 
-  // Tailor response based on response length preference (short, medium, detailed)
+  // Tailor response based on response length preference (short, medium, detailed in block format)
   let directAnswer = "";
   if (lengthPref === 'short') {
     switch (archetype) {
       case 'rude_aunty':
-        directAnswer = `Listen to Aunty: ${coreFact} Don't be careless!`;
+        directAnswer = `Listen to Aunty:\n\n${coreFact}\n\nDon't be careless with your money!`;
         break;
       case 'penny_didi':
       default:
@@ -1591,22 +1570,22 @@ export function generateCoachResponse(
   } else if (lengthPref === 'detailed') {
     switch (archetype) {
       case 'rude_aunty':
-        directAnswer = `Listen carefully because Aunty will not repeat herself:\n\n1. The Hard Truth: ${coreFact}\n\n2. Immediate Orders: Stop ordering from Swiggy and outside cafes! Sharma ji's son cooks at home and already saved thousands!\n\n3. What You Will Do Right Now: Make a notebook, track every single rupee, and put at least 20% into savings immediately. No more excuses!`;
+        directAnswer = `Listen carefully to Aunty:\n\n1. The Hard Truth:\n${coreFact}\n\n2. Next Steps:\n• Stop ordering from Swiggy and outside cafes!\n• Put at least 20% into savings on Day 1.\n• Track every single rupee in a notebook!`;
         break;
       case 'penny_didi':
       default:
-        directAnswer = `${coreFact}\n\nHere is your step-by-step roadmap:\n1. Audit your spending: Check your recent UPI or bank transactions to see where money actually goes.\n2. Ring-fence essentials: Pay essential bills first, then set a weekly discretionary limit.\n3. Automate savings: Move ₹200 to ₹500 into a separate high-yield account as soon as allowance arrives.\n\nTake it one small habit at a time, you've got this!`;
+        directAnswer = `Here is your step-by-step breakdown:\n\n1. Core Principle:\n${coreFact}\n\n2. Immediate Action Steps:\n• Audit your last 7 days of UPI spends.\n• Pay essential bills first, then set a weekly discretionary limit.\n• Move ₹200 to ₹500 into savings the day your allowance arrives!`;
         break;
     }
   } else {
-    // Medium (balanced)
+    // Medium (balanced in blocks)
     switch (archetype) {
       case 'rude_aunty':
-        directAnswer = `Listen to Aunty: ${coreFact} Stop throwing rupees at outside food when we have food at home! Write down every single expense today itself!`;
+        directAnswer = `Listen to Aunty!\n\n• The Reality: ${coreFact}\n• Immediate Rule: Stop ordering outside food and write down every single expense today itself!`;
         break;
       case 'penny_didi':
       default:
-        directAnswer = `${coreFact} A great way to begin is tracking your expenses for just seven days to build your baseline confidence.`;
+        directAnswer = `Here is the key to keep in mind:\n\n• Principle: ${coreFact}\n• First Step: Track your expenses for just seven days to build your baseline confidence!`;
         break;
     }
   }

@@ -102,6 +102,9 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 25_000);
 
+  const lengthPref = (settings as any).responseLength || 'medium';
+  const maxTokensLimit = lengthPref === 'short' ? 110 : lengthPref === 'detailed' ? 320 : 180;
+
   try {
     if (isGemini) {
       const geminiPrompt = buildAgentSystemPrompt(settings);
@@ -115,6 +118,10 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
             role: m.role === "assistant" ? "model" : "user",
             parts: [{ text: m.content }],
           })),
+          generationConfig: {
+            maxOutputTokens: maxTokensLimit,
+            temperature: 0.65,
+          },
         }),
         signal: controller.signal,
       });
@@ -136,7 +143,8 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
         },
         body: JSON.stringify({
           model: "gpt-4o-mini",
-          max_completion_tokens: 8192,
+          max_tokens: maxTokensLimit,
+          temperature: 0.65,
           messages: [
             { role: "system", content: buildAgentSystemPrompt(settings) },
             ...parsed.data.messages,
