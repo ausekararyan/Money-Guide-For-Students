@@ -807,21 +807,21 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
 
       if (lengthPref === 'short') {
         if (archetype === 'rude_aunty') {
-          return `Arrey! Saving ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')} leaves you ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day).\n\nTransfer that ${sym}${targetSave.toLocaleString('en-IN')} on Day 1 and stop ordering outside food!`;
+          return `Arrey! Saving ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')} leaves you ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day).\n\nLearn from Sharma ji ka beta who saves first, instead of Gupta ji ka beta who wastes everything on outside food!`;
         }
         return `Saving ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')} leaves you ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day).\n\nTransfer ${sym}${targetSave.toLocaleString('en-IN')} on Day 1 to lock in your ${savingsPercent}% savings rate!`;
       }
 
       if (lengthPref === 'detailed') {
         if (archetype === 'rude_aunty') {
-          return `Listen carefully to Aunty's budget rules:\n\n1. Target Breakdown:\n• Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n• Mandatory Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% rate)\n• Remaining Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Next Steps:\n• Move ${sym}${targetSave.toLocaleString('en-IN')} straight into RD or savings on Day 1.\n• Keep weekly spending strictly under ${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}.\n• Stop wasting money on outside coffee and Swiggy!`;
+          return `Listen carefully to Aunty's budget rules:\n\n1. Target Breakdown:\n• Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n• Mandatory Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% rate)\n• Remaining Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Next Steps:\n• Move ${sym}${targetSave.toLocaleString('en-IN')} straight into savings on Day 1 just like Sharma ji ka beta!\n• Keep daily spending under ${sym}${dailySpend.toLocaleString('en-IN')} and stop wasting cash on Swiggy like Gupta ji ka beta!`;
         }
         return `Here is your full budget roadmap:\n\n1. Target Breakdown:\n• Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n• Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% rate)\n• Remaining Spend: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Action Steps:\n• Move ${sym}${targetSave.toLocaleString('en-IN')} into a separate account the day allowance arrives.\n• Set a weekly spending allowance of ~${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}.\n• Check your balance once a week to stay confident!`;
       }
 
       // Medium (balanced in blocks)
       if (archetype === 'rude_aunty') {
-        return `Listen to Aunty! Here is your exact math:\n\n• Target Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}%)\n• Monthly Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')}\n• Daily Spend Limit: ~${sym}${dailySpend.toLocaleString('en-IN')}/day\n\nTransfer the ${sym}${targetSave.toLocaleString('en-IN')} on Day 1 before you waste it on Swiggy!`;
+        return `Listen to Aunty! Here is your exact math:\n\n• Target Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}%)\n• Monthly Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')}\n• Daily Spend Limit: ~${sym}${dailySpend.toLocaleString('en-IN')}/day\n\nSharma ji ka beta saves first on Day 1! Don't be like Gupta ji ka beta who spends recklessly and cries with zero balance!`;
       }
       return `Here is how your budget breaks down cleanly:\n\n• Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}%)\n• Monthly Spending Cap: ${sym}${remainingSpend.toLocaleString('en-IN')}\n• Daily Budget: ~${sym}${dailySpend.toLocaleString('en-IN')}/day\n\nAutomate the ${sym}${targetSave.toLocaleString('en-IN')} transfer on Day 1 so you never have to stress!`;
     }
@@ -844,7 +844,7 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
   ) {
     switch (archetype) {
       case 'rude_aunty':
-        return "Here is Aunty's strict 3-step order: First, check your phone right now and see how much you blew on food deliveries this week. Second, uninstall unnecessary shopping apps so you stop impulse buying. Third, lock your savings away the moment money touches your account—Sharma ji's son does this every month!";
+        return "Here is Aunty's strict 3-step order: First, check your phone right now and see how much you blew on food deliveries this week—don't be like Gupta ji ka beta who wasted all his money ordering outside food! Second, uninstall unnecessary shopping apps so you stop impulse buying. Third, lock your savings away the moment money touches your account—Sharma ji's son saves 50% every single month!";
       case 'child':
         return "Here is the plan! Step one: take three empty jars for shiny coins. Step two: put lunch and bus coins in jar one, fun treats in jar two, and piggy bank savings in jar three! Step three: never touch the piggy bank jar until it's full! Easy peasy!";
       case 'drill_sergeant':
@@ -987,41 +987,94 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
 export function isHandoverRequest(query: string): boolean {
   const q = query.toLowerCase().trim();
   if (!q) return false;
-  return (
-    q.includes('human') ||
-    q.includes('real person') ||
-    q.includes('talk to someone') ||
-    q.includes('speak to someone') ||
-    q.includes('speak with someone') ||
-    q.includes('talk to a person') ||
-    q.includes('real human') ||
-    q.includes('live agent') ||
-    q.includes('representative') ||
-    q.includes('customer service') ||
-    q.includes('customer support') ||
-    q.includes('handover') ||
-    q.includes('hand over') ||
-    q.includes('operator') ||
-    q.includes('transfer me') ||
-    q.includes('connect me to')
-  );
+
+  const directKeywords = [
+    'human',
+    'real person',
+    'actual person',
+    'talk to someone',
+    'speak to someone',
+    'speak with someone',
+    'talk to a person',
+    'real human',
+    'live agent',
+    'representative',
+    'customer service',
+    'customer support',
+    'handover',
+    'hand over',
+    'operator',
+    'transfer me',
+    'transfer to',
+    'connect me',
+    'connect to',
+    'pass me to',
+    'switch to',
+    'switch me',
+    'switch human',
+    'switch person',
+    'talk to human',
+    'talk to person',
+    'speak with human',
+    'speak to human',
+    'speak with person',
+    'need human',
+    'want human',
+    'give me human',
+    'get me human',
+    'bring human',
+    'call human',
+    'human please',
+    'human help',
+    'human assistance',
+    'human intervention',
+    'live person',
+    'live support',
+    'advisor',
+    'counselor',
+    'counsellor',
+    'supervisor',
+    'executive',
+    'staff',
+    'agent',
+    'escalate',
+  ];
+
+  if (directKeywords.some((kw) => q.includes(kw))) {
+    return true;
+  }
+
+  const switchPatterns = [
+    /\b(?:switch|transfer|change|pass|redirect|move)\b.*?\b(?:human|person|agent|someone|staff|support|rep|executive)\b/i,
+    /\b(?:talk|speak|chat|connect|reach)\b.*?\b(?:human|person|someone|somebody|agent|representative|expert|advisor)\b/i,
+    /\b(?:want|need|give|get|call|bring|put me through to)\b.*?\b(?:human|person|real\s+person|actual\s+person|agent|someone\s+real)\b/i,
+    /\b(?:not\s+a\s+bot|stop\s+bot|no\s+bot|no\s+ai|real\s+person\s+please)\b/i,
+    /\b(?:are\s+you\s+(?:a\s+)?(?:bot|ai|robot))\b.*?\b(?:human|person|real)\b/i,
+    /\b(?:can\s+i\s+(?:talk|speak)\s+to\s+(?:someone|anybody|a\s+human|a\s+person))\b/i,
+    /\b(?:human\s+(?:agent|support|help|assistance|intervention))\b/i,
+  ];
+
+  return switchPatterns.some((pattern) => pattern.test(q));
 }
 
 export function parseHandoverThreshold(handoverRule?: string): number {
-  if (!handoverRule) return 1;
+  if (!handoverRule) return 2;
   const rule = handoverRule.toLowerCase();
-  if (rule.includes('twice') || rule.includes('2 times') || rule.includes('2 attempts') || rule.includes('2nd time') || rule.includes('two times') || rule.includes('two attempts')) {
+  if (rule.includes('twice') || rule.includes('2 times') || rule.includes('2 attempts') || rule.includes('2nd time') || rule.includes('two times') || rule.includes('two attempts') || rule.includes('2nd request') || rule.includes('second request') || rule.includes('second time')) {
     return 2;
   }
-  if (rule.includes('thrice') || rule.includes('3 times') || rule.includes('3 attempts') || rule.includes('3rd time') || rule.includes('three times') || rule.includes('three attempts')) {
+  if (rule.includes('thrice') || rule.includes('3 times') || rule.includes('3 attempts') || rule.includes('3rd time') || rule.includes('three times') || rule.includes('three attempts') || rule.includes('3rd request') || rule.includes('third request')) {
     return 3;
+  }
+  if (rule.includes('once') || rule.includes('1 time') || rule.includes('1 attempt') || rule.includes('first time') || rule.includes('immediately')) {
+    return 1;
   }
   const match = rule.match(/\b(\d+)\s*(?:times?|attempts?|requests?)\b/i);
   if (match) {
     const parsed = parseInt(match[1], 10);
     if (!isNaN(parsed) && parsed > 0) return parsed;
   }
-  return 1;
+  return 2;
 }
 
 export function countPriorHandoverRequests(
@@ -1048,10 +1101,10 @@ export function getHandoverResponse(settings: AgentBehaviorSettings): string {
   const archetype = detectPersonaArchetype(settings.persona, settings.tone);
   switch (archetype) {
     case 'rude_aunty':
-      return "Fine! I'll handover and connect you to our human agent right now since you won't listen to Aunty anyway! Someone from our team will step in.";
+      return "Fine! Since you are asking for the second time, I'll handover and connect you to our human agent right now! Go talk to them, but don't say Aunty didn't warn you about wasting money!";
     case 'penny_didi':
     default:
-      return "I understand completely. I'll connect you to our human agent right away so they can look into your situation and help you directly.";
+      return "I understand completely. As this is your second request, I'll handover and connect you to our human agent right away to assist you directly.";
   }
 }
 
@@ -1071,9 +1124,9 @@ export function generateCoachResponse(
       const remainingAttempts = threshold - totalAttempts;
       const attemptNote = remainingAttempts === 1 ? 'one more time' : `${remainingAttempts} more times`;
       if (archetype === 'rude_aunty') {
-        return sanitizeCoachReply(`Hai Ram! Why are you asking for a human agent when Aunty is right here to set your finances straight?! Ask your money question first! If you ask ${attemptNote}, I'll handover and connect you to our human agent!`);
+        return sanitizeCoachReply(`Hai Ram! Why are you asking to switch to a human agent when Aunty is right here?! Sharma ji ka beta manages all his finances with discipline, only Gupta ji ka beta makes excuses and runs away! Ask your money question first! If you ask ${attemptNote}, fine, I'll handover and connect you to our human agent!`);
       }
-      return sanitizeCoachReply(`I understand you'd like to speak with a human! As your AI money coach, I'm right here to help you navigate your questions about budgeting, saving, or student debt. If you still need a human, please ask ${attemptNote} and I'll connect you to our human agent right away.`);
+      return sanitizeCoachReply(`I understand you'd like to switch to a human agent! As your AI money coach, I'm right here to help you navigate your questions about budgeting, saving, or student debt. If you still need a human, please ask ${attemptNote} and I'll connect you to our human agent right away.`);
     }
 
     return sanitizeCoachReply(getHandoverResponse(settings));

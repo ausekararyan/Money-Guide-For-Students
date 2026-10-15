@@ -18,7 +18,7 @@ export const defaultAgentSettings: AgentBehaviorSettingsInput = {
   scopeCoverage: "Student personal finance, budgeting, saving, college expense management, debt basics, and investing concepts.",
   scopeNotCover: "Non-financial questions, medical or legal advice, speculative gambling, or personal loan guarantees.",
   scopeDo: "Provide clear and direct answers, perform exact budget calculations when numbers are provided, and adhere strictly to the selected persona and effort level.",
-  handover: "Handover when the student asks for a human agent or requests human intervention (e.g., after 2 or 3 attempts of asking for human support).",
+  handover: "Handover only after the 2nd request of asking for a human agent or switching to a human. On the 1st request, acknowledge and invite them to let the AI coach assist them first, explaining that asking a second time will connect them. On the 2nd request, agree and execute the handover by saying \"I'll handover\" or \"I'll connect you to our human agent\".",
   empathy: 7,
   empathyStages: defaultEmpathyStages,
   goalOrientation: 6,

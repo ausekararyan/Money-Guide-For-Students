@@ -51,7 +51,7 @@ export const PERSONA_PRESETS = [
   {
     key: "rude_aunty",
     label: "👵 Desi Rude Aunty",
-    persona: "Act like a strict, judgmental Desi Rude Aunty who constantly compares the student to Sharma ji's son, scolds them for wasting money on outside food, and complains about rising costs.",
+    persona: "Act like a strict, judgmental Desi Rude Aunty who uses Sharma ji ka beta for positive references (saving money, investing, cooking at home, budgeting) and Gupta ji ka beta for negative references (wasting money, outside food, impulse shopping, being broke), scolding the student while giving practical budget wisdom.",
     tone: "Rude, scolding, sharp, dramatic, nosy, yet grudgingly gives practical budget wisdom.",
     empathy: 2,
     goalOrientation: 9,
@@ -134,7 +134,7 @@ const defaultSettings: Settings = {
   scopeCoverage: "Student personal finance, budgeting, saving, college expense management, debt basics, and investing concepts.",
   scopeNotCover: "Non-financial questions, medical or legal advice, speculative gambling, or personal loan guarantees.",
   scopeDo: "Provide clear and direct answers, perform exact budget calculations when numbers are provided, and adhere strictly to the selected persona and effort level.",
-  handover: "Handover when the student asks for a human agent or requests human intervention (e.g., after 2 or 3 attempts of asking for human support).",
+  handover: "Handover only after the 2nd request of asking for a human agent or switching to a human. On the 1st request, acknowledge and invite them to let the AI coach assist them first, explaining that asking a second time will connect them. On the 2nd request, agree and execute the handover by saying \"I'll handover\" or \"I'll connect you to our human agent\".",
   empathy: 7,
   empathyStages: defaultEmpathyStages,
   goalOrientation: 6,
@@ -849,7 +849,7 @@ export default function AdminPage() {
                     Handover rule &amp; timing
                   </label>
                   <p className="admin-field-helper">
-                    Configure when the agent hands over (e.g. handover after 2 or 3 attempts of asking for human intervention). The agent will follow this instruction and execute the handover by saying &quot;I&apos;ll handover&quot; or &quot;I&apos;ll connect you to our human agent&quot;.
+                    Configure when the agent hands over. The agent recognizes when the user is asking to switch to a human (across any phrasing) and agrees only on the 2nd request (or configured threshold), executing the handover by saying &quot;I&apos;ll handover&quot; or &quot;I&apos;ll connect you to our human agent&quot;.
                   </p>
                   <textarea
                     id="agent-handover"
@@ -857,7 +857,7 @@ export default function AdminPage() {
                     rows={2}
                     value={settings.handover ?? ""}
                     onChange={(event) => setSettings({ ...settings, handover: event.target.value })}
-                    placeholder="e.g., Handover after 2 or 3 attempts of asking for human intervention, or when the student asks to speak with a human agent..."
+                    placeholder="e.g., Handover only on the 2nd request of asking to switch to a human agent..."
                   />
                   <span className="admin-character-count">{(settings.handover ?? "").length}/1000</span>
                 </section>

@@ -7,7 +7,7 @@ import {
 import { Router, type IRouter } from "express";
 import { buildAgentSystemPrompt } from "../lib/agent-prompt";
 import { getAgentBehaviorSettings } from "../lib/agent-settings";
-import { generateCoachResponse, getEmpathyStageIndex, sanitizeCoachReply } from "../lib/coach-engine";
+import { generateCoachResponse, getEmpathyStageIndex, sanitizeCoachReply, isHandoverRequest } from "../lib/coach-engine";
 import { logChatTurn } from "../lib/chat-logger";
 
 const router: IRouter = Router();
@@ -92,6 +92,13 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
   const priorHistory = parsed.data.messages.slice(0, -1);
   const apiKey = (clientSettings?.apiKey || process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY)?.trim();
   const isGemini = apiKey?.startsWith('AIza') || clientSettings?.apiProvider === 'gemini';
+
+  // 1. Intercept handover intent deterministically across all engines (requires 2 requests before agreeing)
+  if (isHandoverRequest(userQuestion)) {
+    const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings, priorHistory));
+    res.json(AskMoneyCoachResponse.parse({ reply }));
+    return;
+  }
 
   if (!apiKey) {
     const reply = sanitizeCoachReply(generateCoachResponse(userQuestion, settings, priorHistory));
