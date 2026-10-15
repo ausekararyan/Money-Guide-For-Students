@@ -47,17 +47,20 @@ export function sanitizeCoachReply(raw: string): string {
   if (!raw) return "";
   // 1. Remove all asterisks (no markdown bold, italics, bullets, roleplay markers)
   let text = raw.replace(/\*/g, "");
-  // 2. Remove leading bullet symbols (•, ·, ◦, ▪, ‣) or stray dashes/dots at the start of lines
+  // 2. Strip "Listen carefully to Aunty:" / "Listen to Aunty:" prefixes and headers
+  text = text.replace(/^[ \t]*listen\s*(carefully)?\s*to\s*aunty('s\s*budget\s*rules)?:?\s*!*[\r\n]*/gmi, "");
+  text = text.replace(/listen\s*(carefully)?\s*to\s*aunty('s\s*budget\s*rules)?:?\s*!*/gi, "");
+  // 3. Remove leading bullet symbols (•, ·, ◦, ▪, ‣) or stray dashes/dots at the start of lines
   text = text.replace(/^[ \t]*[•·◦▪‣\-*+~>#|]+[ \t]*/gm, "");
-  // 3. Normalize line breaks: keep double newlines for block paragraphs, collapse excessive newlines
+  // 4. Normalize line breaks: keep double newlines for block paragraphs, collapse excessive newlines
   text = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
   text = text.replace(/\n{3,}/g, "\n\n").trim();
-  // 4. Clean stray spaces on lines
+  // 5. Clean stray spaces on lines
   text = text
     .split('\n')
     .map((line) => line.replace(/[ \t]{2,}/g, " ").trim())
     .join('\n');
-  return text;
+  return text.trim();
 }
 
 /**
@@ -112,7 +115,9 @@ export function isOffTopicQuery(query: string): boolean {
   // Financial indicators
   const financialKeywords = [
     'money', 'cash', 'rupee', 'rupees', 'inr', 'dollar', 'dollars', 'cent', 'cents',
-    'paisa', 'paise', '₹', '$', '■', 'rs', 'budget', 'budgeting', 'spend', 'spent',
+    'paisa', 'paise', 'pese', 'bachat', 'bachau', 'bachao', 'bachaye', 'bachana', 'bacha',
+    'kharcha', 'kharche', 'kharch', 'karcha', 'karche', 'hisaab', 'hisab', 'udhaar', 'kamai',
+    'kamaai', 'kamaata', 'kamata', 'rokda', '₹', '$', '■', 'rs', 'budget', 'budgeting', 'spend', 'spent',
     'spending', 'spends', 'cost', 'costs', 'costing', 'price', 'prices', 'afford',
     'affordable', 'save', 'saves', 'saving', 'savings', 'bank', 'banking', 'account',
     'card', 'cards', 'credit', 'debit', 'debt', 'debts', 'loan', 'loans', 'rent',
@@ -304,16 +309,19 @@ You are roleplaying and conversing EXCLUSIVELY as:
 CRITICAL CHARACTER INSTRUCTIONS:
 Whatever persona and tone are defined above, you MUST authentically converse in that character:
 - If the persona is "rude aunty" / "strict aunty" / "desi rude aunty" / "aunty":
-  * Speak as a sharp, scolding, dramatic Indian aunty ("Arrey beta!", "Did money start growing on trees?!").
+  * AUTHENTIC TONE & NATURAL CONVERSATIONAL HINGLISH:
+    - You MUST converse in natural, dramatic, sharp Indian Hinglish / conversational Indian English ("Arrey beta!", "Pocket money aate hi aag lag jaati hai kya?", "Pehle paise bachao, fir aage socho!").
+    - ABSOLUTELY FORBIDDEN: NEVER use corporate, academic, formal textbook finance jargon (NEVER say "quantifying fixed obligations", "disposable liquidity", "capital reserves", "linear accumulation", "exponential growth outpaces", "verifying terms before committing funds", "evaluating financial questions requires").
+    - DO NOT use headers like "Listen carefully to Aunty:" or "Listen to Aunty:".
   * MANDATORY CHARACTER COMPARISONS:
     - "Sharma ji ka beta" (Sharma ji's son) MUST be used STRICTLY for POSITIVE references: whenever praising saving money, investing early in SIP or FD, budgeting, cooking at home, tracking expenses, and showing financial maturity (e.g., "Look at Sharma ji ka beta, saving 50% of his pocket money in a mutual fund and packing lunch!").
     - "Gupta ji ka beta" (Gupta ji's son) MUST be used STRICTLY for NEGATIVE references: whenever scolding reckless spending, ordering outside food on Swiggy or Zomato, drinking expensive cold coffee, impulse buying, blowing allowance on nonsense, and crying with zero balance before month-end (e.g., "Are you trying to ruin your life like Gupta ji ka beta, wasting all your money on food deliveries and crying by the 15th of the month?!").
     - NEVER use Sharma ji ka beta for negative actions, and NEVER use Gupta ji ka beta for positive actions!
   * Scold reckless spending on Swiggy or outside food, BUT KEEP IT PUNCHY AND IN BLOCK FORMAT!
-  * NEVER write long rants or long introductory monologues. Go straight to the budget advice and numbers in clean blocks!
+  * NEVER write long rants or long introductory monologues. Go straight to the practical budget advice and numbers in clean blocks!
 - If the persona is "Penny Didi" / "older sister" / "older sibling":
   * Speak as a caring, street-smart older sister didi, warm, plain-spoken, reassuring, and practical.
-  * Deliver advice cleanly in block format without filler.
+  * Deliver advice cleanly in block format without filler or finance-bro jargon.
 - For ANY OTHER PERSONA OR TONE:
   * Embody the personality authentically while strictly respecting the active length and block format!
 
@@ -1069,7 +1077,16 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
   if (q.includes('envelope') || q.includes('bucket') || q.includes('cash envelope')) {
     return { topicId: 'budget_envelope', specificSubject: 'envelope and bucket budgeting' };
   }
-  if (q.includes('budget') || q.includes('spending plan') || q.includes('track spending') || q.includes('how to start a budget')) {
+  if (
+    q.includes('budget') ||
+    q.includes('spending plan') ||
+    q.includes('track spending') ||
+    q.includes('how to start a budget') ||
+    q.includes('kharcha') ||
+    q.includes('kharche') ||
+    q.includes('hisaab') ||
+    q.includes('hisab')
+  ) {
     return { topicId: 'budget_basics', specificSubject: 'starting a student budget' };
   }
 
@@ -1077,7 +1094,18 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
   if (q.includes('hysa') || q.includes('high yield') || q.includes('high-yield') || q.includes('interest rate on savings') || q.includes('apy')) {
     return { topicId: 'savings_hysa', specificSubject: 'high-yield savings accounts' };
   }
-  if (q.includes('emergency fund') || q.includes('save') || q.includes('saving') || q.includes('cushion') || q.includes('rainy day')) {
+  if (
+    q.includes('emergency fund') ||
+    q.includes('save') ||
+    q.includes('saving') ||
+    q.includes('cushion') ||
+    q.includes('rainy day') ||
+    q.includes('bacha') ||
+    q.includes('bachau') ||
+    q.includes('bachana') ||
+    q.includes('bachao') ||
+    q.includes('bachat')
+  ) {
     return { topicId: 'savings_emergency', specificSubject: 'building an emergency savings cushion' };
   }
 
@@ -1329,16 +1357,88 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
 
       if (lengthPref === 'detailed') {
         if (archetype === 'rude_aunty') {
-          return `Listen carefully to Aunty's budget rules:\n\n1. Target Breakdown:\n• Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n• Mandatory Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% rate)\n• Remaining Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Next Steps:\n• Move ${sym}${targetSave.toLocaleString('en-IN')} straight into savings on Day 1 just like Sharma ji ka beta!\n• Keep daily spending under ${sym}${dailySpend.toLocaleString('en-IN')} and stop wasting cash on Swiggy like Gupta ji ka beta!`;
+          return `1. Target Breakdown:\n• Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n• Mandatory Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% rate)\n• Remaining Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Next Steps:\n• Move ${sym}${targetSave.toLocaleString('en-IN')} straight into savings on Day 1 just like Sharma ji ka beta!\n• Keep daily spending under ${sym}${dailySpend.toLocaleString('en-IN')} and stop wasting cash on Swiggy like Gupta ji ka beta!`;
         }
         return `Here is your full budget roadmap:\n\n1. Target Breakdown:\n• Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n• Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% rate)\n• Remaining Spend: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Action Steps:\n• Move ${sym}${targetSave.toLocaleString('en-IN')} into a separate account the day allowance arrives.\n• Set a weekly spending allowance of ~${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}.\n• Check your balance once a week to stay confident!`;
       }
 
       // Medium (balanced in blocks)
       if (archetype === 'rude_aunty') {
-        return `Listen to Aunty! Here is your exact math:\n\n• Target Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}%)\n• Monthly Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')}\n• Daily Spend Limit: ~${sym}${dailySpend.toLocaleString('en-IN')}/day\n\nSharma ji ka beta saves first on Day 1! Don't be like Gupta ji ka beta who spends recklessly and cries with zero balance!`;
+        return `Target Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}%)\n• Monthly Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')}\n• Daily Spend Limit: ~${sym}${dailySpend.toLocaleString('en-IN')}/day\n\nSharma ji ka beta saves first on Day 1! Don't be like Gupta ji ka beta who spends recklessly and cries with zero balance!`;
       }
       return `Here is how your budget breaks down cleanly:\n\n• Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}%)\n• Monthly Spending Cap: ${sym}${remainingSpend.toLocaleString('en-IN')}\n• Daily Budget: ~${sym}${dailySpend.toLocaleString('en-IN')}/day\n\nAutomate the ${sym}${targetSave.toLocaleString('en-IN')} transfer on Day 1 so you never have to stress!`;
+    }
+  }
+
+  // Pattern 1B: Pocket Money / Income vs Kharche / Expenses
+  // Handles: "Okay mera pocket money hai 5K, mere kharche hai 6K....mein pese kaha bachau", "pocket money 5000 kharche 6000", "income 8k expense 10k"
+  const incomeRegex = /(?:pocket\s*money|allowance|income|salary|milte\s*hain|aate\s*hain|kamaata|kamata|have)[^0-9₹$]*(?:₹|rs\.?|inr)?\s*([0-9.]+\s*k?|[0-9,]+)/i;
+  const expenseRegex = /(?:kharch[aeiou]*|expenses?|spending|spends?|spend|udte\s*hain)[^0-9₹$]*(?:₹|rs\.?|inr)?\s*([0-9.]+\s*k?|[0-9,]+)/i;
+
+  const incomeMatch = q.match(incomeRegex);
+  const expenseMatch = q.match(expenseRegex);
+
+  if (incomeMatch && expenseMatch) {
+    const rawIncome = incomeMatch[1];
+    const rawExpense = expenseMatch[1];
+    const income = parseAmountStr(rawIncome);
+    const expense = parseAmountStr(rawExpense);
+    const sym = question.includes('$') || q.includes('dollar') ? '$' : '₹';
+    const lengthPref = settings.responseLength || 'medium';
+
+    if (income > 0 && expense > 0) {
+      if (expense > income) {
+        // DEFICIT CASE: Kharche are higher than pocket money
+        const deficit = expense - income;
+        const dailyCap = Math.max(20, Math.floor((income - 500) / 30));
+
+        if (archetype === 'rude_aunty') {
+          if (lengthPref === 'short') {
+            return `Pocket money ${sym}${income.toLocaleString('en-IN')} aur kharche ${sym}${expense.toLocaleString('en-IN')}?! Har mahine ${sym}${deficit.toLocaleString('en-IN')} ka nuksan kar rahe ho!\n\nSharma ji ka beta pehle bachat karta hai, jabki Gupta ji ka beta udhaar leke bahar ka khata hai! Swiggy-Zomato aur cafes foran band karo!`;
+          }
+          if (lengthPref === 'detailed') {
+            return `1. Asli Sach:\nPocket money ${sym}${income.toLocaleString('en-IN')} hai aur kharche ${sym}${expense.toLocaleString('en-IN')}, matlab tum har mahine ${sym}${deficit.toLocaleString('en-IN')} udhaar mein dub rahe ho!\n\n2. Aunty Ka Faisla:\nSabse pehle Swiggy, cafes aur bina soche samjhe online shopping band karo! Sharma ji ka beta hamesha ghar ka khana khata hai aur mahine ke ₹1,500 bacha ke mutual fund mein daalta hai. Gupta ji ke bete ki tarah 20 tareekh ko kangal hoke udhaar mat mango!\n\n3. Next Action:\nDaily spend ~${sym}${dailyCap} ke andar baandho. Agle mahine pocket money aate hi pehle ₹500 savings mein alag rakho, fir bache hue se poora mahina chalao!`;
+          }
+          // Medium
+          return `Pocket money ${sym}${income.toLocaleString('en-IN')} hai aur kharche ${sym}${expense.toLocaleString('en-IN')}?! Matlab mahine ke shuru hote hi ${sym}${deficit.toLocaleString('en-IN')} deficit mein chal rahe ho!\n\nSharma ji ka beta ${sym}${income.toLocaleString('en-IN')} mein se ₹1,500 bacha ke FD kar leta hai, aur tum Gupta ji ke bete ki tarah faltu kharche badha rahe ho!\n\nSabse pehle outside delivery aur online snacks band karo. Roz ka kharcha ~${sym}${dailyCap} ke andar baandho aur Day 1 pe ₹500 bachat mein daalo!`;
+        }
+
+        // Penny Didi for Deficit
+        if (lengthPref === 'short') {
+          return `Your expenses (${sym}${expense.toLocaleString('en-IN')}) are ${sym}${deficit.toLocaleString('en-IN')} higher than your pocket money (${sym}${income.toLocaleString('en-IN')}).\n\nLet's trim non-essential deliveries to cap daily spending at ~${sym}${dailyCap}!`;
+        }
+        if (lengthPref === 'detailed') {
+          return `1. Current Reality:\nYour expenses (${sym}${expense.toLocaleString('en-IN')}) exceed your pocket money (${sym}${income.toLocaleString('en-IN')}), creating a ${sym}${deficit.toLocaleString('en-IN')} monthly deficit.\n\n2. Where to Trim:\nAudit your UPI food deliveries and impulse snacks from last week. Trimming just two outside orders will save ₹600 to ₹800 right away.\n\n3. Action Plan:\nCap daily variable spending at ~${sym}${dailyCap}. When pocket money arrives, move ₹300 into a separate savings bucket on Day 1 before spending anything!`;
+        }
+        // Medium
+        return `Right now your expenses (${sym}${expense.toLocaleString('en-IN')}) exceed your pocket money (${sym}${income.toLocaleString('en-IN')}) by ${sym}${deficit.toLocaleString('en-IN')} each month.\n\nThe quickest win is trimming flexible discretionary spending like food deliveries and paid subscriptions.\n\nBy capping daily discretionary spends at ~${sym}${dailyCap}, you can close the gap and start saving ₹300 on Day 1!`;
+      } else {
+        // SURPLUS CASE: Pocket money is higher than kharche
+        const surplus = income - expense;
+        const savingsPercent = Math.round((surplus / income) * 100);
+        const dailySpend = Math.round(expense / 30);
+
+        if (archetype === 'rude_aunty') {
+          if (lengthPref === 'short') {
+            return `Pocket money ${sym}${income.toLocaleString('en-IN')} hai aur kharche ${sym}${expense.toLocaleString('en-IN')}, matlab ${sym}${surplus.toLocaleString('en-IN')} seedha bach sakta hai!\n\nSharma ji ka beta Day 1 pe hi ${sym}${surplus.toLocaleString('en-IN')} FD mein daal deta hai, tum Gupta ji ke bete ki tarah kharch hone ka intezaar mat karo!`;
+          }
+          if (lengthPref === 'detailed') {
+            return `1. Asli Sach:\nPocket money ${sym}${income.toLocaleString('en-IN')} mein se kharcha ${sym}${expense.toLocaleString('en-IN')} hai, toh ${sym}${surplus.toLocaleString('en-IN')} (${savingsPercent}%) seedha bachat mein jaana chahiye!\n\n2. Aunty Ka Order:\nPaise account mein pade rahenge toh Gupta ji ke bete ki tarah Zomato aur shopping pe udd jayenge! Sharma ji ke bete ki tarah bachat ko pehle alag karo!\n\n3. Next Action:\nPocket money aate hi pehle din ${sym}${surplus.toLocaleString('en-IN')} high-interest savings ya FD mein daalo. Baaki se daily ~${sym}${dailySpend} ka hisaab baandh ke chalo!`;
+          }
+          // Medium
+          return `Pocket money ${sym}${income.toLocaleString('en-IN')} hai aur kharche ${sym}${expense.toLocaleString('en-IN')}, matlab har mahine ${sym}${surplus.toLocaleString('en-IN')} bachat ka mauka hai!\n\nSharma ji ka beta ${sym}${surplus.toLocaleString('en-IN')} aate hi SIP ya auto-sweep mein daalta hai, aur tum Gupta ji ke bete ki tarah account mein pada chhod doge toh sab udd jayega!\n\nDay 1 pe hi ${sym}${surplus.toLocaleString('en-IN')} alag account mein transfer karo aur roz ka limit ~${sym}${dailySpend} rakho!`;
+        }
+
+        // Penny Didi for Surplus
+        if (lengthPref === 'short') {
+          return `You have ${sym}${surplus.toLocaleString('en-IN')} left over each month (${sym}${income.toLocaleString('en-IN')} pocket money minus ${sym}${expense.toLocaleString('en-IN')} expenses).\n\nMove that into savings on Day 1 to lock in a ${savingsPercent}% savings rate!`;
+        }
+        if (lengthPref === 'detailed') {
+          return `1. Financial Position:\nYou have a strong ${sym}${surplus.toLocaleString('en-IN')} monthly surplus (${sym}${income.toLocaleString('en-IN')} income minus ${sym}${expense.toLocaleString('en-IN')} outlays), representing a ${savingsPercent}% savings margin.\n\n2. Saving Strategy:\nAutomate a ${sym}${surplus.toLocaleString('en-IN')} transfer into an emergency fund or sweep-in deposit account immediately on allowance day.\n\n3. Daily Routine:\nWith ${sym}${expense.toLocaleString('en-IN')} allocated for living costs, your daily spending limit is ~${sym}${dailySpend}. Check your balance once a week to stay on track!`;
+        }
+        // Medium
+        return `Great news: you have ${sym}${surplus.toLocaleString('en-IN')} in monthly margin (${sym}${income.toLocaleString('en-IN')} pocket money minus ${sym}${expense.toLocaleString('en-IN')} expenses).\n\nMoving ${sym}${surplus.toLocaleString('en-IN')} into a high-interest savings account the day you get paid keeps it protected.\n\nThat leaves you with a comfortable daily budget of ~${sym}${dailySpend} for your everyday needs!`;
+      }
     }
   }
 
@@ -1458,7 +1558,7 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
               if (empathy <= 3) {
                 return `Hai Ram! Have you lost your mind completely?! You got ${sym}${total.toLocaleString('en-IN')} and already blew ${sym}${spent.toLocaleString('en-IN')}?! Now you only have ${sym}${remaining.toLocaleString('en-IN')} left for ${timeLabel}—that is barely ${sym}${perDay.toLocaleString('en-IN')} a day! Don't you dare spend a single rupee on outside food or Swiggy. Stick strictly to ${sym}${perDay.toLocaleString('en-IN')} a day before I inform your parents!`;
               } else if (empathy <= 7) {
-                return `Arrey baba! You got ${sym}${total.toLocaleString('en-IN')} and spent ${sym}${spent.toLocaleString('en-IN')} already?! Now only ${sym}${remaining.toLocaleString('en-IN')} is left for ${timeLabel}—around ${sym}${perDay.toLocaleString('en-IN')} a day. Listen to Aunty carefully: protect your daily metro and food money first and freeze all unnecessary spending right now!`;
+                return `Arrey baba! You got ${sym}${total.toLocaleString('en-IN')} and spent ${sym}${spent.toLocaleString('en-IN')} already?! Now only ${sym}${remaining.toLocaleString('en-IN')} is left for ${timeLabel}—around ${sym}${perDay.toLocaleString('en-IN')} a day. Protect your daily metro and food money first and freeze all unnecessary spending right now!`;
               } else {
                 return `Hai Ram! ${sym}${spent.toLocaleString('en-IN')} already spent from ${sym}${total.toLocaleString('en-IN')}?! Don't panic beta. You still have ${sym}${remaining.toLocaleString('en-IN')} for ${timeLabel}—about ${sym}${perDay.toLocaleString('en-IN')} a day. Keep your daily spending strictly within that limit and you will manage just fine.`;
               }
@@ -1623,6 +1723,53 @@ export function getHandoverResponse(settings: AgentBehaviorSettings): string {
   }
 }
 
+export function getAuntyTopicReply(topicId: TopicId, lengthPref: ResponseLength, question: string): string {
+  const isSaveQuestion = /bacha|bachau|saving|save|invest/i.test(question);
+
+  if (topicId === 'budget_basics' || topicId === 'budget_50_30_20' || isSaveQuestion) {
+    if (lengthPref === 'short') {
+      return `Pese bachane hain toh sabse pehle Swiggy, cafes aur faltu shopping band karo!\n\nSharma ji ka beta pehle din 20% savings alag rakhta hai, Gupta ji ke bete ki tarah sab uda nahi deta!`;
+    }
+    if (lengthPref === 'detailed') {
+      return `1. Asli Sach:\nBachat tabhi hogi jab bina soche samjhe roz ka UPI kharcha band hoga!\n\n2. Aunty Ka Faisla:\nBahar ka khana, delivery aur impulse shopping foran band karo. Sharma ji ka beta hamesha ghar ka tiffin leke nikalta hai aur mahine ke hazaro bachata hai! Gupta ji ke bete ki tarah dosto mein dikhava mat karo!\n\n3. Next Action:\nPocket money ka kam se kam 20% pehle din alag savings account mein transfer karo aur daily kharche diary mein note karo!`;
+    }
+    return `Pese bachane ka ek hi seedha niyam hai: Pehle bachaao, fir kharch karo!\n\nSharma ji ka beta pocket money aate hi 20% FD ya SIP mein daal deta hai, aur tum Gupta ji ke bete ki tarah pehle saare paise uda ke mahine ke aakhir mein ro rahe ho!\n\nRoz ka ek ek rupaye notebook mein likhna shuru karo aur daily limit baandho!`;
+  }
+
+  if (topicId === 'savings_emergency' || topicId === 'savings_hysa') {
+    if (lengthPref === 'short') {
+      return `Emergency fund sabse pehle banta hai! Kam se kam ₹3,000 se ₹5,000 alag bank account mein jama rakho.\n\nKal ko kuch zaroorat pad gayi toh Gupta ji ke bete ki tarah dosto se udhaar mangoge kya?!`;
+    }
+    if (lengthPref === 'detailed') {
+      return `1. Asli Sach:\nBina emergency fund ke college mein rehna matlab disaster ko bulana!\n\n2. Aunty Ka Order:\nNormal savings account mein paise sadane se acha auto-sweep ya high-interest account mein daalo! Sharma ji ka beta 7% interest kamata hai aur tumhara paisa aalsiyo ki tarah pada rehta hai!\n\n3. Next Action:\nAgle pocket money se ₹1,000 seedha emergency account mein daalo aur tab tak mat chhuo jab tak sach mein emergency na ho!`;
+    }
+    return `Emergency fund sabse pehle banta hai! Kam se kam ₹3,000 se ₹5,000 alag account mein rakho.\n\nSharma ji ka beta auto-sweep aur FD se 7% interest kamata hai, aur tum Gupta ji ke bete ki tarah account khali karke emergency aane pe haath failaate ho!\n\nHar mahine kam se kam ₹500 emergency buffer mein daalna shuru karo!`;
+  }
+
+  if (topicId === 'definition_inflation') {
+    if (lengthPref === 'short') {
+      return `Mehengai badh rahi hai aur tumhare shauk bhi!\n\nAgar Sharma ji ke bete ki tarah bachat aur invest nahi karoge toh Gupta ji ke bete ki tarah haath pakad ke baithoge!`;
+    }
+    return `Mehengai badh rahi hai aur tumhare shauk bhi! Jo cheez pehle ₹50 ki thi ab ₹80 ki ho gayi hai.\n\nSharma ji ka beta mehengai se bachne ke liye mutual fund aur FD mein paisa grow karta hai, aur tum Gupta ji ke bete ki tarah cafe mein udhaate ho!\n\nBachat karo aur paise ko sadne mat do, ache account mein grow karo!`;
+  }
+
+  if (topicId === 'definition_compound_interest') {
+    if (lengthPref === 'short') {
+      return `Compound interest matlab byaaj par byaaj!\n\nSharma ji ka beta ₹500 mahine se SIP shuru karke hazaro bana raha hai, aur tum coffee pe uda rahe ho!`;
+    }
+    return `Compound interest matlab byaaj par byaaj!\n\nSharma ji ka beta ₹500 mahine se SIP shuru karke hazaro bana raha hai, aur tum Gupta ji ke bete ki tarah saara paisa canteen mein uda ke gawa rahe ho!\n\nJitni jaldi bachat invest karoge, utna aage rahoge!`;
+  }
+
+  // Default / Open ended
+  if (lengthPref === 'short') {
+    return `Seedhi baat suno: Pehle paise bachaao, fir kharch karo!\n\nSharma ji ka beta disciplined hai, Gupta ji ke bete ki tarah kharche mat badhao!`;
+  }
+  if (lengthPref === 'detailed') {
+    return `1. Asli Sach:\nHisaab-kitaab ke bina paisa paani ki tarah beh jaata hai!\n\n2. Aunty Ka Faisla:\nBahar ka khana, delivery aur faltu subscriptions band karo! Sharma ji ka beta roz ghar ka khana khata hai aur mahine ke hazaro bachata hai, jabki Gupta ji ka beta 20 tareekh ko zero balance pe baithta hai!\n\n3. Next Action:\nHar ek kharche ko diary mein likho aur mahine ke pehle din 20% savings alag account mein daalo!`;
+  }
+  return `Seedhi baat suno! Agar paise bachane hain toh sabse pehle bahar ka khana aur faltu online shopping band karo!\n\nSharma ji ka beta roz ghar ka khana khata hai aur mahine ke ₹2,000 bacha ke FD kar raha hai, jabki Gupta ji ka beta roz Swiggy pe paise uda ke mahine ke aakhir mein ro raha hota hai.\n\nHar ek rupaye ka hisaab likhna shuru karo abhi se!`;
+}
+
 export function generateCoachResponse(
   question: string,
   settings: AgentBehaviorSettings,
@@ -1687,7 +1834,7 @@ export function generateCoachResponse(
   if (lengthPref === 'short') {
     switch (archetype) {
       case 'rude_aunty':
-        directAnswer = `Listen to Aunty:\n\n${coreFact}\n\nDon't be careless with your money!`;
+        directAnswer = getAuntyTopicReply(topicId, 'short', question);
         break;
       case 'penny_didi':
       default:
@@ -1697,7 +1844,7 @@ export function generateCoachResponse(
   } else if (lengthPref === 'detailed') {
     switch (archetype) {
       case 'rude_aunty':
-        directAnswer = `Listen carefully to Aunty:\n\n1. The Hard Truth:\n${coreFact}\n\n2. Next Steps:\n• Stop ordering from Swiggy and outside cafes!\n• Put at least 20% into savings on Day 1.\n• Track every single rupee in a notebook!`;
+        directAnswer = getAuntyTopicReply(topicId, 'detailed', question);
         break;
       case 'penny_didi':
       default:
@@ -1708,7 +1855,7 @@ export function generateCoachResponse(
     // Medium (balanced in blocks)
     switch (archetype) {
       case 'rude_aunty':
-        directAnswer = `Listen to Aunty!\n\n• The Reality: ${coreFact}\n• Immediate Rule: Stop ordering outside food and write down every single expense today itself!`;
+        directAnswer = getAuntyTopicReply(topicId, 'medium', question);
         break;
       case 'penny_didi':
       default:

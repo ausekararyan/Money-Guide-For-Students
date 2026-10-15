@@ -153,6 +153,11 @@ export function cleanSentenceOrBubble(s: string): string {
   if (!s) return '';
   let cleaned = s.trim();
 
+  // Strip "Listen carefully to Aunty:" / "Listen to Aunty:" prefixes and headers anywhere
+  cleaned = cleaned.replace(/^[ \t]*listen\s*(carefully)?\s*to\s*aunty('s\s*budget\s*rules)?:?\s*!*[\r\n]*/gmi, '').trim();
+  cleaned = cleaned.replace(/^listen\s*(carefully)?\s*to\s*aunty('s\s*budget\s*rules)?:?\s*!*/gmi, '').trim();
+  cleaned = cleaned.replace(/\blisten\s*(carefully)?\s*to\s*aunty('s\s*budget\s*rules)?:?\s*!*/gmi, '').trim();
+
   // Strip leading punctuation: bullets (•, ·, ◦, ▪, ‣), asterisks, dashes, commas, dots, semicolons, colons
   // Examples to clean:
   // "• Subtract" -> "Subtract"
@@ -306,12 +311,15 @@ function renderMessageBlocks(text: string) {
 
 export function splitAnswerIntoBubbles(text: string): string[] {
   if (!text || !text.trim()) return [];
-  const normalized = text.trim();
+  const normalized = sanitizeCoachReply(text).trim();
   const rawSections = normalized.split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
   const bubbles: string[] = [];
 
   for (const section of rawSections) {
-    const lines = section.split('\n').map((l) => l.trim()).filter(Boolean);
+    const cleanSec = cleanSentenceOrBubble(section);
+    if (!cleanSec) continue;
+
+    const lines = cleanSec.split('\n').map((l) => l.trim()).filter(Boolean);
     const isMultiLineList = lines.length > 1 && lines.every((l) => /^(\d+[\.\)]|[-•*+]|[A-Za-z]\))\s+/.test(l));
 
     if (isMultiLineList) {
@@ -328,10 +336,10 @@ export function splitAnswerIntoBubbles(text: string): string[] {
       continue;
     }
 
-    const sentences = splitIntoSentences(section);
+    const sentences = splitIntoSentences(cleanSec);
 
     if (sentences.length <= 2) {
-      const cleaned = cleanSentenceOrBubble(section);
+      const cleaned = cleanSentenceOrBubble(cleanSec);
       if (cleaned) bubbles.push(cleaned);
       continue;
     }
@@ -528,28 +536,11 @@ function Coach() {
     }
   }, [personaProfile]);
 
-  const handleSelectPersona = (key: 'penny_didi' | 'rude_aunty') => {
-    const chosen = CHAT_PERSONAS.find((p) => p.key === key);
-    if (!chosen) return;
-    let nextSettings: AgentBehaviorSettings = {
-      ...coachSettings,
-      persona: chosen.persona,
-      tone: chosen.tone,
-    };
-    try {
-      const stored = localStorage.getItem('pennywise_agent_settings');
-      const parsed = stored ? JSON.parse(stored) : {};
-      nextSettings = { ...nextSettings, ...parsed, persona: chosen.persona, tone: chosen.tone };
-      localStorage.setItem('pennywise_agent_settings', JSON.stringify(nextSettings));
-    } catch {}
-    setCoachSettings(nextSettings);
-
-    // If chat only contains introductory greeting, update it immediately to the selected persona
-    if (messages.length <= 1 && (!messages[0] || messages[0].role === 'coach')) {
-      const newProfile = getPersonaProfile(chosen.persona, chosen.tone);
-      setMessages([getIntroMessageForProfile(newProfile)]);
-    }
-  };
+  const selectedPersonaKeyRef = useRef<'penny_didi' | 'rude_aunty'>(
+    detectPersonaArchetype(coachSettings.persona, coachSettings.tone) === 'rude_aunty'
+      ? 'rude_aunty'
+      : 'penny_didi'
+  );
 
   const [responseLength, setResponseLength] = useState<'short' | 'medium' | 'detailed'>(() => {
     try {
@@ -560,12 +551,78 @@ function Coach() {
     } catch {}
     return 'medium';
   });
+  const responseLengthRef = useRef<'short' | 'medium' | 'detailed'>(responseLength);
+
+  const handleSelectPersona = (key: 'penny_didi' | 'rude_aunty') => {
+    selectedPersonaKeyRef.current = key;
+    setIsFilterOpen(false);
+    const chosen = CHAT_PERSONAS.find((p) => p.key === key);
+    if (!chosen) return;
+    let nextSettings: AgentBehaviorSettings = {
+      ...coachSettings,
+      persona: chosen.persona,
+      tone: chosen.tone,
+      empathy: chosen.defaultEmpathy,
+      responseLength: responseLengthRef.current,
+    };
+    try {
+      const stored = localStorage.getItem('pennywise_agent_settings');
+      const parsed = stored ? JSON.parse(stored) : {};
+      nextSettings = {
+        ...nextSettings,
+        ...parsed,
+        persona: chosen.persona,
+        tone: chosen.tone,
+        empathy: chosen.defaultEmpathy,
+        responseLength: responseLengthRef.current,
+      };
+      localStorage.setItem('pennywise_agent_settings', JSON.stringify(nextSettings));
+    } catch {}
+    setCoachSettings(nextSettings);
+
+    // Update server settings asynchronously so server session knows the active persona
+    fetch('/api/coach/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        persona: chosen.persona,
+        tone: chosen.tone,
+        empathy: chosen.defaultEmpathy,
+        responseLength: responseLengthRef.current,
+      }),
+    }).catch(() => {});
+
+    // If chat only contains introductory greeting, update it immediately to the selected persona
+    if (messages.length <= 1 && (!messages[0] || messages[0].role === 'coach')) {
+      const newProfile = getPersonaProfile(chosen.persona, chosen.tone);
+      setMessages([getIntroMessageForProfile(newProfile)]);
+    } else if (messages.length > 1) {
+      // Mid-conversation switch: add in-character transition message
+      const transitionText = key === 'rude_aunty'
+        ? "Desi Rude Aunty yaha aa gayi hai! Ab mujhse hisaab suno. Batao aage kya kharcha chal raha hai tumhara?!"
+        : "Penny Didi here! 👋 Taking over now. No stress, no panic—tell me what you want to figure out next!";
+      setMessages((prev) => [...prev, { role: 'coach', text: transitionText }]);
+    }
+  };
 
   const handleSelectLength = (len: 'short' | 'medium' | 'detailed') => {
+    responseLengthRef.current = len;
     setResponseLength(len);
+    setIsFilterOpen(false);
     try {
       localStorage.setItem('pennywise_response_length', len);
+      const stored = localStorage.getItem('pennywise_agent_settings');
+      const parsed = stored ? JSON.parse(stored) : {};
+      const updated = { ...parsed, responseLength: len };
+      localStorage.setItem('pennywise_agent_settings', JSON.stringify(updated));
     } catch {}
+    setCoachSettings((prev) => ({ ...prev, responseLength: len }));
+
+    fetch('/api/coach/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ responseLength: len }),
+    }).catch(() => {});
   };
 
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -700,15 +757,30 @@ function Coach() {
     setError(null);
     setBusy(true);
 
-    // Always fetch fresh settings directly from storage to ensure persona, tone, API key and stage examples are up to date
+    const activeKey = selectedPersonaKeyRef.current || (personaProfile.archetype === 'rude_aunty' ? 'rude_aunty' : 'penny_didi');
+    const chosenPersona = CHAT_PERSONAS.find((p) => p.key === activeKey) || CHAT_PERSONAS[0];
+    const activeLen = responseLengthRef.current || responseLength;
+
+    // Always construct fresh settings with the active companion and active response length
     let freshSettings: AgentBehaviorSettings = {
       ...coachSettings,
-      responseLength,
+      persona: chosenPersona.persona,
+      tone: chosenPersona.tone,
+      empathy: chosenPersona.defaultEmpathy,
+      responseLength: activeLen,
     };
     try {
       const stored = localStorage.getItem('pennywise_agent_settings');
       if (stored) {
-        freshSettings = { ...coachSettings, ...JSON.parse(stored), responseLength };
+        const parsed = JSON.parse(stored);
+        freshSettings = {
+          ...coachSettings,
+          ...parsed,
+          persona: chosenPersona.persona,
+          tone: chosenPersona.tone,
+          empathy: chosenPersona.defaultEmpathy,
+          responseLength: activeLen,
+        };
       }
     } catch {}
 
@@ -722,32 +794,25 @@ function Coach() {
 
     let reply = '';
     let usedProvider: 'gemini' | 'openai' | 'built-in' = 'built-in';
-    let usedModel = `${personaProfile.name} Engine`;
+    let usedModel = `${chosenPersona.name} Engine`;
 
     try {
-      if (freshSettings.apiKey && freshSettings.apiKey.trim().length > 0) {
+      // First attempt: call server askMoneyCoach (handles API keys and server fallback)
+      try {
+        const response = await askMoneyCoach({ messages: history, settings: freshSettings } as any);
+        const serverReply = typeof response === 'object' && response && 'reply' in response ? response.reply : null;
+        if (serverReply) {
+          reply = serverReply;
+          usedProvider = freshSettings.apiKey ? (freshSettings.apiKey.startsWith('sk-') ? 'openai' : 'gemini') : 'built-in';
+          usedModel = `Server Engine (${chosenPersona.name})`;
+        } else {
+          throw new Error('No reply');
+        }
+      } catch {
+        // Fallback to client async generator if server is unavailable
         reply = await generateCoachResponseAsync(clean, history, freshSettings);
-        const notice = getLastApiNotice();
-        if (notice && notice.type === 'success') {
-          usedProvider = freshSettings.apiProvider || (freshSettings.apiKey?.startsWith('sk-') ? 'openai' : 'gemini');
-          usedModel = notice.message;
-        }
-      } else {
-        try {
-          const response = await askMoneyCoach({ messages: history, settings: freshSettings } as any);
-          const serverReply = typeof response === 'object' && response && 'reply' in response ? response.reply : null;
-          if (serverReply) {
-            reply = serverReply;
-            usedProvider = 'built-in';
-            usedModel = `Server Engine (${personaProfile.name})`;
-          } else {
-            throw new Error('No reply');
-          }
-        } catch {
-          reply = await generateCoachResponseAsync(clean, history, freshSettings);
-          usedProvider = 'built-in';
-          usedModel = `Client Engine (${personaProfile.name})`;
-        }
+        usedProvider = 'built-in';
+        usedModel = `Client Engine (${chosenPersona.name})`;
       }
 
       reply = sanitizeCoachReply(reply);
