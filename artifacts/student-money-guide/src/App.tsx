@@ -80,6 +80,8 @@ export function getPersonaProfile(persona?: string, tone?: string): PersonaProfi
   };
 }
 
+export type Message = { role: 'student' | 'coach'; text: string; options?: string[] };
+
 export function getIntroMessageForProfile(profile: PersonaProfile): Message {
   if (profile.archetype === 'rude_aunty') {
     return {
@@ -89,7 +91,8 @@ export function getIntroMessageForProfile(profile: PersonaProfile): Message {
   }
   return {
     role: 'coach',
-    text: "Hi, I'm Penny Didi! 👋 Your street-smart older sister for all money questions. No stress, no panic, no judgment. What money question can I help you with today?",
+    text: "Hey! I’m Penny, your money buddy for student life. 😊 I can help you plan a budget, save for something fun, or figure out where your money keeps disappearing. What’s on your mind?",
+    options: ['Plan a budget', 'Save for a goal', 'Where does my money go?', 'Start investing'],
   };
 }
 
@@ -147,6 +150,24 @@ export function isCheckInMessage(text: string): boolean {
     if (list.some((p) => p.toLowerCase() === lower)) return true;
   }
   return false;
+}
+
+export function extractOptions(text: string): { cleanText: string; options: string[] } {
+  if (!text) return { cleanText: '', options: [] };
+  const trailingOptionsMatch = text.match(/(?:(?:\r?\n|\s)*(?:\[([^\]]+)\]))+$/);
+  if (!trailingOptionsMatch) {
+    return { cleanText: text.trim(), options: [] };
+  }
+  const matchStr = trailingOptionsMatch[0];
+  const options: string[] = [];
+  const itemRegex = /\[([^\]]+)\]/g;
+  let m;
+  while ((m = itemRegex.exec(matchStr)) !== null) {
+    const val = m[1].trim();
+    if (val) options.push(val);
+  }
+  const cleanText = text.slice(0, trailingOptionsMatch.index).trim();
+  return { cleanText, options };
 }
 
 export function cleanSentenceOrBubble(s: string): string {
@@ -362,8 +383,12 @@ export function splitAnswerIntoBubbles(text: string): string[] {
     .filter((b) => b.length > 0);
 }
 
-type Message = { role: 'student' | 'coach'; text: string };
-const prompts = ['How do I start a budget?', 'How much should I save?', 'I have student loan debt. Now what?', 'How does investing actually work?'];
+const prompts = [
+  'Can I start a SIP with just ₹1,000 a month?',
+  'Allowance month end tak kaise chalau?',
+  'How do I stop buying random stuff I don’t need?',
+  '35 tak financially free kaise hoon?',
+];
 
 function Coach() {
   const [isOpen, setIsOpen] = useState(false);
@@ -388,9 +413,10 @@ function Coach() {
         saved[0].role === 'coach' &&
         (saved[0].text.includes("What's on your mind today?") ||
           saved[0].text.includes("What’s on your mind today?") ||
-          saved[0].text.includes("Don’t sit there crying"))
+          saved[0].text.includes("Don’t sit there crying") ||
+          saved[0].text.includes("What money question can I help you with today?"))
       ) {
-        return [{ ...saved[0], text: introMsg.text }, ...saved.slice(1)];
+        return [{ ...saved[0], text: introMsg.text, options: introMsg.options }, ...saved.slice(1)];
       }
       return saved;
     }
@@ -817,9 +843,13 @@ function Coach() {
 
       reply = sanitizeCoachReply(reply);
 
+      // Extract trailing bracketed options e.g. [Option 1] [Option 2]
+      const { cleanText, options } = extractOptions(reply);
+      const textToSplit = cleanText || reply;
+
       // Split reply into parts (max 2 sentences per bubble) and deliver sequentially
-      const bubbles = splitAnswerIntoBubbles(reply);
-      const bubblesToDeliver = bubbles.length > 0 ? bubbles : [reply];
+      const bubbles = splitAnswerIntoBubbles(textToSplit);
+      const bubblesToDeliver = bubbles.length > 0 ? bubbles : [textToSplit];
       const currentTurnId = ++activeTurnRef.current;
 
       for (let i = 0; i < bubblesToDeliver.length; i++) {
@@ -830,11 +860,13 @@ function Coach() {
           if (activeTurnRef.current !== currentTurnId) break;
         }
         const part = bubblesToDeliver[i];
+        const isLastBubble = i === bubblesToDeliver.length - 1;
         setMessages((current) => [
           ...current,
           {
             role: 'coach',
             text: part,
+            options: isLastBubble && options.length > 0 ? options : undefined,
           },
         ]);
       }
@@ -1057,6 +1089,21 @@ function Coach() {
                   </div>
                   <div className="penny-msg-bubble">
                     {renderMessageBlocks(message.text)}
+                    {message.options && message.options.length > 0 && (
+                      <div className="penny-action-chips">
+                        {message.options.map((opt, optIdx) => (
+                          <button
+                            key={optIdx}
+                            type="button"
+                            className="penny-action-chip"
+                            onClick={() => sendMessage(opt)}
+                            disabled={busy}
+                          >
+                            <span>{opt}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </Fragment>

@@ -1236,23 +1236,370 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
 
 function parseAmountStr(val: string): number {
   if (!val) return 0;
-  const clean = val.toLowerCase().replace(/,/g, '').trim();
+  const clean = val.toLowerCase().replace(/[₹$rsinr,\s]/g, '').trim();
   if (clean.endsWith('k')) {
     const num = parseFloat(clean.slice(0, -1));
     return isNaN(num) ? 0 : Math.round(num * 1000);
   }
   const num = parseFloat(clean);
-  return isNaN(num) ? 0 : num;
+  return isNaN(num) ? 0 : Math.round(num);
 }
 
 /**
  * Detects real-life conversational budget scenarios and self-introductions,
  * dynamically shaping the dialogue to match the configured persona, tone, and active empathy stage.
  */
-function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSettings): string | null {
-  const q = question.toLowerCase();
+function detectDirectBudgetScenario(
+  question: string,
+  settings: AgentBehaviorSettings,
+  history?: Array<{ role?: string; content?: string; text?: string }>
+): string | null {
+  const q = question.toLowerCase().trim();
   const archetype = detectPersonaArchetype(settings.persona, settings.tone);
   const empathy = Math.max(0, Math.min(10, settings.empathy ?? 7));
+
+  // Extract prior messages cleanly
+  const assistantMsgs: string[] = [];
+  const userMsgs: string[] = [];
+  if (Array.isArray(history)) {
+    for (const h of history) {
+      const role = h.role;
+      const text = (h.content || h.text || '').trim();
+      if (!text) continue;
+      if (role === 'assistant' || role === 'coach') {
+        assistantMsgs.push(text);
+      } else if (role === 'user' || role === 'student') {
+        userMsgs.push(text);
+      }
+    }
+  }
+  const lastAssistant = assistantMsgs.length > 0 ? assistantMsgs[assistantMsgs.length - 1] : '';
+  const lastAssistantLower = lastAssistant.toLowerCase();
+
+  // =========================================================================
+  // MULTI-TURN CONVERSATIONAL FLOW HANDLERS (BASED ON LAST ASSISTANT TURN)
+  // =========================================================================
+
+  // Specific Fund / Stock query guardrail (applicable at any point or when user asks for specific fund)
+  if (
+    q.includes('which fund') ||
+    q.includes('which stock') ||
+    q.includes('recommend a fund') ||
+    q.includes('best mutual fund') ||
+    q.includes('suggest a fund') ||
+    q.includes('konsa fund') ||
+    q.includes('which mutual fund') ||
+    q.includes('which sip')
+  ) {
+    return `I can’t pick specific funds for you, but I can explain what to look for: low costs, how long you can stay invested, and how risky it feels to you. A SEBI-registered advisor can help with specific picks.\n\nYour next step: choose a date right after your allowance or salary arrives and set the SIP to start then. Want help working out what’s left each month after your regular expenses?\n[Help me check what's left] [Plan a budget]`;
+  }
+
+  // --- FLOW 1 MULTI-TURN: SIP With Just ₹1,000 Follow-ups ---
+  if (
+    lastAssistantLower.includes('emergency cushion saved') ||
+    lastAssistantLower.includes('emergency cushion ya bachat jama hai') ||
+    lastAssistantLower.includes('little emergency cushion')
+  ) {
+    const isNo = /^(no\b|nope\b|nah\b|nahi\b|nhi\b|nahi hai\b|zero\b|not yet\b|dont have|don't have|no cushion)/i.test(q);
+    if (isNo) {
+      if (archetype === 'rude_aunty') {
+        return `Pehle chota emergency cushion banao, taaki zaroorat padne par SIP se paisa na nikalna pade! Sharma ji ka beta hamesha pehle cushion rakhta hai, Gupta ji ke bete ki tarah khali haath nahi ghoomta! Shuruwat ke liye ₹500 cushion mein aur ₹500 SIP mein daalo.\n\nExample hisaab: Agar ₹1,000 har mahine 10 saal tak lagao aur lagbhag 12% return mile, toh ₹1.2 lakh lagakar lagbhag ₹2.3 lakh ban sakta hai. Returns fix nahi hote, par consistency se compounding kaam karti hai!\n\nAgla step: Pocket money ya salary aate hi Day 1 pe SIP date set karo. Regular kharche ke baad hisaab lagana hai?\n[Help me check what's left] [Which fund should I pick?]`;
+      }
+      return `Let’s build a small cushion first, so you don’t have to pull money out of your SIP in a pinch. Want to try ₹500 for the cushion and ₹500 for the SIP while you start?\n\nIf you put in ₹1,000 a month for 10 years and it averaged around 12% a year, it could grow to roughly ₹2.3 lakh from ₹1.2 lakh invested. Returns aren’t guaranteed and could be lower, but it shows how small amounts add up.\n\nYour next step: choose a date right after your allowance or salary arrives and set the SIP to start then. Want help working out what’s left each month after your regular expenses?\n[Help me check what's left] [Which fund should I pick?]`;
+    } else {
+      // Yes cushion
+      if (archetype === 'rude_aunty') {
+        return `Shabash! Kam se kam Sharma ji ke bete jaisa kuch dhang ka kaam kiya hai! Ab batao: kisi specific cheez ke liye invest kar rahe ho, jaise laptop, trip, ya long-term wealth? Isse decide hoga kitne saal invest rehna hai.\n\nExample hisaab: Agar ₹1,000 har mahine 10 saal tak lagao aur lagbhag 12% saal ka average return mile, toh lagbhag ₹2.3 lakh ban sakta hai ₹1.2 lakh se. Returns guaranteed nahi hote, par choti amount compounding se badi banti hai.\n\nAgla step: Allowance aate hi next day SIP ki date set kar do. Kya regular kharche ke baad kitna bacha hai check karna hai?\n[Help me check what's left] [Which fund should I pick?]`;
+      }
+      return `Perfect. Are you investing for something specific, like a laptop, a trip or long-term wealth? That helps decide how long to stay invested.\n\nIf you put in ₹1,000 a month for 10 years and it averaged around 12% a year, it could grow to roughly ₹2.3 lakh from ₹1.2 lakh invested. Returns aren’t guaranteed and could be lower, but it shows how small amounts add up.\n\nYour next step: choose a date right after your allowance or salary arrives and set the SIP to start then. Want help working out what’s left each month after your regular expenses?\n[Help me check what's left] [Which fund should I pick?]`;
+    }
+  }
+
+  // --- FLOW 2 MULTI-TURN: Allowance Month End Tak Kaise Chalau Follow-ups ---
+  // Step 2: User gives allowance amount
+  if (
+    lastAssistantLower.includes('kitna allowance milta hai') ||
+    lastAssistantLower.includes('allowance milta hai ghar se')
+  ) {
+    const rawAmt = q.match(/(?:₹|rs\.?|inr)?\s*([0-9.]+\s*k\b|[0-9,]+)/i);
+    const amt = rawAmt ? parseAmountStr(rawAmt[1]) : 5000;
+    if (archetype === 'rude_aunty') {
+      return `Theek hai, ₹${amt.toLocaleString('en-IN')}. Ab wo zaroori kharche batao jo skip nahi ho sakte: mess, travel, recharge wagera. Fuzool kharche mat jodna! Total kitna banta hai?`;
+    }
+    return `Theek hai, ₹${amt.toLocaleString('en-IN')}. Ab fixed kharche batao jo skip nahi ho sakte: mess, travel, recharge, ya kuch aur. Total kitna banta hai?`;
+  }
+
+  // Step 3: User gives fixed expenses -> Build the plan
+  if (
+    lastAssistantLower.includes('fixed kharche batao jo skip nahi ho sakte') ||
+    (lastAssistantLower.includes('mess, travel, recharge') && lastAssistantLower.includes('total kitna banta hai'))
+  ) {
+    const rawAmt = q.match(/(?:₹|rs\.?|inr)?\s*([0-9.]+\s*k\b|[0-9,]+)/i);
+    let fixedAmt = rawAmt ? parseAmountStr(rawAmt[1]) : 2500;
+    // Find allowance from prior turns
+    let totalAllowance = 5000;
+    for (const u of userMsgs) {
+      const match = u.match(/(?:₹|rs\.?|inr)?\s*([0-9.]+\s*k\b|[0-9,]+)/i);
+      if (match) {
+        const val = parseAmountStr(match[1]);
+        if (val > 1000 && val !== fixedAmt) {
+          totalAllowance = val;
+          break;
+        }
+      }
+    }
+    if (fixedAmt >= totalAllowance) {
+      fixedAmt = Math.round(totalAllowance * 0.5);
+    }
+    const leftover = totalAllowance - fixedAmt;
+    const weekly = Math.max(100, Math.floor((leftover - 100) / 4));
+
+    if (archetype === 'rude_aunty') {
+      return `Chalo hisaab dekhte hain. ₹${totalAllowance.toLocaleString('en-IN')} mein se ₹${fixedAmt.toLocaleString('en-IN')} fixed gaya, toh ₹${leftover.toLocaleString('en-IN')} bacha. Isko 4 hafte mein todte hain: ₹${weekly.toLocaleString('en-IN')} har hafte kharche ke liye aur ₹100 emergency ke liye. Sharma ji ka beta isse zyada bacha leta! Jab hafte ka paisa khatam ho jaye, agle Sunday ka wait karna. Kaisa lag raha hai?\n[Outings mein bohot jaata hai] [Jaldi khatam ho gaya toh?] [Theek hai, kaisa shuru karu?]`;
+    }
+    return `Chalo dekhte hain. ₹${totalAllowance.toLocaleString('en-IN')} mein se ₹${fixedAmt.toLocaleString('en-IN')} fixed gaya, toh ₹${leftover.toLocaleString('en-IN')} bacha. Isko 4 hafte mein todte hain: ₹${weekly.toLocaleString('en-IN')} har hafte kharche ke liye aur ₹100 emergency ke liye. Jab hafte ka paisa khatam ho jaye, agle Sunday ka wait karna. Kaisa lag raha hai?\n[Outings mein bohot jaata hai] [Jaldi khatam ho gaya toh?] [Theek hai, kaisa shuru karu?]`;
+  }
+
+  // Step 4: Outings / running out early / agreement
+  if (
+    lastAssistantLower.includes('isko 4 hafte mein todte hain') ||
+    lastAssistantLower.includes('kaisa lag raha hai?')
+  ) {
+    if (q.includes('outing') || q.includes('bahar') || q.includes('dost') || q.includes('party')) {
+      return `Koi baat nahi, outings band nahi karne. Bas ek alag limit rakho, jaise ₹500 mahine ka, aur uske baad no stress.\n\nPehla step: is Sunday ko ₹600 alag UPI ya wallet mein daal do aur sirf wahin se kharch karo. Reminder bhej doon?\n[Remind me on Sunday] [Adjust the plan]`;
+    }
+    if (q.includes('jaldi') || q.includes('khatam') || q.includes('run out') || q.includes('early') || q.includes('tight')) {
+      return `Koi nahi, next week thoda tight rakhte hain. Gaya hua paisa wapas nahi aata, par plan adjust ho sakta hai.\n\nPehla step: is Sunday ko ₹600 alag UPI ya wallet mein daal do aur sirf wahin se kharch karo. Reminder bhej doon?\n[Remind me on Sunday] [Adjust the plan]`;
+    }
+    return `Pehla step: is Sunday ko ₹600 alag UPI ya wallet mein daal do aur sirf wahin se kharch karo. Reminder bhej doon?\n[Remind me on Sunday] [Adjust the plan]`;
+  }
+
+  // Step 5: Allowance reminder confirmation
+  if (
+    lastAssistantLower.includes('reminder bhej doon?') &&
+    (lastAssistantLower.includes('is sunday ko') || lastAssistantLower.includes('alag upi ya wallet'))
+  ) {
+    return `Done! I’ll nudge you on Sunday. Is Sunday se sirf wahi alag account ka amount kharch karna aur jab khatam ho jaye toh agle Sunday ka wait karna. All the best! 😊`;
+  }
+
+  // --- FLOW 3 MULTI-TURN: Stop Buying Random Stuff Follow-ups ---
+  // Step 2: Category pattern response
+  if (
+    lastAssistantLower.includes('what do you usually end up buying: food orders, clothes, gadgets') ||
+    lastAssistantLower.includes('kya fuzool cheez khareedte ho: bahar ka khana, kapde, ya gadgets') ||
+    lastAssistantLower.includes('figure out your pattern first')
+  ) {
+    if (q.includes('food') || q.includes('swiggy') || q.includes('zomato') || q.includes('khana') || q.includes('order')) {
+      return `Ordering often happens when you’re tired or bored, not just hungry. A trick: delete the app’s saved card, so you have to type it in each time. Even that small friction helps.\n\nRoughly how much do you lose to this each month? A rough guess is fine.`;
+    }
+    if (q.includes('clothe') || q.includes('cloth') || q.includes('kapde') || q.includes('shopping') || q.includes('myntra') || q.includes('zara')) {
+      return `Try the 24-hour rule: put it in your cart and wait a full day. If you still want it tomorrow, buy it. Most of the time the urge fades.\n\nRoughly how much do you lose to this each month? A rough guess is fine.`;
+    }
+    if (q.includes('gadget') || q.includes('deal') || q.includes('amazon') || q.includes('electronic') || q.includes('tech')) {
+      return `Unsubscribe from sale alerts and try a ‘wishlist’ note. Add the thing and check it again after a week.\n\nRoughly how much do you lose to this each month? A rough guess is fine.`;
+    }
+    return `Try the 24-hour rule: put it in your cart and wait a full day. If you still want it tomorrow, buy it. Most of the time the urge fades.\n\nRoughly how much do you lose to this each month? A rough guess is fine.`;
+  }
+
+  // Step 3: Amount reframe & fun money
+  if (lastAssistantLower.includes('roughly how much do you lose to this each month')) {
+    const rawAmt = q.match(/(?:₹|rs\.?|inr)?\s*([0-9.]+\s*k\b|[0-9,]+)/i);
+    const X = rawAmt ? parseAmountStr(rawAmt[1]) : 2000;
+    const Y = X * 12;
+    const Z = Math.round((X * 0.5) / 100) * 100 || 500;
+    return `That’s about ₹${X.toLocaleString('en-IN')} a month, which is ₹${Y.toLocaleString('en-IN')} a year. If we gave that a limit, say ₹${Z.toLocaleString('en-IN')} a month of ‘guilt-free fun money’, you could still enjoy shopping without it eating your savings. Sound good?\n\nYour next step: set up a separate ‘fun money’ amount, and when it’s used up, it’s used up. Want me to help you pick a number?\n[Yes, help me pick a number] [Sounds good, I'll stick to this]`;
+  }
+
+  // Step 4: Fun money close
+  if (lastAssistantLower.includes('want me to help you pick a number?')) {
+    return `Your next step: set up a separate ‘fun money’ amount, and when it’s used up, it’s used up. Keep that in a separate wallet or UPI account at the start of the month. You’ve got this! 🙌`;
+  }
+
+  // --- FLOW 4 MULTI-TURN: 35 Tak Financially Free Kaise Hoon Follow-ups ---
+  // Step 2: Meaning explained -> 25x rule of thumb & age question
+  if (
+    lastAssistantLower.includes('tumhare liye iska matlab kya hai: job chhodna, ya bas paise ka tension na hona') ||
+    lastAssistantLower.includes('job chhodna ya bas paise ka tension na hona')
+  ) {
+    return `Ek common rule hai: apne saal ke kharche ka 25 guna jama karo. Agar tumhara kharcha ₹30,000 mahina hai, toh ₹3.6 lakh saal ka, matlab lagbhag ₹90 lakh. Yeh sirf andaaza hai, har kisi ke liye alag hota hai.\n\nAbhi tumhari age kya hai, aur mahine mein kitna bacha sakte ho?`;
+  }
+
+  // Step 3: Age & savings input -> Plan advice & Close
+  if (lastAssistantLower.includes('abhi tumhari age kya hai, aur mahine mein kitna bacha sakte ho')) {
+    return `Abhi sabse bada fayda time hai. Chhoti amount se bhi shuru karo, jaise ₹500 ka SIP. Jitni jaldi shuru karoge, utna zyada compounding kaam karegi.\n\nItna bada number dekhke ghabrao mat. Hum isko chhote steps mein todte hain: pehle emergency fund, phir SIP, phir kamai badhana.\n\nPakka koi nahi bata sakta ki 35 tak ho jayega, kyunki yeh income, kharche aur market par depend karta hai. Par sahi habits se tum kaafi door tak pahunch sakte ho.\n\nPehla step: apne mahine ke kharche likh lo, kyunki wahi tumhara ‘freedom number’ decide karta hai. Chalo saath mein likhte hain?\n[Chalo saath mein likhte hain] [SIP kaise shuru karu?]`;
+  }
+
+  // --- HAPPY PATH (A) MULTI-TURN: Goa Trip on Pocket Money ---
+  // Step 2: Pocket money and spend input
+  if (
+    lastAssistantLower.includes('goa, love that') ||
+    (lastAssistantLower.includes('how much pocket money do you get each month') && lastAssistantLower.includes('gone by month end'))
+  ) {
+    return `Nice, so you’re already leaving about ₹1,000–1,500 unspent each month. That’s a good base. When’s the trip, and how much do you want to have saved for it?`;
+  }
+
+  // Step 3: Target amount and date input
+  if (
+    lastAssistantLower.includes('when’s the trip, and how much do you want to have saved for it') ||
+    lastAssistantLower.includes("when's the trip, and how much do you want to have saved for it")
+  ) {
+    return `Good news: this is very doable. ₹8,000 by March is about ₹1,600 a month. You already have ₹1,000–1,500 spare, so you just need to find ₹100–600 more. Outings and food orders are usually where that extra comes from, so trimming about ₹500 from those would cover it, and you can still go out. Does that sound realistic for you?`;
+  }
+
+  // Step 4: Realistic confirmation -> Give plan & CTA
+  if (lastAssistantLower.includes('does that sound realistic for you')) {
+    return `Perfect! Here’s your Goa plan 🎉\n\nSave: ₹1,600 a month\nFrom: your spare ₹1,000–1,500, plus about ₹500 trimmed from outings\nResult: ₹8,000 by March\n\nOne small step: move ₹1,600 aside on the 1st of every month, before you spend on anything else. Want me to remind you?\n[Remind me on the 1st] [Adjust the plan] [Add more to the goal]`;
+  }
+
+  // Step 5: Goa reminder confirmation
+  if (
+    lastAssistantLower.includes('[remind me on the 1st]') ||
+    (lastAssistantLower.includes('move ₹1,600 aside on the 1st') && lastAssistantLower.includes('remind you'))
+  ) {
+    return `Done! I’ll nudge you on the 1st. If the trip date or amount changes, just tell me and we’ll update the plan together. 😊`;
+  }
+
+  // --- HAPPY PATH (B) MULTI-TURN: Where Does My Money Go ---
+  // Step 2: Income and fixed bills input
+  if (
+    lastAssistantLower.includes('must-pay things like rent, bills and groceries') ||
+    (lastAssistantLower.includes('how much comes in each month') && lastAssistantLower.includes('bills and groceries'))
+  ) {
+    return `Got it, so about ₹10,000 is fixed and ₹10,000 is the flexible part. Where does most of that second half go, and does it usually run out before the month does?`;
+  }
+
+  // Step 3: Flexible spending & tracking fatigue input -> Weekly spending limit plan
+  if (
+    lastAssistantLower.includes('where does most of that second half go') ||
+    lastAssistantLower.includes('run out before the month does')
+  ) {
+    return `Thanks for being so honest, that really helps. Most people feel the same, so we won’t track every rupee. Let me work out something easier...\n\nHere’s the idea: your flexible money is about ₹10,000, which is ₹2,500 a week. Spend it however you like, and when the week’s amount is gone, you wait for Sunday. No logging, just one number to remember. Since the credit card is the pain point, this also means you’re not borrowing to get through the last week. Does that feel doable?`;
+  }
+
+  // Step 4: Doable confirmation -> Final plan & Sunday check-in CTA
+  if (lastAssistantLower.includes('does that feel doable?')) {
+    return `Love it! Here’s your plan 🙌\n\nFixed bills: ₹10,000, paid first\nSpending money: ₹2,500 every Sunday, kept in a separate wallet or UPI account\nCheck-in: a 30-second message from me each Sunday: “How did this week go?”\n\nOne small step: this Sunday, move ₹2,500 into that separate spending account and spend only from it. Want a reminder?\n[Remind me on Sunday] [Change the weekly amount] [Add a savings goal]`;
+  }
+
+  // Step 5: Sunday reminder confirmation
+  if (
+    lastAssistantLower.includes('[remind me on sunday]') ||
+    (lastAssistantLower.includes('move ₹2,500 into that separate spending account') && lastAssistantLower.includes('want a reminder'))
+  ) {
+    return `Done! I’ll message you on Sunday. If a week goes over, no stress, we’ll just adjust the number. 😊`;
+  }
+
+  // =========================================================================
+  // INITIAL STARTER PROMPT TRIGGERS & SPECIFIC QUESTIONS
+  // =========================================================================
+
+  // Question 1: “Can I start a SIP with just ₹1,000 a month?”
+  if (
+    (q.includes('sip') && (q.includes('1,000') || q.includes('1000') || q.includes('1k'))) ||
+    q.includes('can i start a sip with just') ||
+    q.includes('start a sip with just')
+  ) {
+    if (archetype === 'rude_aunty') {
+      return `Haan, bilkul shuru kar sakte ho! Sharma ji ka beta dekho, ₹500 se shuru karke aaj lakho bana chuka hai! ₹1,000 bohot hai shuruwat ke liye. Par suno, pehle sach batao: koi emergency cushion ya bachat jama hai kam se kam ₹2,000–3,000, ya Gupta ji ke bete ki tarah aate hi sab uda dete ho?\n[Emergency cushion jama hai] [Abhi koi cushion nahi hai]`;
+    }
+    return `Yes, you can! 🙌 Many mutual funds let you start a SIP from ₹100–500, so ₹1,000 a month is plenty to begin. The habit of investing every month matters more than the amount at the start. Quick check before we pick: do you have a little emergency cushion saved, even ₹2,000–3,000?\n[Yes, I have an emergency cushion] [No, I don't have a cushion yet]`;
+  }
+
+  // Question 2: “Allowance month end tak kaise chalau?”
+  if (
+    q.includes('allowance month end tak kaise chalau') ||
+    (q.includes('allowance') && q.includes('month end')) ||
+    (q.includes('month end') && q.includes('kaise chalau'))
+  ) {
+    if (archetype === 'rude_aunty') {
+      return `Hai Ram! Month end aate hi haath khali ho jaate hain kya?! Sharma ji ka beta dekho, mahine ke aakhri din bhi bachat bacha ke rakhta hai, aur tum Gupta ji ke bete ki tarah pehle hafte mein hi nawaabi dikha ke baith jaate ho! Pehle sach batao, mahine mein kitna allowance milta hai ghar se?`;
+    }
+    return `Arrey, yeh bohot common hai, tension mat lo! 😊 Pehle batao, tumhe mahine mein kitna allowance milta hai?`;
+  }
+
+  // Question 3: “How do I stop buying random stuff I don’t need?”
+  if (
+    q.includes('stop buying random stuff') ||
+    q.includes('random stuff i don’t need') ||
+    q.includes("random stuff i don't need") ||
+    (q.includes('random stuff') && q.includes('buy'))
+  ) {
+    if (archetype === 'rude_aunty') {
+      return `Hai Ram! Aag lagi hai kya jeb mein jo bina soche samjhe kuch bhi khareed lete ho?! Sharma ji ka beta ek ek cheez soch ke khareedta hai, aur tum Gupta ji ke bete ki tarah shopping apps pe loot macha rahe ho! Pehle ye batao, aakhir kya fuzool cheez khareedte ho: bahar ka khana, kapde, ya gadgets?\n[Food delivery] [Clothes & shopping] [Gadgets & online deals] [Something else]`;
+    }
+    return `That happens to almost everyone, so no guilt here! 😅 Let’s figure out your pattern first. What do you usually end up buying: food orders, clothes, gadgets, or something else?\n[Food delivery] [Clothes & shopping] [Gadgets & online deals] [Something else]`;
+  }
+
+  // Question 4: “35 tak financially free kaise hoon?”
+  if (
+    q.includes('35 tak financially free kaise hoon') ||
+    q.includes('financially free by 35') ||
+    (q.includes('35') && q.includes('financially free')) ||
+    (q.includes('35') && q.includes('financial freedom'))
+  ) {
+    if (archetype === 'rude_aunty') {
+      return `Arey waah! 35 tak financially free hona hai, par abhi tak ek rupaya bachaya nahi! Sharma ji ka beta college se hi compounding samajhta hai aur SIP karta hai, jabki Gupta ji ka beta 35 tak bhi mummy-papa se udhaar mangta hai! Pehle batao, tumhare liye freedom ka matlab kya hai: job chhodna ya paise ka tension na hona?\n[Bas paise ka tension na hona] [Job chhodna / retire early]`;
+    }
+    return `Bahut badhiya goal hai! 🎯 Pehle ek simple cheez: “financially free” ka matlab hota hai ki tumhare investments itna kama lein ki tumhe kaam karna zaroori na ho. Tumhare liye iska matlab kya hai: job chhodna, ya bas paise ka tension na hona?\n[Bas paise ka tension na hona] [Job chhodna / retire early]`;
+  }
+
+  // Happy Path (A) Entry: Goa Trip on pocket money
+  if (
+    (q.includes('goa') && (q.includes('pocket money') || q.includes('trip') || q.includes('save') || q.includes('parents'))) ||
+    q.includes('save for a goa trip')
+  ) {
+    return `Goa, love that! 🌴 Let’s make it happen. To start, how much pocket money do you get each month, and roughly how much of it is gone by month end? Rough numbers are fine.`;
+  }
+
+  // Happy Path (B) Entry: Where does my money go?
+  if (
+    q.includes('where does my money go') ||
+    q.includes('where is my money going') ||
+    q.includes('kaha jaata hai mera paisa')
+  ) {
+    return `Very common one, and no judgement here. 💛 Let’s find out together. How much comes in each month, and roughly how much of it goes on must-pay things like rent, bills and groceries?`;
+  }
+
+  // Specific Fund / Stock query guardrail
+  if (
+    q.includes('which fund') ||
+    q.includes('which stock') ||
+    q.includes('recommend a fund') ||
+    q.includes('best mutual fund') ||
+    q.includes('suggest a fund') ||
+    q.includes('konsa fund')
+  ) {
+    return `I can’t pick specific funds for you, but I can explain what to look for: low costs, how long you can stay invested, and how risky it feels to you. A SEBI-registered advisor can help with specific picks.\n\nYour next step: choose a date right after your allowance or salary arrives and set the SIP to start then. Want help working out what’s left each month after your regular expenses?\n[Help me check what's left] [Plan a budget]`;
+  }
+
+  // Quick Action Chips from Greetings
+  if (q === 'plan a budget' || q === '[plan a budget]') {
+    return `Let’s build your budget! 📊 To start, how much comes in each month (pocket money or salary), and roughly how much goes toward fixed costs like rent, mess, or recharge?`;
+  }
+  if (q === 'save for a goal' || q === '[save for a goal]') {
+    return `Awesome! Saving for something specific is the best motivator. 🎯 What are you saving for, how much does it cost, and when do you need it by?`;
+  }
+  if (q === 'start investing' || q === '[start investing]') {
+    return `Excited to help you start investing! 📈 The easiest and smartest way for students is a mutual fund SIP starting from ₹500 or ₹1,000 a month. Want to see how a ₹1,000 SIP grows over time?\n[Can I start a SIP with just ₹1,000 a month?] [Tell me more about SIPs]`;
+  }
+  if (q === 'adjust the plan' || q === '[adjust the plan]') {
+    return `No problem at all! What would you like to adjust: the monthly savings amount, the timeline, or the target goal?`;
+  }
+  if (q === 'add more to the goal' || q === '[add more to the goal]') {
+    return `Love the ambition! How much more would you like to add to your goal?`;
+  }
+  if (q === 'change the weekly amount' || q === '[change the weekly amount]') {
+    return `Sure thing! What weekly spending number feels more comfortable for your routine?`;
+  }
+  if (q === 'add a savings goal' || q === '[add a savings goal]') {
+    return `Great move! Tell me what you'd like to save for and how much you're aiming for.`;
+  }
+  if (q === 'remind me on the 1st' || q === '[remind me on the 1st]') {
+    return `Done! I’ll nudge you on the 1st. If the trip date or amount changes, just tell me and we’ll update the plan together. 😊`;
+  }
+  if (q === 'remind me on sunday' || q === '[remind me on sunday]') {
+    return `Done! I’ll message you on Sunday. If a week goes over, no stress, we’ll just adjust the number. 😊`;
+  }
 
   // Pattern 0: User asks for introduction / name / who are you
   if (
@@ -1823,15 +2170,15 @@ export function generateCoachResponse(
     return sanitizeCoachReply(getHandoverResponse(settings));
   }
 
-  // 2. Check for off-topic / irrelevant query
-  if (isOffTopicQuery(question)) {
-    return sanitizeCoachReply(getOffTopicResponse(settings));
-  }
-
-  // 2. Check for direct interactive budget scenario in the active persona
-  const scenarioMatch = detectDirectBudgetScenario(question, settings);
+  // 2. Check for direct interactive budget scenario or active conversational flow
+  const scenarioMatch = detectDirectBudgetScenario(question, settings, history);
   if (scenarioMatch) {
     return sanitizeCoachReply(scenarioMatch);
+  }
+
+  // 3. Check for off-topic / irrelevant query
+  if (isOffTopicQuery(question)) {
+    return sanitizeCoachReply(getOffTopicResponse(settings));
   }
 
   const archetype = detectPersonaArchetype(settings.persona, settings.tone);
