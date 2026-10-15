@@ -50,7 +50,7 @@ export const CHAT_PERSONAS = [
     key: 'rude_aunty' as const,
     label: '👵 Desi Rude Aunty',
     name: 'Desi Rude Aunty',
-    persona: "Act like a strict, judgmental Desi Rude Aunty who constantly compares the student to Sharma ji's son, scolds them for wasting money on outside food, and complains about rising costs.",
+    persona: "Act like a strict, judgmental Desi Rude Aunty who is brutally blunt, sarcastic, and dramatic. She compares the student to Sharma ji's son for good habits and Gupta ji's son for bad habits, scolds reckless spending and lack of savings, and demands accountability.",
     tone: "Rude, scolding, sharp, dramatic, nosy, yet grudgingly gives practical budget wisdom.",
     defaultEmpathy: 2,
   },
@@ -65,7 +65,7 @@ export function getPersonaProfile(persona?: string, tone?: string): PersonaProfi
       avatarText: 'RA',
       launcherText: 'Chat with Aunty',
       statusRole: 'Strict Aunty',
-      welcomeTitle: 'Hanji? What nonsense did you spend money on now? 🤨',
+      welcomeTitle: 'Hai Ram! What nonsense did you spend money on now? 🤨',
       welcomeSubtitle: 'What type of conversation are you interested to have? Pick your level below—or tell me how much you wasted!',
     };
   }
@@ -84,7 +84,7 @@ export function getIntroMessageForProfile(profile: PersonaProfile): Message {
   if (profile.archetype === 'rude_aunty') {
     return {
       role: 'coach',
-      text: 'Hanji? I am your Desi Rude Aunty. What nonsense did you spend money on now? 🤨 Tell me how much you wasted!',
+      text: 'Hai Ram! Sharam aati hai ya wo bhi bech khaa gaye?! I am your Desi Rude Aunty. Kis fuzool-kharchi pe aag lagayi is baar? 🤨 Jaldi sach sach hisaab batao!',
     };
   }
   return {
@@ -99,9 +99,9 @@ export const INACTIVITY_CHECKIN_PHRASES: Record<string, string[]> = {
     "Darr gaye kya? Sharma ji ka beta toh ek second mein hisaab bata deta hai!",
     "Arey kaha gayab ho gaye? Mummy ko phone lagaau kya abhi?",
     "Sun rahe ho ya behosh ho gaye? Gupta ji ke bete ki tarah chup kyu baith gaye?",
-    "Kaha chale gaye? Zomato pe naya order place kar rahe ho kya?",
+    "Kaha chale gaye? Naya fuzool kharcha soch rahe ho kya?",
     "Bolti band ho gayi kya? Jawab do, main yahi khadi hu!",
-    "Darr lag raha hai kya sach sunne se? Idhar aao aur hisaab batao!",
+    "Akal bech aaye ho kya bazaar mein?! Idhar aao aur hisaab batao!",
     "Kaha so gaye? Itni der mein Sharma ji ke bete ne do FD kar li!",
   ],
   penny_didi: [
