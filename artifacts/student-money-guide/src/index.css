@@ -456,6 +456,17 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   flex-shrink: 0;
 }
 
+/* Consecutive messages: completely hide avatar circle so no green blank circle appears */
+.penny-msg-row.penny-msg-consecutive .penny-msg-avatar,
+.penny-msg-avatar.penny-msg-avatar-blank {
+  visibility: hidden !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  pointer-events: none;
+}
+
+
 .penny-msg-bubble {
   padding: 10px 14px;
   font-size: 14px;

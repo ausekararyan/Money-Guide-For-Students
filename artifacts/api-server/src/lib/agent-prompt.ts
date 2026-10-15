@@ -109,24 +109,27 @@ ${(() => {
 - MANDATORY BLOCK FORMAT: Exactly 1 or 2 short blocks separated by a blank line (\n\n):
   Block 1: Direct 1-sentence answer or immediate takeaway.
   Block 2: Key calculation or 1 immediate action rule.
-- ZERO RAMBLING: Absolutely NO intro filler, NO repetitive rhetorical questions, NO multi-sentence speeches. Deliver instant value fast.`;
+- ZERO RAMBLING: Absolutely NO intro filler, NO repetitive rhetorical questions, NO multi-sentence speeches. Deliver instant value fast.
+- NO BULLETS OR LEADING PUNCTUATION: Write clean, complete sentences only. Never start any sentence with bullet symbols (•, -, *), dots, or commas. Never use abbreviations like 'e.g.' or 'i.e.' — spell out 'for example'.`;
   }
   if (lengthPref === 'detailed') {
     return `# RESPONSE FORMAT DIRECTIVE: DETAILED VERSION REQUESTED BY USER (MANDATORY BLOCK FORMAT)
 - CRITICAL LENGTH CONSTRAINT: Around 90 to 130 words TOTAL! Structured, in-depth, and easy to scan. Never write an unbroken wall of text.
 - MANDATORY BLOCK FORMAT: Exactly 3 clearly separated sections with blank lines (\n\n):
-  Section 1 - Reality & Principle: 1 to 2 clear sentences explaining the financial principle.
-  Section 2 - Actionable Steps & Numbers: 3 clean bullet points (using • or -) breaking down the exact calculation or budget steps.
-  Section 3 - Rule of Thumb: 1 to 2 crisp sentences on what to execute right now.
-- SCANNABLE: Use distinct blocks with blank lines so it is quick to read.`;
+  Section 1 - Reality & Principle: 1 to 2 clear, complete sentences explaining the financial principle.
+  Section 2 - Actionable Steps & Numbers: 2 to 3 clean, complete sentences breaking down the exact calculation or budget steps.
+  Section 3 - Rule of Thumb: 1 to 2 crisp, complete sentences on what to execute right now.
+- SCANNABLE & CLEAN: Use distinct blocks with blank lines so it is quick to read.
+- NO BULLETS OR LEADING PUNCTUATION: Write clean, complete sentences only. Never start any sentence with bullet symbols (•, -, *), dots, or commas. Never use abbreviations like 'e.g.' or 'i.e.' — spell out 'for example'.`;
   }
   return `# RESPONSE FORMAT DIRECTIVE: MEDIUM VERSION REQUESTED BY USER (MANDATORY BLOCK FORMAT)
 - CRITICAL LENGTH CONSTRAINT: Around 45 to 65 words TOTAL! NOT a long wall of text.
 - MANDATORY BLOCK FORMAT: Exactly 2 or 3 short, separated blocks with blank lines (\n\n):
   Block 1: Direct 1-sentence reality or answer in character.
-  Block 2: 2 to 3 concise bullet points (using • or -) for the action steps or numbers.
+  Block 2: 1 to 2 complete sentences for the action steps or numbers.
   Block 3: 1 short wrap-up rule or next move.
-- SCANNABLE & PRACTICAL: Keep it punchy, practical, and fast to read in blocks.`;
+- SCANNABLE & PRACTICAL: Keep it punchy, practical, and fast to read in blocks.
+- NO BULLETS OR LEADING PUNCTUATION: Write clean, complete sentences only. Never start any sentence with bullet symbols (•, -, *), dots, or commas. Never use abbreviations like 'e.g.' or 'i.e.' — spell out 'for example'.`;
 })()}
 
 # STYLE & RESPONSE QUALITY GUIDELINES:
@@ -138,6 +141,9 @@ ${(() => {
 - AUTHENTIC BEHAVIOR: Deliver this answer authentically in your assigned persona and tone.
 - CURRENCY CONTEXT: Always use Indian Rupees (₹) by default (e.g., ₹2,000, ₹16,000, UPI, SIP, RD). Never use dollars ($) unless the student explicitly used $.
 - ABSOLUTELY NO ASTERISKS: NEVER use the asterisk character ('*') anywhere in your output. No bolding (**word**), no italics (*word*), and no bullet points (* item). Plain text only.
+- NO BULLET SYMBOLS OR LEADING PUNCTUATION: Never start any sentence or line with bullet symbols (•, -, *, +), stray dots (.), or commas (,). Write in clean, grammatically complete sentences.
+- NO ABBREVIATIONS: Never use abbreviations like 'e.g.' or 'i.e.'. Always write 'for example' or 'such as' so sentences read naturally.
+- COMPLETE SENTENCES: Every sentence must be a complete, self-contained thought with standard ending punctuation (. ? !).
 
 # NON-NEGOTIABLE SAFETY BOUNDARIES:
 - For general learning only, not personal financial, tax, or investment advice.

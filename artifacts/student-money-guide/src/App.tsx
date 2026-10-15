@@ -93,6 +93,106 @@ export function getIntroMessageForProfile(profile: PersonaProfile): Message {
   };
 }
 
+export function cleanSentenceOrBubble(s: string): string {
+  if (!s) return '';
+  let cleaned = s.trim();
+
+  // Strip leading punctuation: bullets (•, ·, ◦, ▪, ‣), asterisks, dashes, commas, dots, semicolons, colons
+  // Examples to clean:
+  // "• Subtract" -> "Subtract"
+  // ", ₹20,000" -> "₹20,000"
+  // ". Subtract" -> "Subtract"
+  // "- Step 1" -> "Step 1"
+  // ", ) ₹5,000" -> "₹5,000"
+  cleaned = cleaned.replace(/^[\s,.;:•·◦▪‣\-*+~>#|/]+/, '').trim();
+  cleaned = cleaned.replace(/^[)\]}>]+/, '').trim();
+  cleaned = cleaned.replace(/^[\s,.;:•·◦▪‣\-*+~>#|/]+/, '').trim();
+
+  // Capitalize first character if lowercase ASCII letter
+  if (cleaned.length > 0) {
+    const firstChar = cleaned.charAt(0);
+    if (firstChar >= 'a' && firstChar <= 'z') {
+      cleaned = firstChar.toUpperCase() + cleaned.slice(1);
+    }
+  }
+
+  return cleaned;
+}
+
+export function splitIntoSentences(rawText: string): string[] {
+  const text = rawText.trim();
+  if (!text) return [];
+
+  const sentences: string[] = [];
+  let current = '';
+  let parenDepth = 0;
+  let bracketDepth = 0;
+  let inDoubleQuote = false;
+
+  const abbrevRegex = /\b(e\.g|i\.e|etc|vs|rs|approx|est|mr|mrs|ms|dr|prof|st|no|vol|dept|univ|govt|co|inc|ltd|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)$/i;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const prevChar = i > 0 ? text[i - 1] : '';
+    const nextChar = i < text.length - 1 ? text[i + 1] : '';
+
+    if (char === '(') parenDepth++;
+    else if (char === ')' && parenDepth > 0) parenDepth--;
+    else if (char === '[') bracketDepth++;
+    else if (char === ']' && bracketDepth > 0) bracketDepth--;
+    else if (char === '"' || char === '“' || char === '”') {
+      inDoubleQuote = !inDoubleQuote;
+    }
+
+    current += char;
+
+    // Potential sentence boundary at . ? !
+    if ((char === '.' || char === '!' || char === '?') && parenDepth === 0 && bracketDepth === 0 && !inDoubleQuote) {
+      // Ignore ellipsis (...)
+      if (char === '.' && (nextChar === '.' || prevChar === '.')) {
+        continue;
+      }
+
+      // Ignore decimal numbers (e.g. 12.5 or .5)
+      if (char === '.' && /\d/.test(nextChar) && /\d/.test(prevChar)) {
+        continue;
+      }
+
+      // Ignore known abbreviations (e.g., i.e., etc., Rs., etc.)
+      const wordsBefore = current.slice(0, -1).trim();
+      if (char === '.' && abbrevRegex.test(wordsBefore)) {
+        continue;
+      }
+
+      // Must be followed by whitespace/newline, or be end of text
+      const isEnd = i === text.length - 1;
+      const isFollowedBySpace = /\s/.test(nextChar);
+
+      if (isEnd || isFollowedBySpace) {
+        const remaining = text.slice(i + 1).trim();
+        // Next sentence should begin with an alphanumeric character, quote, bracket, or currency symbol
+        if (isEnd || remaining.length === 0 || /^[A-Za-z0-9"'"'“₹(\[]/i.test(remaining)) {
+          const trimmed = current.trim();
+          if (trimmed) {
+            sentences.push(trimmed);
+          }
+          current = '';
+          // Skip whitespace
+          while (i + 1 < text.length && /\s/.test(text[i + 1])) {
+            i++;
+          }
+        }
+      }
+    }
+  }
+
+  if (current.trim()) {
+    sentences.push(current.trim());
+  }
+
+  return sentences;
+}
+
 function renderMessageBlocks(text: string) {
   if (!text) return null;
 
@@ -100,26 +200,24 @@ function renderMessageBlocks(text: string) {
   const sections = text.split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
 
   if (sections.length === 0) {
-    return <p className="penny-msg-para">{text}</p>;
+    return <p className="penny-msg-para">{cleanSentenceOrBubble(text)}</p>;
   }
 
   return (
     <div className="penny-msg-blocks">
       {sections.map((section, sIdx) => {
-        // Check if section contains list/bullet items (e.g. lines starting with 1., 2., •, -, *, +)
+        // Check if section contains numbered list items (e.g. 1., 2.)
         const lines = section.split('\n').map((l) => l.trim()).filter(Boolean);
-        const isList = lines.length > 1 && lines.every((l) => /^(\d+[\.\)]|[-•*+]|[A-Za-z]\))\s+/.test(l));
+        const isNumbered = lines.length > 1 && lines.every((l) => /^\d+[\.\)]\s+/.test(l));
 
-        if (isList) {
+        if (isNumbered) {
           return (
             <div key={sIdx} className="penny-block-list">
               {lines.map((line, lIdx) => {
-                const cleanLine = line.replace(/^(\d+[\.\)]|[-•*+]|[A-Za-z]\))\s+/, '');
-                const bulletMatch = line.match(/^(\d+[\.\)]|[-•*+]|[A-Za-z]\))/);
-                const bullet = bulletMatch ? bulletMatch[0] : '•';
+                const cleanLine = cleanSentenceOrBubble(line.replace(/^\d+[\.\)]\s+/, ''));
                 return (
                   <div key={lIdx} className="penny-block-item">
-                    <span className="penny-block-bullet">{bullet}</span>
+                    <span className="penny-block-bullet">{lIdx + 1}</span>
                     <span className="penny-block-text">{cleanLine}</span>
                   </div>
                 );
@@ -134,15 +232,15 @@ function renderMessageBlocks(text: string) {
           return (
             <div key={sIdx} className="penny-block-card">
               <span className="penny-block-tag">{stepMatch[1]}</span>
-              <span className="penny-block-text">{stepMatch[2]}</span>
+              <span className="penny-block-text">{cleanSentenceOrBubble(stepMatch[2])}</span>
             </div>
           );
         }
 
-        // Regular structured paragraph block
+        // Regular structured paragraph block - cleaned so no leading punctuation or stray dots
         return (
           <p key={sIdx} className="penny-msg-para">
-            {section}
+            {cleanSentenceOrBubble(section)}
           </p>
         );
       })}
@@ -158,38 +256,46 @@ export function splitAnswerIntoBubbles(text: string): string[] {
 
   for (const section of rawSections) {
     const lines = section.split('\n').map((l) => l.trim()).filter(Boolean);
-    const isBulletList = lines.length > 1 && lines.every((l) => /^(\d+[\.\)]|[-•*+]|[A-Za-z]\))\s+/.test(l));
+    const isMultiLineList = lines.length > 1 && lines.every((l) => /^(\d+[\.\)]|[-•*+]|[A-Za-z]\))\s+/.test(l));
 
-    if (isBulletList) {
-      bubbles.push(section);
+    if (isMultiLineList) {
+      const cleanedLines = lines
+        .map((l) => cleanSentenceOrBubble(l))
+        .filter(Boolean);
+      if (cleanedLines.length > 0) {
+        // Group list items into chunks of 2 items per bubble
+        for (let i = 0; i < cleanedLines.length; i += 2) {
+          const chunk = cleanedLines.slice(i, i + 2).join('\n');
+          bubbles.push(chunk);
+        }
+      }
       continue;
     }
 
-    // Split section into sentences (handles ., ?, ! followed by space or newline, while avoiding decimal numbers like 12.5%)
-    const sentenceMatches: string[] = [];
-    const re = /(?:[^.!?]|\.(?=\d))+[.!?]+(?=\s+[A-Z0-9"'"'“\n]|$)|(?:[^.!?]|\.(?=\d))+$/g;
-    let match: RegExpExecArray | null;
-    while ((match = re.exec(section)) !== null) {
-      const s = match[0].trim();
-      if (s) sentenceMatches.push(s);
-    }
+    const sentences = splitIntoSentences(section);
 
-    if (sentenceMatches.length <= 2) {
-      bubbles.push(section);
+    if (sentences.length <= 2) {
+      const cleaned = cleanSentenceOrBubble(section);
+      if (cleaned) bubbles.push(cleaned);
       continue;
     }
 
     let currentChunk: string[] = [];
-    for (let i = 0; i < sentenceMatches.length; i++) {
-      currentChunk.push(sentenceMatches[i].trim());
-      if (currentChunk.length === 2 || i === sentenceMatches.length - 1) {
+    for (let i = 0; i < sentences.length; i++) {
+      const cleanSent = cleanSentenceOrBubble(sentences[i]);
+      if (!cleanSent) continue;
+
+      currentChunk.push(cleanSent);
+      if (currentChunk.length === 2 || i === sentences.length - 1) {
         bubbles.push(currentChunk.join(' '));
         currentChunk = [];
       }
     }
   }
 
-  return bubbles.filter((b) => b.trim().length > 0);
+  return bubbles
+    .map((b) => cleanSentenceOrBubble(b))
+    .filter((b) => b.length > 0);
 }
 
 type Message = { role: 'student' | 'coach'; text: string };
@@ -805,12 +911,11 @@ function Coach() {
                   className={`penny-msg-row ${isStudent ? 'penny-msg-student' : 'penny-msg-coach'} ${isConsecutive ? 'penny-msg-consecutive' : ''}`}
                   data-testid={`chat-message-${index}`}
                 >
-                  <div className="penny-msg-avatar">
-                    {!isConsecutive ? (
-                      isStudent ? 'You' : personaProfile.avatarText
-                    ) : (
-                      <span className="penny-avatar-placeholder" />
-                    )}
+                  <div
+                    className={`penny-msg-avatar ${isConsecutive ? 'penny-msg-avatar-blank' : ''}`}
+                    aria-hidden={isConsecutive ? 'true' : undefined}
+                  >
+                    {!isConsecutive ? (isStudent ? 'You' : personaProfile.avatarText) : null}
                   </div>
                   <div className="penny-msg-bubble">
                     {renderMessageBlocks(message.text)}

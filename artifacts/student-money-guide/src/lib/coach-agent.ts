@@ -41,16 +41,22 @@ export function getEmpathyStageIndex(level: number): number {
 }
 
 /**
- * Strips all asterisks, collapses newlines into a single space, and ensures ONE paragraph max.
+ * Strips all asterisks, removes bullet dots/symbols from line starts, and normalizes paragraphs.
  */
 export function sanitizeCoachReply(raw: string): string {
   if (!raw) return "";
   // 1. Remove all asterisks (no markdown bold, italics, bullets, roleplay markers)
   let text = raw.replace(/\*/g, "");
-  // 2. Collapse line breaks into single spaces to ensure ONE paragraph max
-  text = text.replace(/[\r\n]+/g, " ").trim();
-  // 3. Collapse multiple spaces into one space
-  text = text.replace(/\s{2,}/g, " ");
+  // 2. Remove leading bullet symbols (•, ·, ◦, ▪, ‣) or stray dashes/dots at the start of lines
+  text = text.replace(/^[ \t]*[•·◦▪‣\-*+~>#|]+[ \t]*/gm, "");
+  // 3. Normalize line breaks: keep double newlines for block paragraphs, collapse excessive newlines
+  text = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  text = text.replace(/\n{3,}/g, "\n\n").trim();
+  // 4. Clean stray spaces on lines
+  text = text
+    .split('\n')
+    .map((line) => line.replace(/[ \t]{2,}/g, " ").trim())
+    .join('\n');
   return text;
 }
 
@@ -262,23 +268,26 @@ export function buildSystemPrompt(settings: AgentBehaviorSettings): string {
 - MANDATORY BLOCK FORMAT: Exactly 1 or 2 short blocks separated by a blank line (\n\n):
   Block 1: Direct 1-sentence answer or immediate takeaway.
   Block 2: Key calculation or 1 immediate action rule.
-- ZERO RAMBLING: Absolutely NO intro filler, NO repetitive rhetorical questions, NO multi-sentence speeches. Deliver instant value fast.`;
+- ZERO RAMBLING: Absolutely NO intro filler, NO repetitive rhetorical questions, NO multi-sentence speeches. Deliver instant value fast.
+- NO BULLETS OR LEADING PUNCTUATION: Write clean, complete sentences only. Never start any sentence with bullet symbols (•, -, *), dots, or commas. Never use abbreviations like 'e.g.' or 'i.e.' — spell out 'for example'.`;
   } else if (lengthPref === 'detailed') {
     lengthDirective = `# RESPONSE FORMAT DIRECTIVE: DETAILED VERSION SELECTED BY USER (MANDATORY BLOCK FORMAT)
 - CRITICAL LENGTH CONSTRAINT: Around 90 to 130 words TOTAL! Structured, in-depth, and easy to scan. Never write an unbroken wall of text.
 - MANDATORY BLOCK FORMAT: Exactly 3 clearly separated sections with blank lines (\n\n):
-  Section 1 - Reality & Principle: 1 to 2 clear sentences explaining the financial principle.
-  Section 2 - Actionable Steps & Numbers: 3 clean bullet points (using • or -) breaking down the exact calculation or budget steps.
-  Section 3 - Rule of Thumb: 1 to 2 crisp sentences on what to execute right now.
-- SCANNABLE: Use distinct blocks with blank lines so it is quick to read.`;
+  Section 1 - Reality & Principle: 1 to 2 clear, complete sentences explaining the financial principle.
+  Section 2 - Actionable Steps & Numbers: 2 to 3 clean, complete sentences breaking down the exact calculation or budget steps.
+  Section 3 - Rule of Thumb: 1 to 2 crisp, complete sentences on what to execute right now.
+- SCANNABLE & CLEAN: Use distinct blocks with blank lines so it is quick to read.
+- NO BULLETS OR LEADING PUNCTUATION: Write clean, complete sentences only. Never start any sentence with bullet symbols (•, -, *), dots, or commas. Never use abbreviations like 'e.g.' or 'i.e.' — spell out 'for example'.`;
   } else {
     lengthDirective = `# RESPONSE FORMAT DIRECTIVE: MEDIUM VERSION SELECTED BY USER (MANDATORY BLOCK FORMAT)
 - CRITICAL LENGTH CONSTRAINT: Around 45 to 65 words TOTAL! NOT a long wall of text.
 - MANDATORY BLOCK FORMAT: Exactly 2 or 3 short, separated blocks with blank lines (\n\n):
   Block 1: Direct 1-sentence reality or answer in character.
-  Block 2: 2 to 3 concise bullet points (using • or -) for the action steps or numbers.
+  Block 2: 1 to 2 complete sentences for the action steps or numbers.
   Block 3: 1 short wrap-up rule or next move.
-- SCANNABLE & PRACTICAL: Keep it punchy, practical, and fast to read in blocks.`;
+- SCANNABLE & PRACTICAL: Keep it punchy, practical, and fast to read in blocks.
+- NO BULLETS OR LEADING PUNCTUATION: Write clean, complete sentences only. Never start any sentence with bullet symbols (•, -, *), dots, or commas. Never use abbreviations like 'e.g.' or 'i.e.' — spell out 'for example'.`;
   }
 
   return `# MANDATORY ROLEPLAY & PERSONA DIRECTIVE:
@@ -372,6 +381,9 @@ ${lengthDirective}
 - AUTHENTIC BEHAVIOR: Deliver this answer authentically in your assigned persona and tone.
 - CURRENCY CONTEXT: Always use Indian Rupees (₹) by default (e.g., ₹2,000, ₹16,000, UPI, SIP, RD). Never use dollars ($) unless the student explicitly used $.
 - ABSOLUTELY NO ASTERISKS: NEVER use the asterisk character ('*') anywhere in your output. No bolding (**word**), no italics (*word*), and no bullet points (* item). Plain text only.
+- NO BULLET SYMBOLS OR LEADING PUNCTUATION: Never start any sentence or line with bullet symbols (•, -, *, +), stray dots (.), or commas (,). Write in clean, grammatically complete sentences.
+- NO ABBREVIATIONS: Never use abbreviations like 'e.g.' or 'i.e.'. Always write 'for example' or 'such as' so sentences read naturally.
+- COMPLETE SENTENCES: Every sentence must be a complete, self-contained thought with standard ending punctuation (. ? !).
 
 # NON-NEGOTIABLE SAFETY BOUNDARIES:
 - For general learning only, not personal financial, tax, or investment advice.

@@ -518,16 +518,22 @@ function detectDetailedTopic(query: string): { topicId: TopicId; specificSubject
 }
 
 /**
- * Strips all asterisks, collapses newlines into a single space, and ensures ONE paragraph max.
+ * Strips all asterisks, removes bullet dots/symbols from line starts, and normalizes paragraphs.
  */
 export function sanitizeCoachReply(raw: string): string {
   if (!raw) return "";
   // 1. Remove all asterisks (no markdown bold, italics, bullets, roleplay markers)
   let text = raw.replace(/\*/g, "");
-  // 2. Collapse line breaks into single spaces to ensure ONE paragraph max
-  text = text.replace(/[\r\n]+/g, " ").trim();
-  // 3. Collapse multiple spaces into one space
-  text = text.replace(/\s{2,}/g, " ");
+  // 2. Remove leading bullet symbols (•, ·, ◦, ▪, ‣) or stray dashes/dots at the start of lines
+  text = text.replace(/^[ \t]*[•·◦▪‣\-*+~>#|]+[ \t]*/gm, "");
+  // 3. Normalize line breaks: keep double newlines for block paragraphs, collapse excessive newlines
+  text = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  text = text.replace(/\n{3,}/g, "\n\n").trim();
+  // 4. Clean stray spaces on lines
+  text = text
+    .split('\n')
+    .map((line) => line.replace(/[ \t]{2,}/g, " ").trim())
+    .join('\n');
   return text;
 }
 
