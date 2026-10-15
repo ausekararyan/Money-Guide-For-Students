@@ -66,10 +66,10 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   gap: 10px;
   padding: 11px 20px 11px 13px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #245242 0%, #173c34 100%);
-  color: #fff9eb;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 10px 30px rgba(23, 60, 52, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
+  background: linear-gradient(135deg, #F89925 0%, #E08518 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 30px rgba(248, 153, 37, 0.32), 0 2px 8px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   font-size: 15.5px;
@@ -80,8 +80,8 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 .penny-launcher:hover {
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 14px 38px rgba(23, 60, 52, 0.36);
-  background: linear-gradient(135deg, #2b614e 0%, #1b453b 100%);
+  box-shadow: 0 14px 38px rgba(248, 153, 37, 0.45);
+  background: linear-gradient(135deg, #ffa834 0%, #E08518 100%);
 }
 
 .penny-launcher:active {
@@ -92,8 +92,8 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #d8ecdf;
-  color: #1e5241;
+  background: #fff3e2;
+  color: #a55a06;
   font-size: 13px;
   font-weight: 800;
   display: flex;
@@ -108,19 +108,19 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   height: 9px;
   border-radius: 50%;
   background: #22c55e;
-  border: 2px solid #173c34;
+  border: 2px solid #E08518;
   position: absolute;
   bottom: -1px;
   right: -1px;
 }
 
 .penny-launcher-text {
-  color: #fff9eb;
+  color: #ffffff;
   white-space: nowrap;
 }
 
 .penny-launcher-sparkle {
-  color: #e59e75;
+  color: #fff2db;
   animation: pennyTwinkle 2.5s infinite;
 }
 
@@ -131,9 +131,9 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   height: min(720px, calc(100vh - 40px));
   max-height: calc(100vh - 36px);
   background: #ffffff;
-  border: 1px solid #d5e3da;
+  border: 1px solid #fae7cf;
   border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(23, 60, 52, 0.22), 0 4px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 20px 50px rgba(224, 133, 24, 0.2), 0 4px 16px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -143,12 +143,12 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 /* Header */
 .penny-chat-header {
   padding: 11px 14px;
-  background: linear-gradient(135deg, #204b3e 0%, #173c34 100%);
+  background: linear-gradient(135deg, #F89925 0%, #E08518 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   flex-shrink: 0;
 }
 
@@ -163,8 +163,8 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #d8ecdf;
-  color: #1e5241;
+  background: #fff3e2;
+  color: #a55a06;
   font-size: 11.5px;
   font-weight: 800;
   display: flex;
@@ -179,7 +179,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   height: 8px;
   border-radius: 50%;
   background: #22c55e;
-  border: 2px solid #173c34;
+  border: 2px solid #E08518;
   position: absolute;
   bottom: 0;
   right: 0;
@@ -198,7 +198,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 .penny-header-status {
   font-size: 11.5px;
-  color: #b7dfcf;
+  color: #fff4e5;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -211,7 +211,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   padding: 0;
   margin: 0;
   font-size: 11.5px;
-  color: #b7dfcf;
+  color: #fff4e5;
   font-weight: 500;
   cursor: pointer;
   display: inline-flex;
@@ -264,8 +264,8 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   align-items: center;
   gap: 4px;
   padding: 7px 12px;
-  background: #f7f9f7;
-  border-bottom: 1px solid #e5ece6;
+  background: #fdfaf6;
+  border-bottom: 1px solid #f2e6d6;
   overflow-x: auto;
   white-space: nowrap;
   flex-shrink: 0;
@@ -276,16 +276,16 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.6px;
-  color: #728c81;
+  color: #8c735d;
   margin-right: 2px;
 }
 
 .penny-stage-pill {
   padding: 3px 7px;
   border-radius: 6px;
-  border: 1px solid #dbe6de;
+  border: 1px solid #ebd9c4;
   background: #ffffff;
-  color: #4a675a;
+  color: #6e543e;
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
@@ -293,20 +293,20 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-stage-pill:hover {
-  background: #edf5f0;
-  border-color: #bad3c3;
-  color: #173c34;
+  background: #fff4e5;
+  border-color: #f8c98c;
+  color: #402a16;
 }
 
 .penny-stage-pill-active {
-  background: #204b3e;
-  border-color: #204b3e;
+  background: #F89925;
+  border-color: #E08518;
   color: #ffffff;
 }
 
 .penny-stage-pill-active:hover {
-  background: #173c34;
-  border-color: #173c34;
+  background: #E08518;
+  border-color: #c97108;
   color: #ffffff;
 }
 
@@ -325,7 +325,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   flex: 1;
   overflow-y: auto;
   padding: 14px 14px;
-  background: #f8faf8;
+  background: #fdfbf7;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -337,18 +337,18 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   text-align: center;
   padding: 18px 12px 14px;
   background: #ffffff;
-  border: 1px solid #e1ebe3;
+  border: 1px solid #f2e2cf;
   border-radius: 14px;
   margin-bottom: 4px;
-  box-shadow: 0 2px 8px rgba(23, 60, 52, 0.03);
+  box-shadow: 0 2px 8px rgba(224, 133, 24, 0.05);
 }
 
 .penny-welcome-avatar {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #d8ecdf;
-  color: #1e5241;
+  background: #fff3e2;
+  color: #a55a06;
   font-size: 17px;
   font-weight: 800;
   display: inline-flex;
@@ -362,14 +362,14 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   position: absolute;
   top: -2px;
   right: -4px;
-  color: #e59e75;
+  color: #F89925;
 }
 
 .penny-welcome-card h3 {
   margin: 0 0 6px;
   font-size: 17px;
   font-weight: 750;
-  color: #173c34;
+  color: #231c15;
   letter-spacing: -0.3px;
 }
 
@@ -377,14 +377,14 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   margin: 0 0 14px;
   font-size: 14px;
   line-height: 1.45;
-  color: #557567;
+  color: #635345;
 }
 
 .penny-welcome-chips-label {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.8px;
-  color: #829e92;
+  color: #9c826b;
   margin-bottom: 8px;
   text-transform: uppercase;
 }
@@ -409,9 +409,9 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   gap: 8px;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid #dce8e0;
-  background: #f7faf8;
-  color: #204b3e;
+  border: 1px solid #ebd9c4;
+  background: #ffffff;
+  color: #3d2f24;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
@@ -419,9 +419,9 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-chip:hover {
-  background: #ebf5ee;
-  border-color: #b5d5c0;
-  color: #13392f;
+  background: #fdf3e4;
+  border-color: #F89925;
+  color: #241a12;
   transform: translateX(2px);
 }
 
@@ -446,8 +446,8 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #d8ecdf;
-  color: #1e5241;
+  background: #fff3e2;
+  color: #a55a06;
   font-size: 11.5px;
   font-weight: 800;
   display: flex;
@@ -477,17 +477,17 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-msg-student .penny-msg-bubble {
-  background: #204b3e;
+  background: #F89925;
   color: #ffffff;
   border-bottom-right-radius: 3px;
 }
 
 .penny-msg-coach .penny-msg-bubble {
   background: #ffffff;
-  border: 1px solid #dce6de;
-  color: #173c34;
+  border: 1px solid #eedecb;
+  color: #231c15;
   border-bottom-left-radius: 3px;
-  box-shadow: 0 1px 3px rgba(23, 60, 52, 0.04);
+  box-shadow: 0 1px 3px rgba(224, 133, 24, 0.05);
 }
 
 /* Block Format Chat Components */
@@ -509,7 +509,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-msg-coach .penny-msg-para {
-  color: #173c34;
+  color: #231c15;
 }
 
 .penny-block-list {
@@ -523,22 +523,22 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   display: flex;
   align-items: flex-start;
   gap: 7px;
-  background: #f4f8f5;
-  border: 1px solid #dbeae0;
+  background: #fdf9f3;
+  border: 1px solid #f5e8d7;
   border-radius: 7px;
   padding: 5px 9px;
   font-size: 13.5px;
   line-height: 1.45;
-  color: #173c34;
+  color: #231c15;
 }
 
 .penny-block-bullet {
   font-weight: 800;
-  color: #1e5241;
+  color: #a55a06;
   font-size: 11px;
   line-height: 1.35;
   flex-shrink: 0;
-  background: #d8ecdf;
+  background: #fef0db;
   padding: 1px 6px;
   border-radius: 999px;
   margin-top: 1px;
@@ -548,12 +548,12 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: #f4f8f5;
-  border-left: 3px solid #204b3e;
+  background: #fdf9f3;
+  border-left: 3px solid #F89925;
   border-radius: 0 7px 7px 0;
   padding: 5px 9px;
   font-size: 13.5px;
-  color: #173c34;
+  color: #231c15;
 }
 
 .penny-block-tag {
@@ -561,12 +561,12 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  color: #204b3e;
+  color: #c46c05;
 }
 
 .penny-block-text {
   flex: 1;
-  color: #173c34;
+  color: #231c15;
 }
 
 .penny-msg-typing {
@@ -580,7 +580,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #5a8a77;
+  background: #F89925;
   animation: pennyDotBlink 1.4s infinite both;
 }
 
@@ -596,7 +596,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 .penny-input-form {
   padding: 8px 10px;
   background: #ffffff;
-  border-top: 1px solid #e3ede6;
+  border-top: 1px solid #f2e2cf;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -605,20 +605,20 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 .penny-input-form input {
   flex: 1;
-  border: 1px solid #dce5dd;
+  border: 1px solid #eadbca;
   border-radius: 999px;
   padding: 9px 14px;
   font-size: 14px;
-  color: #173c34;
-  background: #f8faf8;
+  color: #231c15;
+  background: #fdfbf8;
   outline: none;
   transition: all 0.15s ease;
 }
 
 .penny-input-form input:focus {
-  border-color: #204b3e;
+  border-color: #F89925;
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(32, 75, 62, 0.1);
+  box-shadow: 0 0 0 3px rgba(248, 153, 37, 0.16);
 }
 
 .penny-input-form button {
@@ -626,7 +626,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   height: 34px;
   border-radius: 50%;
   border: none;
-  background: #204b3e;
+  background: #F89925;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -637,7 +637,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-input-form button:hover:not(:disabled) {
-  background: #173c34;
+  background: #E08518;
   transform: scale(1.05);
 }
 
@@ -650,7 +650,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   padding: 5px 12px 6px;
   background: #ffffff;
   font-size: 11px;
-  color: #799488;
+  color: #8c7865;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -672,10 +672,10 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 @keyframes pennyLauncherPulse {
   0%, 100% {
-    box-shadow: 0 10px 30px rgba(23, 60, 52, 0.28);
+    box-shadow: 0 10px 30px rgba(248, 153, 37, 0.32);
   }
   50% {
-    box-shadow: 0 14px 36px rgba(23, 60, 52, 0.42);
+    box-shadow: 0 14px 36px rgba(248, 153, 37, 0.48);
   }
 }
 
@@ -726,15 +726,15 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 .chat-error {margin:10px 0 0;padding:9px 11px;background:#fff1e8;border:1px solid #edd2c2;color:#8c4e37;border-radius:4px;font-size:11px;line-height:1.5}
 .coach-stages-bar {display:flex;align-items:center;gap:5px;margin:8px 0 10px;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch}
-.coach-stages-label {font-size:8px;font-weight:750;letter-spacing:1px;color:#7a8a7c;white-space:nowrap;margin-right:2px;flex-shrink:0}
-.coach-stage-btn {display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:5px;border:1px solid #ded6c5;background:#fcfbf7;color:#4f6458;font-size:8.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all 120ms ease;flex-shrink:0}
-.coach-stage-btn span {color:#8c9b8f;font-size:8px}
-.coach-stage-btn:hover {background:#edf3ea;color:#225240;border-color:#c4d3c1}
-.coach-stage-btn-active {background:#275b49;color:#ffffff;border-color:#1c4536}
-.coach-stage-btn-active span {color:#b7dfcf}
-.coach-stage-btn-active:hover {background:#1f4c3c;color:#ffffff}
-.coach-new-chat-btn {display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;border:1px solid #d4ded3;background:#f4f8f3;color:#275b49;font-size:8.5px;font-weight:700;cursor:pointer;transition:all 120ms ease}
-.coach-new-chat-btn:hover {background:#e3ede1;border-color:#b5c7b3;color:#1a4435}
+.coach-stages-label {font-size:8px;font-weight:750;letter-spacing:1px;color:#8c7865;white-space:nowrap;margin-right:2px;flex-shrink:0}
+.coach-stage-btn {display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:5px;border:1px solid #ebd9c4;background:#fdfaf6;color:#6e543e;font-size:8.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all 120ms ease;flex-shrink:0}
+.coach-stage-btn span {color:#a89582;font-size:8px}
+.coach-stage-btn:hover {background:#fff4e5;color:#231c15;border-color:#F89925}
+.coach-stage-btn-active {background:#F89925;color:#ffffff;border-color:#E08518}
+.coach-stage-btn-active span {color:#fff4e5}
+.coach-stage-btn-active:hover {background:#E08518;color:#ffffff}
+.coach-new-chat-btn {display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;border:1px solid #ebd9c4;background:#fdfaf6;color:#a55a06;font-size:8.5px;font-weight:700;cursor:pointer;transition:all 120ms ease}
+.coach-new-chat-btn:hover {background:#fff4e5;border-color:#F89925;color:#7c3a04}
 
 /* ==========================================================================
    Chatbot Persona Selector & Empathy Stage Slider Styles
@@ -747,8 +747,8 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 /* Filter Bar (replaces companion bar) */
 .penny-filter-bar {
   padding: 8px 14px;
-  background: #f7faf8;
-  border-bottom: 1px solid #e1ece5;
+  background: #fdfaf6;
+  border-bottom: 1px solid #f2e6d6;
   position: relative;
   z-index: 25;
 }
@@ -766,27 +766,27 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid #c9ddd1;
+  border: 1px solid #eddcc7;
   background: #ffffff;
-  color: #1e5241;
+  color: #a55a06;
   font-size: 12px;
   font-weight: 750;
   cursor: pointer;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 3px rgba(23, 60, 52, 0.05);
+  box-shadow: 0 1px 3px rgba(224, 133, 24, 0.06);
 }
 
 .penny-filter-btn:hover {
-  background: #edf5f0;
-  border-color: #204b3e;
-  color: #173c34;
+  background: #fff8ef;
+  border-color: #F89925;
+  color: #7c3a04;
 }
 
 .penny-filter-btn-active {
-  background: #204b3e !important;
-  border-color: #173c34 !important;
+  background: #F89925 !important;
+  border-color: #E08518 !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 6px rgba(32, 75, 62, 0.25);
+  box-shadow: 0 2px 6px rgba(248, 153, 37, 0.35);
 }
 
 .penny-filter-arrow {
@@ -816,16 +816,16 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   font-weight: 650;
   padding: 3px 8px;
   border-radius: 999px;
-  background: #e8f3ed;
-  color: #1e5241;
-  border: 1px solid #d0e4d8;
+  background: #fef2df;
+  color: #a55a06;
+  border: 1px solid #fae2c1;
   white-space: nowrap;
 }
 
 .penny-filter-pill-length {
-  background: #eef5f1;
-  color: #27624e;
-  border-color: #d6e8dd;
+  background: #fff6e8;
+  color: #b45309;
+  border-color: #fae4c5;
 }
 
 /* Dropdown Menu */
@@ -835,9 +835,9 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   left: 12px;
   right: 12px;
   background: #ffffff;
-  border: 1px solid #d4e3d9;
+  border: 1px solid #f2dfcc;
   border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(23, 60, 52, 0.2), 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 12px 32px rgba(224, 133, 24, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
   padding: 12px;
   z-index: 50;
   animation: pennySlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -856,7 +856,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.6px;
-  color: #557266;
+  color: #8c735d;
   text-transform: uppercase;
   padding: 0 2px;
 }
@@ -873,22 +873,22 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   gap: 2px;
   padding: 7px 10px;
   border-radius: 8px;
-  border: 1px solid #e2ebe4;
-  background: #fbfdfc;
+  border: 1px solid #f0e2d1;
+  background: #fffdfa;
   text-align: left;
   cursor: pointer;
   transition: all 0.14s ease;
 }
 
 .penny-filter-card-btn:hover {
-  background: #f0f7f3;
-  border-color: #b9d8c7;
+  background: #fff8ef;
+  border-color: #f7d5a5;
 }
 
 .penny-filter-card-btn-active {
-  background: #edf7f1 !important;
-  border-color: #204b3e !important;
-  box-shadow: 0 1px 3px rgba(32, 75, 62, 0.12);
+  background: #fef3e2 !important;
+  border-color: #F89925 !important;
+  box-shadow: 0 1px 3px rgba(248, 153, 37, 0.18);
 }
 
 .penny-filter-card-row {
@@ -900,22 +900,22 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 .penny-filter-card-title {
   font-size: 13px;
   font-weight: 750;
-  color: #173c34;
+  color: #231c15;
 }
 
 .penny-filter-check {
-  color: #204b3e;
+  color: #F89925;
 }
 
 .penny-filter-card-sub {
   font-size: 11px;
-  color: #668275;
+  color: #7d6b5c;
   line-height: 1.35;
 }
 
 .penny-filter-sep {
   height: 1px;
-  background: #e8eee9;
+  background: #f2e4d5;
   margin: 1px 0;
 }
 
@@ -943,7 +943,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 .penny-stage-slider-box {
   padding: 8px 14px 10px;
   background: #ffffff;
-  border-bottom: 1px solid #e7eee5;
+  border-bottom: 1px solid #f2e4d5;
   flex-shrink: 0;
 }
 
@@ -952,16 +952,16 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   max-width: calc(100% - 36px);
   padding: 10px 14px 12px;
   background: #ffffff;
-  border: 1px solid #dce8df;
+  border: 1px solid #f2dfcc;
   border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(23, 60, 52, 0.05);
+  box-shadow: 0 2px 8px rgba(224, 133, 24, 0.06);
   box-sizing: border-box;
   animation: pennySlideUp 0.25s ease both;
 }
 
 .penny-stage-slider-inline .penny-stage-hint-text {
   font-size: 11.5px;
-  color: #557567;
+  color: #635345;
   line-height: 1.4;
   margin: 4px 0 8px;
   overflow: visible;
@@ -982,7 +982,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   align-items: center;
   gap: 6px;
   font-size: 11.5px;
-  color: #1f3f33;
+  color: #2b1f14;
 }
 
 .penny-stage-badge {
@@ -990,8 +990,8 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   align-items: center;
   padding: 2px 6px;
   border-radius: 4px;
-  background: #eaf2e8;
-  color: #245744;
+  background: #fef0db;
+  color: #a55a06;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -999,18 +999,18 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 .penny-stage-name {
   font-weight: 700;
-  color: #1b4235;
+  color: #2b1f14;
 }
 
 .penny-stage-range {
   font-size: 10px;
-  color: #7a9485;
+  color: #8c7865;
   font-weight: 500;
 }
 
 .penny-stage-hint-text {
   font-size: 10.5px;
-  color: #637a6d;
+  color: #7d6b5c;
   line-height: 1.35;
   margin: 2px 0 6px;
   overflow: hidden;
@@ -1040,37 +1040,37 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  border: 1px solid #dce8df;
-  background: #f7faf7;
-  color: #245744;
+  border: 1px solid #ebd9c4;
+  background: #fdfaf6;
+  color: #6e543e;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0;
-  box-shadow: 0 1px 2px rgba(23, 60, 52, 0.04);
+  box-shadow: 0 1px 2px rgba(224, 133, 24, 0.04);
 }
 
 .penny-effort-btn:hover {
-  background: #ebf3eb;
-  border-color: #245744;
-  color: #173c34;
+  background: #fff4e5;
+  border-color: #F89925;
+  color: #231c15;
   transform: translateY(-1px);
-  box-shadow: 0 2px 5px rgba(23, 60, 52, 0.08);
+  box-shadow: 0 2px 5px rgba(248, 153, 37, 0.12);
 }
 
 .penny-effort-btn-active,
 .penny-effort-btn-active:hover {
-  background: #173c34;
-  border-color: #173c34;
+  background: #F89925;
+  border-color: #E08518;
   color: #ffffff;
   font-weight: 800;
   transform: none;
-  box-shadow: 0 2px 6px rgba(23, 60, 52, 0.22);
+  box-shadow: 0 2px 6px rgba(248, 153, 37, 0.32);
 }
 
 .penny-effort-btn:focus-visible {
-  outline: 2px solid #204b3e;
+  outline: 2px solid #F89925;
   outline-offset: 2px;
 }
 
@@ -1079,7 +1079,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   height: 5px;
   -webkit-appearance: none;
   appearance: none;
-  background: #d8e4d6;
+  background: #f2e2cf;
   border-radius: 999px;
   outline: none;
   cursor: pointer;
@@ -1092,7 +1092,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: #204b3e;
+  background: #F89925;
   border: 2px solid #ffffff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   cursor: pointer;
@@ -1101,14 +1101,14 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 
 .penny-slider::-webkit-slider-thumb:hover {
   transform: scale(1.2);
-  background: #173c34;
+  background: #E08518;
 }
 
 .penny-slider::-moz-range-thumb {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: #204b3e;
+  background: #F89925;
   border: 2px solid #ffffff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   cursor: pointer;
@@ -1126,7 +1126,7 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
   border: none;
   font-size: 9.5px;
   font-weight: 700;
-  color: #799485;
+  color: #8c7865;
   padding: 2px 4px;
   border-radius: 4px;
   cursor: pointer;
@@ -1134,13 +1134,13 @@ html { scroll-behavior:smooth; scroll-padding-top:84px; } body { font-family:var
 }
 
 .penny-slider-tick-btn:hover {
-  color: #204b3e;
-  background: #edf4eb;
+  color: #a55a06;
+  background: #fef2df;
 }
 
 .penny-slider-tick-active {
-  color: #204b3e;
+  color: #7c3a04;
   font-weight: 800;
-  background: #e3ede0;
+  background: #fef0db;
 }
 
