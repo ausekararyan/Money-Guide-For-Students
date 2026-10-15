@@ -290,19 +290,21 @@ function Coach() {
     }
   };
 
-  const handleStageSelect = (stageNum: number) => {
-    const stageLevels = [1, 4, 6, 8, 10];
-    const level = stageLevels[Math.max(0, Math.min(4, stageNum - 1))];
-    let fresh: AgentBehaviorSettings = { ...coachSettings, empathy: level };
+  const [responseLength, setResponseLength] = useState<'short' | 'medium' | 'detailed'>(() => {
     try {
-      const stored = localStorage.getItem('pennywise_agent_settings');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        fresh = { ...parsed, empathy: level };
+      const stored = localStorage.getItem('pennywise_response_length');
+      if (stored === 'short' || stored === 'medium' || stored === 'detailed') {
+        return stored;
       }
-      localStorage.setItem('pennywise_agent_settings', JSON.stringify(fresh));
     } catch {}
-    setCoachSettings(fresh);
+    return 'medium';
+  });
+
+  const handleSelectLength = (len: 'short' | 'medium' | 'detailed') => {
+    setResponseLength(len);
+    try {
+      localStorage.setItem('pennywise_response_length', len);
+    } catch {}
   };
 
   const handleNewChat = () => {
@@ -328,13 +330,6 @@ function Coach() {
         behavior,
         block: 'nearest',
       });
-    }
-  };
-
-  const scrollToEffortControl = () => {
-    const el = document.getElementById('penny-effort-card') || document.getElementById('penny-empathy-slider-card');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
@@ -411,11 +406,14 @@ function Coach() {
     setBusy(true);
 
     // Always fetch fresh settings directly from storage to ensure persona, tone, API key and stage examples are up to date
-    let freshSettings = coachSettings;
+    let freshSettings: AgentBehaviorSettings = {
+      ...coachSettings,
+      responseLength,
+    };
     try {
       const stored = localStorage.getItem('pennywise_agent_settings');
       if (stored) {
-        freshSettings = { ...coachSettings, ...JSON.parse(stored) };
+        freshSettings = { ...coachSettings, ...JSON.parse(stored), responseLength };
       }
     } catch {}
 
@@ -480,7 +478,7 @@ function Coach() {
         goalOrientation: freshSettings.goalOrientation,
         goal: freshSettings.goal,
         provider: usedProvider,
-        model: usedModel,
+        model: `${usedModel} [${responseLength}]`,
       });
     } finally {
       setBusy(false);
@@ -531,37 +529,73 @@ function Coach() {
             </div>
             <div>
               <div className="penny-header-title">{personaProfile.name}</div>
-              <button
-                type="button"
-                onClick={scrollToEffortControl}
-                className="penny-header-status-btn"
-                title="Click to view conversation style & effort controls"
-                aria-label={`Current effort: Effort ${currentStage.stage} ${currentStage.title}. Click to view or adjust.`}
-              >
-                {hasApiKey ? `✨ ${providerLabel} AI · Effort ${currentStage.stage}` : `${personaProfile.statusRole} · Effort ${currentStage.stage}: ${currentStage.title}`}
-              </button>
+              <div className="penny-header-status">
+                {hasApiKey ? `✨ ${providerLabel} AI · Active` : `${personaProfile.statusRole} · Always Online`}
+              </div>
             </div>
           </div>
 
-          <div className="penny-header-actions">
-            <button
-              type="button"
-              onClick={handleNewChat}
-              className="penny-header-btn"
-              title="Start a new chat thread (past chats stay saved)"
-              aria-label="Start new chat"
-            >
-              <RotateCcw size={14} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="penny-header-btn"
-              title="Close chat"
-              aria-label="Close chat"
-            >
-              <X size={16} />
-            </button>
+          <div className="penny-header-right">
+            {/* Animated Response Length Selector (Short, Medium, Detailed) */}
+            <div className="penny-length-switcher" role="radiogroup" aria-label="Response length preference">
+              <div
+                className="penny-length-glider"
+                style={{
+                  left: responseLength === 'short' ? '2.5px' : responseLength === 'medium' ? 'calc(33.333% + 1px)' : 'calc(66.666% - 1px)',
+                }}
+              />
+              <button
+                type="button"
+                role="radio"
+                aria-checked={responseLength === 'short'}
+                className={`penny-length-tab ${responseLength === 'short' ? 'penny-length-tab-active' : ''}`}
+                onClick={() => handleSelectLength('short')}
+                title="Short version: concise and direct answer (~1 short paragraph)"
+              >
+                Short
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={responseLength === 'medium'}
+                className={`penny-length-tab ${responseLength === 'medium' ? 'penny-length-tab-active' : ''}`}
+                onClick={() => handleSelectLength('medium')}
+                title="Medium version: balanced explanation with context (~1-2 paragraphs)"
+              >
+                Medium
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={responseLength === 'detailed'}
+                className={`penny-length-tab ${responseLength === 'detailed' ? 'penny-length-tab-active' : ''}`}
+                onClick={() => handleSelectLength('detailed')}
+                title="Detailed version: comprehensive breakdown with steps & calculations"
+              >
+                Detailed
+              </button>
+            </div>
+
+            <div className="penny-header-actions">
+              <button
+                type="button"
+                onClick={handleNewChat}
+                className="penny-header-btn"
+                title="Start a new chat thread (past chats stay saved)"
+                aria-label="Start new chat"
+              >
+                <RotateCcw size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="penny-header-btn"
+                title="Close chat"
+                aria-label="Close chat"
+              >
+                <X size={16} />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -608,42 +642,6 @@ function Coach() {
                   <p>{message.text}</p>
                 </div>
               </div>
-
-              {/* Effort Control placed directly after greeting chat */}
-              {index === 0 && message.role === 'coach' && (
-                <div
-                  id="penny-effort-card"
-                  className="penny-stage-slider-box penny-stage-slider-inline"
-                  aria-label="Effort Control"
-                  data-testid="effort-control"
-                >
-                  <div className="penny-stage-slider-header">
-                    <div className="penny-stage-slider-title">
-                      <span className="penny-stage-badge">EFFORT {currentStage.stage}</span>
-                      <strong className="penny-stage-name">{currentStage.title}</strong>
-                    </div>
-                    <span className="penny-stage-range">{currentStage.range}</span>
-                  </div>
-                  <p className="penny-stage-hint-text">{currentStage.hint}</p>
-                  <div className="penny-effort-buttons-row" role="group" aria-label="Select effort level">
-                    {[1, 2, 3, 4, 5].map((lvl) => {
-                      const isActive = currentStage.stage === lvl;
-                      return (
-                        <button
-                          key={lvl}
-                          type="button"
-                          className={`penny-effort-btn ${isActive ? 'penny-effort-btn-active' : ''}`}
-                          onClick={() => handleStageSelect(lvl)}
-                          title={`Effort ${lvl}: ${empathyStageMeta[lvl - 1].title} (${empathyStageMeta[lvl - 1].range})`}
-                          aria-pressed={isActive}
-                        >
-                          {lvl}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
             </Fragment>
           ))}
 

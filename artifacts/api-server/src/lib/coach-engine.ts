@@ -1,3 +1,5 @@
+export type ResponseLength = 'short' | 'medium' | 'detailed';
+
 export interface AgentBehaviorSettings {
   persona?: string;
   tone?: string;
@@ -5,6 +7,7 @@ export interface AgentBehaviorSettings {
   scopeNotCover?: string;
   scopeDo?: string;
   handover?: string;
+  responseLength?: ResponseLength;
   empathy: number;
   empathyStages?: string[];
   goalOrientation: number;
@@ -794,6 +797,21 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
       const dailySpend = Math.round(remainingSpend / 30);
       const savingsPercent = ((targetSave / totalSpend) * 100).toFixed(1).replace(/\.0$/, '');
       const sym = question.includes('$') || q.includes('dollar') ? '$' : '₹';
+      const lengthPref = settings.responseLength || 'medium';
+
+      if (lengthPref === 'short') {
+        if (archetype === 'rude_aunty') {
+          return `Arrey wah! Saving ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')} leaves you ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day). Transfer that ${sym}${targetSave.toLocaleString('en-IN')} on day one and stop ordering outside food!`;
+        }
+        return `To save ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')}, your monthly spend limit is ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day). Stashing that ${sym}${targetSave.toLocaleString('en-IN')} on day one locks in your ${savingsPercent}% savings rate!`;
+      }
+
+      if (lengthPref === 'detailed') {
+        if (archetype === 'rude_aunty') {
+          return `Listen carefully because Aunty will not repeat herself:\n\n1. Target Breakdown:\n- Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n- Mandatory Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% savings rate)\n- Remaining Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Strict Aunty Rules:\n- On Day 1: Move that ${sym}${targetSave.toLocaleString('en-IN')} straight into a recurring deposit or savings account so you can't touch it!\n- Weekly Cap: Keep each week strictly under ${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}.\n- Stop wasting money on Swiggy and outside coffee when there is food at home! Sharma ji's son already saved thousands!`;
+        }
+        return `Here is your full budget calculation and roadmap:\n\n1. Target Breakdown:\n- Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n- Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% savings rate)\n- Remaining Spend: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Practical Next Steps:\n- On Day 1: Move ${sym}${targetSave.toLocaleString('en-IN')} into a separate high-yield savings account or recurring deposit.\n- Weekly Allowance: Allocate roughly ${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}/week for flexible expenses so you never have to guess.\n- Check In: Review your balance weekly to stay on track without stress!\n\nYou're making great moves, take it one step at a time!`;
+      }
 
       switch (archetype) {
         case 'rude_aunty':
@@ -1115,31 +1133,41 @@ export function generateCoachResponse(
     coreFact = entry.stage5Compassionate;
   }
 
-  // Precise, definite single-paragraph explanation in persona
+  const lengthPref = settings.responseLength || 'medium';
+
+  // Tailor response based on response length preference (short, medium, detailed)
   let directAnswer = "";
-  switch (archetype) {
-    case 'rude_aunty':
-      directAnswer = `Listen to Aunty: ${coreFact} Stop being careless with your hard-earned money!`;
-      break;
-    case 'child':
-      directAnswer = `Here is how it works: ${coreFact} It is like sorting your coins into your piggy bank!`;
-      break;
-    case 'drill_sergeant':
-      directAnswer = `TACTICAL BRIEFING: ${coreFact} EXECUTE ACCORDINGLY!`;
-      break;
-    case 'sarcastic':
-      directAnswer = `Here is the reality: ${coreFact} Revolutionary concept, I know.`;
-      break;
-    case 'gen_z':
-      directAnswer = `Here is the deal bestie: ${coreFact} Lock that in!`;
-      break;
-    case 'custom':
-      directAnswer = `Regarding ${specificSubject}: ${coreFact}`;
-      break;
-    case 'penny_didi':
-    default:
-      directAnswer = coreFact;
-      break;
+  if (lengthPref === 'short') {
+    switch (archetype) {
+      case 'rude_aunty':
+        directAnswer = `Listen to Aunty: ${coreFact} Don't be careless!`;
+        break;
+      case 'penny_didi':
+      default:
+        directAnswer = coreFact;
+        break;
+    }
+  } else if (lengthPref === 'detailed') {
+    switch (archetype) {
+      case 'rude_aunty':
+        directAnswer = `Listen carefully because Aunty will not repeat herself:\n\n1. The Hard Truth: ${coreFact}\n\n2. Immediate Orders: Stop ordering from Swiggy and outside cafes! Sharma ji's son cooks at home and already saved thousands!\n\n3. What You Will Do Right Now: Make a notebook, track every single rupee, and put at least 20% into savings immediately. No more excuses!`;
+        break;
+      case 'penny_didi':
+      default:
+        directAnswer = `${coreFact}\n\nHere is your step-by-step roadmap:\n1. Audit your spending: Check your recent UPI or bank transactions to see where money actually goes.\n2. Ring-fence essentials: Pay essential bills first, then set a weekly discretionary limit.\n3. Automate savings: Move ₹200 to ₹500 into a separate high-yield account as soon as allowance arrives.\n\nTake it one small habit at a time, you've got this!`;
+        break;
+    }
+  } else {
+    // Medium (balanced)
+    switch (archetype) {
+      case 'rude_aunty':
+        directAnswer = `Listen to Aunty: ${coreFact} Stop throwing rupees at outside food when we have food at home! Write down every single expense today itself!`;
+        break;
+      case 'penny_didi':
+      default:
+        directAnswer = `${coreFact} A great way to begin is tracking your expenses for just seven days to build your baseline confidence.`;
+        break;
+    }
   }
 
   return sanitizeCoachReply(directAnswer);

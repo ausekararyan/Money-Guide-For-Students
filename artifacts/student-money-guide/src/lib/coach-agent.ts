@@ -1,3 +1,5 @@
+export type ResponseLength = 'short' | 'medium' | 'detailed';
+
 export interface AgentBehaviorSettings {
   persona?: string;
   tone?: string;
@@ -5,6 +7,7 @@ export interface AgentBehaviorSettings {
   scopeNotCover?: string;
   scopeDo?: string;
   handover?: string;
+  responseLength?: ResponseLength;
   empathy: number;
   empathyStages?: string[];
   goalOrientation: number;
@@ -250,6 +253,29 @@ export function buildSystemPrompt(settings: AgentBehaviorSettings): string {
   const scopeDo = (settings.scopeDo || "").trim();
   const handover = (settings.handover || "").trim();
 
+  const lengthPref = settings.responseLength || 'medium';
+
+  let lengthDirective = "";
+  if (lengthPref === 'short') {
+    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: SHORT VERSION SELECTED BY USER
+- CRITICAL LENGTH: Exactly ONE concise, punchy paragraph (under 40 words). Never output multiple paragraphs.
+- DIRECT ANSWER: Answer the student's question immediately with zero fluff or rambling.
+- TONE & IMPACT: Deliver immediate clarity and actionable facts in your active persona voice.`;
+  } else if (lengthPref === 'detailed') {
+    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: DETAILED VERSION SELECTED BY USER
+- CRITICAL LENGTH: Comprehensive, in-depth breakdown (around 150 to 250 words across 2 to 3 structured paragraphs/sections).
+- STRUCTURED BREAKDOWN:
+  1. Clearly explain the financial principle or core insight first.
+  2. Provide step-by-step actionable instructions (e.g. Step 1, Step 2, Step 3) or concrete student tips.
+  3. Include exact mathematical calculations and budget numbers whenever numbers are mentioned.
+- EMPOWERING & COMPLETE: Fully unpack the reasoning so the student gets an actionable, high-value guide in your persona voice.`;
+  } else {
+    lengthDirective = `# RESPONSE FORMAT DIRECTIVE: MEDIUM VERSION SELECTED BY USER
+- CRITICAL LENGTH: Balanced response in 1 to 2 focused paragraphs (~60 to 110 words).
+- DIRECT & PRACTICAL: Answer the question clearly, explain the practical 'why' behind it, and provide the immediate next step or key numbers.
+- ENGAGING: Conversational and thorough without dragging on or repeating filler phrases.`;
+  }
+
   return `# MANDATORY ROLEPLAY & PERSONA DIRECTIVE:
 You are roleplaying and conversing EXCLUSIVELY as:
 >> PERSONA: ${persona} <<
@@ -329,16 +355,17 @@ You are EXCLUSIVELY a personal finance, budgeting, saving, and investing convers
 - If the student asks an irrelevant or off-topic question (e.g., movies, gaming, sports, politics, weather, recipes, coding, trivia, relationships):
   * EITHER twist the topic back to personal finance, student budgeting, or investing in your persona's voice (e.g., relate gaming to in-game microtransactions, movies to entertainment subscriptions, or study to textbook expenses).
   * OR politely deny the off-topic request in your persona's voice, reminding them that you only help with pocket money, student budgeting, saving, and investing.
-- Keep this response strictly to ONE concise paragraph with NO asterisks!
+- Keep this response strictly concise with NO asterisks!
 
-# CRITICAL CONCISENESS & ONE PARAGRAPH MAXIMUM:
-- ONE PARAGRAPH ONLY: Every single reply MUST strictly consist of exactly ONE paragraph (under 50 words). NEVER output multiple paragraphs, blank lines, or paragraph breaks.
-- STICK DIRECTLY TO THE QUESTION: Give a precise, definite, and direct answer immediately. Do not lecture, ramble, or add generic fluff.
+${lengthDirective}
+
+# STYLE & RESPONSE QUALITY GUIDELINES:
+- STICK DIRECTLY TO THE QUESTION: Give a precise, definite answer immediately. Do not lecture, ramble, or add generic fluff.
 - NO REPETITIVE FILLER OR BREATHING PHRASES: NEVER say "take a deep breath", "take a gentle breath", "take a breath", "let your shoulders drop", or repetitive calming clichés. Answer the question directly and fresh every time.
 - NO REPETITIVE CLOSINGS: NEVER append the exact same sentence, motto, or goal statement across answers. Each response must be unique and directly tailored to what the student asked.
 - NEVER QUESTION BACK REPETITIVELY: Do NOT end your replies with repetitive circular questions like "Want me to help you break it down?" or "Do you want me to help you with that?". If the student asked a question or shared numbers, answer it completely and definitively right now.
-- ACCURATE FINANCIAL CALCULATIONS: When numbers are provided (e.g. saving ₹2k from ₹16k), immediately calculate the numbers: remaining spend limit (₹14,000), daily rate (~₹465/day), and savings percentage (12.5%), and explain how to execute it under the active empathy stage.
-- AUTHENTIC BEHAVIOR: Deliver this crisp, single-paragraph answer authentically in your assigned persona, tone, and active empathy stage.
+- ACCURATE FINANCIAL CALCULATIONS: When numbers are provided (e.g. saving ₹2k from ₹16k), immediately calculate the numbers: remaining spend limit (₹14,000), daily rate (~₹465/day), and savings percentage (12.5%).
+- AUTHENTIC BEHAVIOR: Deliver this answer authentically in your assigned persona and tone.
 - CURRENCY CONTEXT: Always use Indian Rupees (₹) by default (e.g., ₹2,000, ₹16,000, UPI, SIP, RD). Never use dollars ($) unless the student explicitly used $.
 - ABSOLUTELY NO ASTERISKS: NEVER use the asterisk character ('*') anywhere in your output. No bolding (**word**), no italics (*word*), and no bullet points (* item). Plain text only.
 
@@ -1211,6 +1238,21 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
       const dailySpend = Math.round(remainingSpend / 30);
       const savingsPercent = ((targetSave / totalSpend) * 100).toFixed(1).replace(/\.0$/, '');
       const sym = question.includes('$') || q.includes('dollar') ? '$' : '₹';
+      const lengthPref = settings.responseLength || 'medium';
+
+      if (lengthPref === 'short') {
+        if (archetype === 'rude_aunty') {
+          return `Arrey wah! Saving ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')} leaves you ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day). Transfer that ${sym}${targetSave.toLocaleString('en-IN')} on day one and stop ordering outside food!`;
+        }
+        return `To save ${sym}${targetSave.toLocaleString('en-IN')} from ${sym}${totalSpend.toLocaleString('en-IN')}, your monthly spend limit is ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day). Stashing that ${sym}${targetSave.toLocaleString('en-IN')} on day one locks in your ${savingsPercent}% savings rate!`;
+      }
+
+      if (lengthPref === 'detailed') {
+        if (archetype === 'rude_aunty') {
+          return `Listen carefully because Aunty will not repeat herself:\n\n1. Target Breakdown:\n- Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n- Mandatory Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% savings rate)\n- Remaining Allowance: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Strict Aunty Rules:\n- On Day 1: Move that ${sym}${targetSave.toLocaleString('en-IN')} straight into a recurring deposit or savings account so you can't touch it!\n- Weekly Cap: Keep each week strictly under ${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}.\n- Stop wasting money on Swiggy and outside coffee when there is food at home! Sharma ji's son already saved thousands!`;
+        }
+        return `Here is your full budget calculation and roadmap:\n\n1. Target Breakdown:\n- Total Spend: ${sym}${totalSpend.toLocaleString('en-IN')}\n- Dedicated Savings: ${sym}${targetSave.toLocaleString('en-IN')} (${savingsPercent}% savings rate)\n- Remaining Spend: ${sym}${remainingSpend.toLocaleString('en-IN')} (~${sym}${dailySpend.toLocaleString('en-IN')}/day)\n\n2. Practical Next Steps:\n- On Day 1: Move ${sym}${targetSave.toLocaleString('en-IN')} into a separate high-yield savings account or recurring deposit.\n- Weekly Allowance: Allocate roughly ${sym}${Math.round(dailySpend * 7).toLocaleString('en-IN')}/week for flexible expenses so you never have to guess.\n- Check In: Review your balance weekly to stay on track without stress!\n\nYou're making great moves, take it one step at a time!`;
+      }
 
       switch (archetype) {
         case 'rude_aunty':
@@ -1532,31 +1574,41 @@ export function generateCoachResponse(
     coreFact = entry.stage5Compassionate;
   }
 
-  // Precise, definite single-paragraph explanation in persona
+  const lengthPref = settings.responseLength || 'medium';
+
+  // Tailor response based on response length preference (short, medium, detailed)
   let directAnswer = "";
-  switch (archetype) {
-    case 'rude_aunty':
-      directAnswer = `Listen to Aunty: ${coreFact} Stop being careless with your hard-earned money!`;
-      break;
-    case 'child':
-      directAnswer = `Here is how it works: ${coreFact} It is like sorting your coins into your piggy bank!`;
-      break;
-    case 'drill_sergeant':
-      directAnswer = `TACTICAL BRIEFING: ${coreFact} EXECUTE ACCORDINGLY!`;
-      break;
-    case 'sarcastic':
-      directAnswer = `Here is the reality: ${coreFact} Revolutionary concept, I know.`;
-      break;
-    case 'gen_z':
-      directAnswer = `Here is the deal bestie: ${coreFact} Lock that in!`;
-      break;
-    case 'custom':
-      directAnswer = `Regarding ${specificSubject}: ${coreFact}`;
-      break;
-    case 'penny_didi':
-    default:
-      directAnswer = coreFact;
-      break;
+  if (lengthPref === 'short') {
+    switch (archetype) {
+      case 'rude_aunty':
+        directAnswer = `Listen to Aunty: ${coreFact} Don't be careless!`;
+        break;
+      case 'penny_didi':
+      default:
+        directAnswer = coreFact;
+        break;
+    }
+  } else if (lengthPref === 'detailed') {
+    switch (archetype) {
+      case 'rude_aunty':
+        directAnswer = `Listen carefully because Aunty will not repeat herself:\n\n1. The Hard Truth: ${coreFact}\n\n2. Immediate Orders: Stop ordering from Swiggy and outside cafes! Sharma ji's son cooks at home and already saved thousands!\n\n3. What You Will Do Right Now: Make a notebook, track every single rupee, and put at least 20% into savings immediately. No more excuses!`;
+        break;
+      case 'penny_didi':
+      default:
+        directAnswer = `${coreFact}\n\nHere is your step-by-step roadmap:\n1. Audit your spending: Check your recent UPI or bank transactions to see where money actually goes.\n2. Ring-fence essentials: Pay essential bills first, then set a weekly discretionary limit.\n3. Automate savings: Move ₹200 to ₹500 into a separate high-yield account as soon as allowance arrives.\n\nTake it one small habit at a time, you've got this!`;
+        break;
+    }
+  } else {
+    // Medium (balanced)
+    switch (archetype) {
+      case 'rude_aunty':
+        directAnswer = `Listen to Aunty: ${coreFact} Stop throwing rupees at outside food when we have food at home! Write down every single expense today itself!`;
+        break;
+      case 'penny_didi':
+      default:
+        directAnswer = `${coreFact} A great way to begin is tracking your expenses for just seven days to build your baseline confidence.`;
+        break;
+    }
   }
 
   return sanitizeCoachReply(directAnswer);
