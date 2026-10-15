@@ -93,6 +93,62 @@ export function getIntroMessageForProfile(profile: PersonaProfile): Message {
   };
 }
 
+export const INACTIVITY_CHECKIN_PHRASES: Record<string, string[]> = {
+  rude_aunty: [
+    "Kaha bhag gaye? Hisaab sun ke chakkar aa gaya kya? 🤨",
+    "Darr gaye kya? Sharma ji ka beta toh ek second mein hisaab bata deta hai!",
+    "Arey kaha gayab ho gaye? Mummy ko phone lagaau kya abhi?",
+    "Sun rahe ho ya behosh ho gaye? Gupta ji ke bete ki tarah chup kyu baith gaye?",
+    "Kaha chale gaye? Zomato pe naya order place kar rahe ho kya?",
+    "Bolti band ho gayi kya? Jawab do, main yahi khadi hu!",
+    "Darr lag raha hai kya sach sunne se? Idhar aao aur hisaab batao!",
+    "Kaha so gaye? Itni der mein Sharma ji ke bete ne do FD kar li!",
+  ],
+  penny_didi: [
+    "Kaha reh gaye? Sab theek hai na? 😊",
+    "Kaha gaye? Koi confusion hai toh batao, saath mein figure out karte hain!",
+    "Still with me? Take your time, main yahi hu.",
+    "Kaha chale gaye? Coffee break le rahe ho kya? 😄",
+    "Sab theek? No pressure at all, jab ready ho tab reply karo!",
+    "Thinking something over? Main sun rahi hu, take your time.",
+    "Kaha gayab ho gaye? Don't worry, koi tricky math nahi karenge!",
+    "Hey, still there? Let me know whenever you're ready to continue!",
+  ],
+  default: [
+    "Still there? Take your time, I'm right here!",
+    "Checking in—let me know whenever you're ready to continue.",
+    "Are you still there? No rush at all, take your time!",
+    "Still with me? Whenever you're ready, we can continue.",
+  ],
+};
+
+export function isCheckInMessage(text: string): boolean {
+  if (!text) return false;
+  const lower = text.toLowerCase();
+  if (
+    lower.includes('are you still there') ||
+    lower.includes('are you there') ||
+    lower.includes('still there') ||
+    lower.includes('still with me') ||
+    lower.includes('kaha bhag gaye') ||
+    lower.includes('darr gaye kya') ||
+    lower.includes('daar gaye kya') ||
+    lower.includes('kaha reh gaye') ||
+    lower.includes('kaha gaye') ||
+    lower.includes('kaha gayab ho gaye') ||
+    lower.includes('kaha chale gaye') ||
+    lower.includes('sun rahe ho') ||
+    lower.includes('bolti band') ||
+    lower.includes('checking in')
+  ) {
+    return true;
+  }
+  for (const list of Object.values(INACTIVITY_CHECKIN_PHRASES)) {
+    if (list.some((p) => p.toLowerCase() === lower)) return true;
+  }
+  return false;
+}
+
 export function cleanSentenceOrBubble(s: string): string {
   if (!s) return '';
   let cleaned = s.trim();
@@ -515,6 +571,8 @@ function Coach() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
   const activeTurnRef = useRef(0);
+  const checkinIndexRef = useRef<Record<string, number>>({});
+  const lastInactivityTurnRef = useRef<number>(-1);
 
   useEffect(() => {
     if (!isFilterOpen) return;
@@ -529,6 +587,7 @@ function Coach() {
 
   const handleNewChat = () => {
     activeTurnRef.current += 1;
+    lastInactivityTurnRef.current = -1;
     startNewChatSession();
     setMessages([getIntroMessageForProfile(personaProfile)]);
     setDraft('');
@@ -568,7 +627,7 @@ function Coach() {
     return () => clearTimeout(timer);
   }, [messages, busy, isOpen]);
 
-  // 2. If there is no input from the user, send one more message asking "Are you still there?" after 45 secs
+  // 2. If there is no input from the user, dynamically send a persona-familiar check-in after 45 secs (e.g. "Kaha bhag gaye", "Darr gaye kya", "Kaha reh gaye")
   useEffect(() => {
     if (busy || messages.length === 0) return;
     // Only check after student has entered at least one message
@@ -577,16 +636,26 @@ function Coach() {
     const lastMessage = messages[messages.length - 1];
     // Only check when waiting for student response after a coach reply
     if (lastMessage.role !== 'coach') return;
-    // Only send ONE inactivity message ("Are you still there?")
-    if (lastMessage.text.toLowerCase().includes('are you still there')) return;
-
+    // Only send ONE inactivity message for the current turn
+    if (lastInactivityTurnRef.current === messages.length) return;
+    if (isCheckInMessage(lastMessage.text)) return;
 
     const timer = setTimeout(() => {
+      // Pick next check-in phrase dynamically for active persona so it doesn't repeat same words
+      const archetype = personaProfile.archetype || detectPersonaArchetype(coachSettings.persona, coachSettings.tone);
+      const pool = INACTIVITY_CHECKIN_PHRASES[archetype] || INACTIVITY_CHECKIN_PHRASES.default;
+      const prevIdx = checkinIndexRef.current[archetype] ?? -1;
+      const nextIdx = (prevIdx + 1) % pool.length;
+      checkinIndexRef.current[archetype] = nextIdx;
+      const checkinText = pool[nextIdx];
+
+      lastInactivityTurnRef.current = messages.length + 1;
+
       setMessages((current) => [
         ...current,
         {
           role: 'coach',
-          text: 'Are you still there?',
+          text: checkinText,
         },
       ]);
 
@@ -596,14 +665,14 @@ function Coach() {
       void recordChatTurn({
         sessionId: getCurrentSessionId(),
         studentMessage: '(No input for 45s)',
-        coachReply: 'Are you still there?',
+        coachReply: checkinText,
         empathyLevel: coachSettings.empathy,
         empathyStage: stageMeta.stage,
         stageTitle: stageMeta.title,
         goalOrientation: coachSettings.goalOrientation,
         goal: coachSettings.goal,
         provider: 'built-in',
-        model: 'Inactivity Reminder (45s)',
+        model: `Inactivity Check-in (${archetype})`,
       });
     }, 45000);
 
@@ -612,6 +681,9 @@ function Coach() {
     messages,
     busy,
     draft,
+    personaProfile,
+    coachSettings.persona,
+    coachSettings.tone,
     coachSettings.empathy,
     coachSettings.goalOrientation,
     coachSettings.goal,
@@ -622,6 +694,7 @@ function Coach() {
   const sendMessage = async (text: string) => {
     const clean = text.trim();
     if (!clean || busy) return;
+    lastInactivityTurnRef.current = -1;
     setMessages((current) => [...current, { role: 'student', text: clean }]);
     setDraft('');
     setError(null);

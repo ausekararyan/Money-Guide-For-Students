@@ -85,6 +85,12 @@ export function isOffTopicQuery(query: string): boolean {
     q.includes('how are you') ||
     q.includes('still there') ||
     q.includes('are you there') ||
+    q.includes('kaha ho') ||
+    q.includes('kaha gaye') ||
+    q.includes('kaha bhag') ||
+    q.includes('darr gaye') ||
+    q.includes('daar gaye') ||
+    q.includes('sun rahe ho') ||
     q.includes('help me') ||
     q.includes('thank') ||
     q === 'yes' ||
@@ -1238,6 +1244,39 @@ function detectDirectBudgetScenario(question: string, settings: AgentBehaviorSet
       case 'penny_didi':
       default:
         return "Hey! I'm Penny Didi, your street-smart older sister for college money. I'm here to help you navigate budgets, savings, bills, and student expenses with calm reassurance, quick math, and zero judgment. What's on your mind?";
+    }
+  }
+
+  // Pattern 0.5: User asks if the coach is still there / "are you there" / "kaha ho" / "darr gaye kya"
+  if (
+    q.includes('are you there') ||
+    q.includes('still there') ||
+    q.includes('kaha ho') ||
+    q.includes('kaha gaye') ||
+    q.includes('kaha bhag gaye') ||
+    q.includes('darr gaye') ||
+    q.includes('daar gaye') ||
+    q.includes('sun rahe ho') ||
+    q === 'there?' ||
+    q === 'hello?'
+  ) {
+    switch (archetype) {
+      case 'rude_aunty':
+        return "Yahi khadi hu main! Kaha bhag jaungi? Tumhare ulte-seedhe kharche dekh kar Sharma ji ke bete ki tarah aage badhne ki jagah, mujhse puch rahe ho main kaha hu?! Darr gaye kya sach sunne se? Jaldi hisaab batao aage!";
+      case 'penny_didi':
+        return "Haanji, I'm right here! Bilkul yahi hu, don't worry. Take your time, koi hurry nahi hai. Koi confusion hai toh batao, saath mein figure out karte hain!";
+      case 'drill_sergeant':
+        return "AFFIRMATIVE RECRUIT! I AM ON POST AND AT ATTENTION! REPORT YOUR SITUATION IMMEDIATELY!";
+      case 'sarcastic':
+        return "Unfortunately for your wallet, yes, I am still right here watching you stall.";
+      case 'gen_z':
+        return "Still here bestie, locked in! No ghosting here. Spill the tea!";
+      case 'child':
+        return "I'm right here playing with my piggy bank! Did you want to count more coins with me?!";
+      case 'custom':
+        return `Yes, I am right here listening! Whenever you're ready, let me know what we should work on.`;
+      default:
+        return "Haanji, I'm right here! Bilkul yahi hu, take your time. Whenever you're ready, tell me what's on your mind!";
     }
   }
 

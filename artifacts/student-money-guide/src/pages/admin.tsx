@@ -591,8 +591,8 @@ export default function AdminPage() {
             <p className="admin-eyebrow">PRIVATE WORKSPACE</p>
             <h1>Sign in to Pennywise</h1>
             <p className="admin-intro">Enter the admin password to adjust Penny’s behavior and view transcripts.</p>
-            <div style={{ marginTop: "-8px", marginBottom: "16px", fontSize: "14px", color: "var(--color-muted-foreground, #64748b)" }}>
-              🔑 Default password: <strong style={{ color: "var(--color-primary, #2563eb)" }}>admin</strong>
+            <div style={{ marginTop: "-8px", marginBottom: "16px", fontSize: "14px", color: "var(--color-muted-foreground, #a1a1aa)" }}>
+              🔑 Default password: <strong style={{ color: "var(--color-primary, #F89925)" }}>admin</strong>
             </div>
             <form className="admin-login-form" onSubmit={handleLogin}>
               <label htmlFor="admin-password">Admin password</label>
@@ -1005,14 +1005,14 @@ export default function AdminPage() {
                           width: '100%',
                           padding: '10px 12px',
                           borderRadius: '11px',
-                          border: '1px solid #dce5dd',
-                          background: '#fcfdfb',
+                          border: '1px solid rgba(255, 255, 255, 0.12)',
+                          background: '#0d0d10',
                           fontSize: '13px',
-                          color: '#29483d',
+                          color: '#ffffff',
                         }}
                       >
-                        <option value="gemini">Google Gemini 2.0 Flash (Recommended · Free from Google AI Studio)</option>
-                        <option value="openai">OpenAI (GPT-4o-mini)</option>
+                        <option value="gemini" style={{ background: '#141419', color: '#ffffff' }}>Google Gemini 2.0 Flash (Recommended · Free from Google AI Studio)</option>
+                        <option value="openai" style={{ background: '#141419', color: '#ffffff' }}>OpenAI (GPT-4o-mini)</option>
                       </select>
                     </div>
                     <div>
@@ -1035,10 +1035,10 @@ export default function AdminPage() {
                             flex: 1,
                             padding: '10px 12px',
                             borderRadius: '11px',
-                            border: '1px solid #dce5dd',
-                            background: '#fcfdfb',
+                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                            background: '#0d0d10',
                             fontSize: '13px',
-                            color: '#29483d',
+                            color: '#ffffff',
                           }}
                         />
                         <button
@@ -1049,9 +1049,9 @@ export default function AdminPage() {
                           style={{
                             whiteSpace: 'nowrap',
                             padding: '10px 14px',
-                            borderRadius: '11px',
+                            borderRadius: '999px',
                             fontSize: '13px',
-                            fontWeight: 500,
+                            fontWeight: 650,
                             cursor: (testingKey || !settings.apiKey?.trim()) ? 'not-allowed' : 'pointer',
                             opacity: (testingKey || !settings.apiKey?.trim()) ? 0.6 : 1,
                           }}
@@ -1070,9 +1070,9 @@ export default function AdminPage() {
                             display: 'flex',
                             alignItems: 'flex-start',
                             gap: '8px',
-                            background: testResult.success ? '#ecfdf5' : '#fef2f2',
-                            border: `1px solid ${testResult.success ? '#a7f3d0' : '#fecaca'}`,
-                            color: testResult.success ? '#065f46' : '#991b1b',
+                            background: testResult.success ? 'rgba(34, 197, 94, 0.12)' : 'rgba(239, 68, 68, 0.12)',
+                            border: `1px solid ${testResult.success ? 'rgba(34, 197, 94, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
+                            color: testResult.success ? '#4ade80' : '#f87171',
                           }}
                         >
                           {testResult.success ? (
