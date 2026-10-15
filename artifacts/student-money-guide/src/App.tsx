@@ -87,6 +87,7 @@ export function getIntroMessageForProfile(profile: PersonaProfile): Message {
     return {
       role: 'coach',
       text: 'Hai Ram! Sharam aati hai ya wo bhi bech khaa gaye?! I am your Desi Rude Aunty. Kis fuzool-kharchi pe aag lagayi is baar? 🤨 Jaldi sach sach hisaab batao!',
+      options: ['Plan a budget', 'Save for a goal', 'Where does my money go?', 'Start investing'],
     };
   }
   return {
@@ -414,7 +415,10 @@ function Coach() {
         (saved[0].text.includes("What's on your mind today?") ||
           saved[0].text.includes("What’s on your mind today?") ||
           saved[0].text.includes("Don’t sit there crying") ||
-          saved[0].text.includes("What money question can I help you with today?"))
+          saved[0].text.includes("What money question can I help you with today?") ||
+          saved[0].text.includes("Sharam aati hai") ||
+          !saved[0].options ||
+          saved[0].options.length === 0)
       ) {
         return [{ ...saved[0], text: introMsg.text, options: introMsg.options }, ...saved.slice(1)];
       }
@@ -552,11 +556,14 @@ function Coach() {
     }
   }, [isOpen, messages.length, personaProfile]);
 
-  // Keep single intro greeting synced if persona changes in admin
+  // Keep single intro greeting synced if persona changes in admin or filter
   useEffect(() => {
     if (messages.length === 1 && messages[0].role === 'coach') {
       const intro = getIntroMessageForProfile(personaProfile);
-      if (messages[0].text !== intro.text) {
+      if (
+        messages[0].text !== intro.text ||
+        JSON.stringify(messages[0].options || []) !== JSON.stringify(intro.options || [])
+      ) {
         setMessages([intro]);
       }
     }

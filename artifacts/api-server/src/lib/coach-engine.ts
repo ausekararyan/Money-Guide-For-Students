@@ -1052,8 +1052,8 @@ function detectDirectBudgetScenario(
 
   // Happy Path (A) Entry: Goa Trip on pocket money
   if (
-    (q.includes('goa') && (q.includes('pocket money') || q.includes('trip') || q.includes('save') || q.includes('parents'))) ||
-    q.includes('save for a goa trip')
+    (/\bgoa\b/i.test(q) && (q.includes('pocket money') || q.includes('trip') || q.includes('save') || q.includes('parents'))) ||
+    /\bsave\s+for\s+(?:a\s+)?goa\s+trip\b/i.test(q)
   ) {
     return `Goa, love that! 🌴 Let’s make it happen. To start, how much pocket money do you get each month, and roughly how much of it is gone by month end? Rough numbers are fine.`;
   }
@@ -1064,6 +1064,9 @@ function detectDirectBudgetScenario(
     q.includes('where is my money going') ||
     q.includes('kaha jaata hai mera paisa')
   ) {
+    if (archetype === 'rude_aunty') {
+      return `Kaha jaata hai paisa?! Yahi toh main puch rahi hu! Fuzool kharche band karoge tab pata chalega! Chalo milkar hisaab nikaalte hain: mahine mein kitna allowance ya paisa aata hai, aur rent, bills, groceries pe kitna jaata hai?`;
+    }
     return `Very common one, and no judgement here. 💛 Let’s find out together. How much comes in each month, and roughly how much of it goes on must-pay things like rent, bills and groceries?`;
   }
 
@@ -1081,12 +1084,21 @@ function detectDirectBudgetScenario(
 
   // Quick Action Chips from Greetings
   if (q === 'plan a budget' || q === '[plan a budget]') {
+    if (archetype === 'rude_aunty') {
+      return `Budget banana hai?! Chalo shukr hai thodi akal aayi! Sharma ji ka beta har mahine hisaab likhta hai! Sach sach batao: mahine mein kitna paisa aata hai ghar se (pocket money), aur kitna fixed kharcha hai mess ya recharge ka?`;
+    }
     return `Let’s build your budget! 📊 To start, how much comes in each month (pocket money or salary), and roughly how much goes toward fixed costs like rent, mess, or recharge?`;
   }
   if (q === 'save for a goal' || q === '[save for a goal]') {
+    if (archetype === 'rude_aunty') {
+      return `Goal ke liye bachana hai?! Sahi raste pe aa rahe ho! Sharma ji ke bete ne goal bana kar hi savings shuru ki thi! Jaldi batao: kis cheez ke liye bachana hai, kitna paisa chahiye, aur kab tak chahiye?`;
+    }
     return `Awesome! Saving for something specific is the best motivator. 🎯 What are you saving for, how much does it cost, and when do you need it by?`;
   }
   if (q === 'start investing' || q === '[start investing]') {
+    if (archetype === 'rude_aunty') {
+      return `Investing shuru karni hai?! Bohot badhiya! Sharma ji ka beta college se hi SIP karta hai! Students ke liye mutual fund SIP sabse sahi hai ₹500 ya ₹1,000 se shuru karke! Dekhna hai ₹1,000 ki SIP kaise badhti hai?\n[Can I start a SIP with just ₹1,000 a month?] [Tell me more about SIPs]`;
+    }
     return `Excited to help you start investing! 📈 The easiest and smartest way for students is a mutual fund SIP starting from ₹500 or ₹1,000 a month. Want to see how a ₹1,000 SIP grows over time?\n[Can I start a SIP with just ₹1,000 a month?] [Tell me more about SIPs]`;
   }
   if (q === 'adjust the plan' || q === '[adjust the plan]') {
