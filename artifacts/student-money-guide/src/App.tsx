@@ -6,7 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import AdminPage from '@/pages/admin';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Coins, Compass, GraduationCap, Heart, Leaf, Menu, MessageCircle, RotateCcw, Send, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Coins, Compass, GraduationCap, Heart, Leaf, Menu, MessageCircle, RotateCcw, Send, ShieldCheck, SlidersHorizontal, Sparkles, Wallet, X } from 'lucide-react';
 import { askMoneyCoach } from '@workspace/api-client-react';
 import {
   generateCoachResponseAsync,
@@ -148,6 +148,48 @@ function renderMessageBlocks(text: string) {
       })}
     </div>
   );
+}
+
+export function splitAnswerIntoBubbles(text: string): string[] {
+  if (!text || !text.trim()) return [];
+  const normalized = text.trim();
+  const rawSections = normalized.split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
+  const bubbles: string[] = [];
+
+  for (const section of rawSections) {
+    const lines = section.split('\n').map((l) => l.trim()).filter(Boolean);
+    const isBulletList = lines.length > 1 && lines.every((l) => /^(\d+[\.\)]|[-•*+]|[A-Za-z]\))\s+/.test(l));
+
+    if (isBulletList) {
+      bubbles.push(section);
+      continue;
+    }
+
+    // Split section into sentences (handles ., ?, ! followed by space or newline, while avoiding decimal numbers like 12.5%)
+    const sentenceMatches: string[] = [];
+    const re = /(?:[^.!?]|\.(?=\d))+[.!?]+(?=\s+[A-Z0-9"'"'“\n]|$)|(?:[^.!?]|\.(?=\d))+$/g;
+    let match: RegExpExecArray | null;
+    while ((match = re.exec(section)) !== null) {
+      const s = match[0].trim();
+      if (s) sentenceMatches.push(s);
+    }
+
+    if (sentenceMatches.length <= 2) {
+      bubbles.push(section);
+      continue;
+    }
+
+    let currentChunk: string[] = [];
+    for (let i = 0; i < sentenceMatches.length; i++) {
+      currentChunk.push(sentenceMatches[i].trim());
+      if (currentChunk.length === 2 || i === sentenceMatches.length - 1) {
+        bubbles.push(currentChunk.join(' '));
+        currentChunk = [];
+      }
+    }
+  }
+
+  return bubbles.filter((b) => b.trim().length > 0);
 }
 
 type Message = { role: 'student' | 'coach'; text: string };
@@ -364,11 +406,28 @@ function Coach() {
     } catch {}
   };
 
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const filterRef = useRef<HTMLDivElement>(null);
+  const activeTurnRef = useRef(0);
+
+  useEffect(() => {
+    if (!isFilterOpen) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (filterRef.current && !filterRef.current.contains(e.target as Node)) {
+        setIsFilterOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [isFilterOpen]);
+
   const handleNewChat = () => {
+    activeTurnRef.current += 1;
     startNewChatSession();
     setMessages([getIntroMessageForProfile(personaProfile)]);
     setDraft('');
     setError(null);
+    setBusy(false);
   };
 
   const chatWindowRef = useRef<HTMLDivElement>(null);
@@ -514,13 +573,27 @@ function Coach() {
 
       reply = sanitizeCoachReply(reply);
 
-      setMessages((current) => [
-        ...current,
-        {
-          role: 'coach',
-          text: reply,
-        },
-      ]);
+      // Split reply into parts (max 2 sentences per bubble) and deliver sequentially
+      const bubbles = splitAnswerIntoBubbles(reply);
+      const bubblesToDeliver = bubbles.length > 0 ? bubbles : [reply];
+      const currentTurnId = ++activeTurnRef.current;
+
+      for (let i = 0; i < bubblesToDeliver.length; i++) {
+        if (activeTurnRef.current !== currentTurnId) break;
+        if (i > 0) {
+          // Brief typing pause between consecutive bubbles
+          await new Promise((resolve) => setTimeout(resolve, 550));
+          if (activeTurnRef.current !== currentTurnId) break;
+        }
+        const part = bubblesToDeliver[i];
+        setMessages((current) => [
+          ...current,
+          {
+            role: 'coach',
+            text: part,
+          },
+        ]);
+      }
 
       // Record the conversation turn for admin inspection, audit & persistence
       const stageIdx = getEmpathyStageIndex(freshSettings.empathy);
@@ -593,46 +666,6 @@ function Coach() {
           </div>
 
           <div className="penny-header-right">
-            {/* Animated Response Length Selector (Short, Medium, Detailed) */}
-            <div className="penny-length-switcher" role="radiogroup" aria-label="Response length preference">
-              <div
-                className="penny-length-glider"
-                style={{
-                  transform: `translateX(${responseLength === 'short' ? 0 : responseLength === 'medium' ? 100 : 200}%)`,
-                }}
-              />
-              <button
-                type="button"
-                role="radio"
-                aria-checked={responseLength === 'short'}
-                className={`penny-length-tab ${responseLength === 'short' ? 'penny-length-tab-active' : ''}`}
-                onClick={() => handleSelectLength('short')}
-                title="Short version: punchy takeaway (~25-35 words)"
-              >
-                Short
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={responseLength === 'medium'}
-                className={`penny-length-tab ${responseLength === 'medium' ? 'penny-length-tab-active' : ''}`}
-                onClick={() => handleSelectLength('medium')}
-                title="Medium version: balanced explanation in blocks (~45-65 words)"
-              >
-                Medium
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={responseLength === 'detailed'}
-                className={`penny-length-tab ${responseLength === 'detailed' ? 'penny-length-tab-active' : ''}`}
-                onClick={() => handleSelectLength('detailed')}
-                title="Detailed version: structured step-by-step breakdown (~90-130 words)"
-              >
-                Detailed
-              </button>
-            </div>
-
             <div className="penny-header-actions">
               <button
                 type="button"
@@ -656,27 +689,102 @@ function Coach() {
           </div>
         </div>
 
-        {/* Persona Selector (Penny Didi vs Desi Rude Aunty) */}
-        <div className="penny-persona-picker" role="radiogroup" aria-label="Select Chat Companion">
-          <span className="penny-picker-label">COMPANION:</span>
-          <div className="penny-picker-buttons">
-            {CHAT_PERSONAS.map((p) => {
-              const isActive = personaProfile.archetype === p.key;
-              return (
-                <button
-                  key={p.key}
-                  type="button"
-                  className={`penny-persona-pill ${isActive ? 'penny-persona-pill-active' : ''}`}
-                  onClick={() => handleSelectPersona(p.key)}
-                  role="radio"
-                  aria-checked={isActive}
-                  title={`Chat with ${p.name}`}
-                >
-                  {p.label}
-                </button>
-              );
-            })}
+        {/* Filter Toolbar (Replaces Companion Bar) */}
+        <div className="penny-filter-bar" ref={filterRef}>
+          <div className="penny-filter-bar-content">
+            <button
+              type="button"
+              className={`penny-filter-btn ${isFilterOpen ? 'penny-filter-btn-active' : ''}`}
+              onClick={() => setIsFilterOpen((prev) => !prev)}
+              aria-expanded={isFilterOpen}
+              aria-label="Filter Companion and Response Length"
+            >
+              <SlidersHorizontal size={13} />
+              <span>Filter</span>
+              <ChevronDown size={13} className={`penny-filter-arrow ${isFilterOpen ? 'penny-filter-arrow-open' : ''}`} />
+            </button>
+
+            {/* Active filter summary badges */}
+            <div className="penny-filter-summary">
+              <span className="penny-filter-pill" title="Active Companion">
+                {personaProfile.archetype === 'rude_aunty' ? '🧕 Desi Rude Aunty' : '👶 Penny Didi'}
+              </span>
+              <span className="penny-filter-pill penny-filter-pill-length" title="Active Response Length">
+                {responseLength.charAt(0).toUpperCase() + responseLength.slice(1)}
+              </span>
+            </div>
           </div>
+
+          {/* Filter Popover Dropdown Menu */}
+          {isFilterOpen && (
+            <div className="penny-filter-menu" role="menu">
+              {/* 1. Companion Selection */}
+              <div className="penny-filter-group">
+                <div className="penny-filter-group-title">
+                  <span>COMPANION</span>
+                </div>
+                <div className="penny-filter-options-stack">
+                  {CHAT_PERSONAS.map((p) => {
+                    const isActive = personaProfile.archetype === p.key;
+                    return (
+                      <button
+                        key={p.key}
+                        type="button"
+                        className={`penny-filter-card-btn ${isActive ? 'penny-filter-card-btn-active' : ''}`}
+                        onClick={() => {
+                          handleSelectPersona(p.key);
+                        }}
+                      >
+                        <div className="penny-filter-card-row">
+                          <span className="penny-filter-card-title">{p.label}</span>
+                          {isActive && <Check size={14} className="penny-filter-check" />}
+                        </div>
+                        <span className="penny-filter-card-sub">
+                          {p.key === 'rude_aunty'
+                            ? 'Tough love, witty reality checks & budget orders'
+                            : 'Warm, encouraging, street-smart older sister'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="penny-filter-sep" />
+
+              {/* 2. Response Length Selection */}
+              <div className="penny-filter-group">
+                <div className="penny-filter-group-title">
+                  <span>RESPONSE LENGTH</span>
+                </div>
+                <div className="penny-filter-options-stack">
+                  {[
+                    { key: 'short', label: 'Short', desc: 'Punchy takeaway (~25–35 words)' },
+                    { key: 'medium', label: 'Medium', desc: 'Balanced blocks (~45–65 words)' },
+                    { key: 'detailed', label: 'Detailed', desc: 'Structured step-by-step (~90–130 words)' },
+                  ].map((item) => {
+                    const isActive = responseLength === item.key;
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        className={`penny-filter-card-btn ${isActive ? 'penny-filter-card-btn-active' : ''}`}
+                        onClick={() => {
+                          handleSelectLength(item.key as 'short' | 'medium' | 'detailed');
+                        }}
+                      >
+                        <div className="penny-filter-card-row">
+                          <span className="penny-filter-card-title">{item.label}</span>
+                          {isActive && <Check size={14} className="penny-filter-check" />}
+                        </div>
+                        <span className="penny-filter-card-sub">{item.desc}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Messages Body */}
@@ -686,21 +794,31 @@ function Coach() {
           aria-live="polite"
           data-testid="chat-transcript"
         >
-          {messages.map((message, index) => (
-            <Fragment key={`${message.role}-${index}`}>
-              <div
-                className={`penny-msg-row ${message.role === 'student' ? 'penny-msg-student' : 'penny-msg-coach'}`}
-                data-testid={`chat-message-${index}`}
-              >
-                <div className="penny-msg-avatar">
-                  {message.role === 'student' ? 'You' : personaProfile.avatarText}
+          {messages.map((message, index) => {
+            const isStudent = message.role === 'student';
+            const prevMsg = index > 0 ? messages[index - 1] : null;
+            const isConsecutive = prevMsg && prevMsg.role === message.role;
+
+            return (
+              <Fragment key={`${message.role}-${index}`}>
+                <div
+                  className={`penny-msg-row ${isStudent ? 'penny-msg-student' : 'penny-msg-coach'} ${isConsecutive ? 'penny-msg-consecutive' : ''}`}
+                  data-testid={`chat-message-${index}`}
+                >
+                  <div className="penny-msg-avatar">
+                    {!isConsecutive ? (
+                      isStudent ? 'You' : personaProfile.avatarText
+                    ) : (
+                      <span className="penny-avatar-placeholder" />
+                    )}
+                  </div>
+                  <div className="penny-msg-bubble">
+                    {renderMessageBlocks(message.text)}
+                  </div>
                 </div>
-                <div className="penny-msg-bubble">
-                  {renderMessageBlocks(message.text)}
-                </div>
-              </div>
-            </Fragment>
-          ))}
+              </Fragment>
+            );
+          })}
 
           {/* Quick starter questions under the introductory message */}
           {messages.length <= 1 && (
