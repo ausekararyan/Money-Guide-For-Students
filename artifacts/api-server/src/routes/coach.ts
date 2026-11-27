@@ -135,7 +135,7 @@ router.post("/coach/chat", async (req, res): Promise<void> => {
 
       if (geminiRes.ok) {
         const geminiData = await geminiRes.json();
-        const text = geminiData.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        const text = geminiData as any.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
         if (text) {
           res.json(AskMoneyCoachResponse.parse({ reply: sanitizeCoachReply(text) }));
           return;
