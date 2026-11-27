@@ -43,7 +43,7 @@ async function ensureColumnsExist() {
 
 function toResponse(row: typeof agentSettingsTable.$inferSelect) {
   const hasValidStages = Array.isArray(row.empathyStages) && row.empathyStages.length === 5;
-  const isPillarFormat = hasValidStages && typeof row.empathyStages[0] === 'string' && (row.empathyStages[0].includes('Unaware Spender') || row.empathyStages[0].includes('Lifestyle Spender'));
+  const isPillarFormat = hasValidStages && typeof (row as any)?.empathyStages[0] === 'string' && (row.empathyStages[0].includes('Unaware Spender') || row.empathyStages[0].includes('Lifestyle Spender'));
   return {
     persona: row.persona,
     tone: row.tone,
